@@ -119,8 +119,57 @@
             transform: scale(0.82);
         }
 
-        #geoview-dialog { max-height: calc(100dvh - 2rem); overflow-y: auto; }
-        #geoview-dialog::backdrop { background: rgba(5, 5, 5, 0.78); backdrop-filter: blur(8px); }
+        #geoview-dialog {
+            --geo-gold: #C5A059;
+            --geo-gold-light: #E2C58B;
+            width: calc(100% - 2rem);
+            max-width: 30rem;
+            max-height: calc(100dvh - 2rem);
+            margin: auto;
+            padding: 0;
+            overflow-y: auto;
+            background: #171717;
+            color: #FFFFFF;
+            border: 1px solid rgba(197, 160, 89, .55);
+            border-radius: 12px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, .48);
+            font-family: "Montserrat", sans-serif;
+        }
+        #geoview-dialog[open] { animation: geo-enter .28s cubic-bezier(.2,.75,.25,1) both; }
+        #geoview-dialog::backdrop { background: rgba(5, 5, 5, .78); backdrop-filter: blur(8px); }
+        @keyframes geo-enter { from { opacity: 0; transform: translateY(9px) scale(.985); } to { opacity: 1; transform: none; } }
+        .geo-body { padding: clamp(1.25rem, 5vw, 2rem); }
+        .geo-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+        #geoview-title { font-family: "Playfair Display", serif; font-size: clamp(1.8rem, 6vw, 2.5rem); line-height: 1.15; letter-spacing: -.02em; color: var(--geo-gold-light); }
+        #geoview-close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 6px; color: #C9C4BA; transition: color .2s, background .2s; }
+        #geoview-close:hover { background: #292724; color: var(--geo-gold-light); }
+        .geo-intro { margin: .75rem 0 1.5rem; color: #C9C4BA; font-size: .875rem; line-height: 1.6; }
+        .geo-access { display: flex; align-items: center; gap: .875rem; text-align: left; border-radius: 6px; transition: background .2s, color .2s, box-shadow .2s; }
+        .geo-client { padding: 1.1rem .95rem; background: var(--geo-gold); color: #111111; border: 1px solid var(--geo-gold); }
+        .geo-client:hover { background: var(--geo-gold-light); box-shadow: 0 4px 20px rgba(197, 160, 89, .15); }
+        .geo-icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border: 1px solid rgba(17, 17, 17, .35); border-radius: 50%; }
+        .geo-icon svg { width: 22px; height: 22px; }
+        .geo-copy { flex: 1; min-width: 0; }
+        .geo-label { display: block; font-size: .82rem; font-weight: 600; line-height: 1.4; letter-spacing: .045em; text-transform: uppercase; overflow-wrap: anywhere; }
+        .geo-detail { display: block; margin-top: .25rem; font-size: .75rem; line-height: 1.55; }
+        .geo-arrow { width: 19px; height: 19px; flex: none; }
+        .geo-footer { background: #1E1D1B; border-top: 1px solid #39352E; padding: 1rem clamp(1.25rem, 5vw, 2rem); }
+        .geo-admin { padding: .5rem 0; color: #E4D5B4; }
+        .geo-admin .geo-icon { border-color: #6B5D43; color: var(--geo-gold-light); }
+        .geo-admin .geo-detail { color: #C9C4BA; }
+        .geo-admin .geo-arrow { color: var(--geo-gold-light); }
+        .geo-admin:hover { color: #FFFFFF; background: #292724; }
+        #geoview-dialog :focus-visible { outline: 2px solid var(--geo-gold-light); outline-offset: 4px; }
+        @media (max-width: 360px) {
+            .geo-access { gap: .55rem; }
+            .geo-client { padding: .9rem .65rem; }
+            .geo-icon { width: 33px; height: 33px; }
+            .geo-icon svg { width: 18px; height: 18px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #geoview-dialog[open] { animation: none; }
+            #geoview-dialog .geo-access, #geoview-close { transition: none; }
+        }
         @media (max-height: 700px) and (max-width: 1023px) {
             #mobile-menu { justify-content: flex-start; overflow-y: auto; padding-top: 7.5rem; padding-bottom: 2rem; gap: 0.5rem; }
             #mobile-menu > * { margin-top: 0 !important; margin-bottom: 0 !important; flex-shrink: 0; }
@@ -219,16 +268,27 @@
     </div>
 
     <!-- Geo Viewer: access selector (informational page planned for a later release) -->
-    <dialog id="geoview-dialog" aria-labelledby="geoview-title" class="w-[calc(100%_-_2rem)] max-w-md bg-deep-black text-clean-white border border-white/15 p-8 sm:p-10 shadow-2xl">
-        <div class="flex items-center justify-between gap-4 mb-8">
-            <h2 id="geoview-title" class="font-serif text-3xl tracking-wide">Geo Viewer</h2>
-            <button type="button" id="geoview-close" data-i18n-aria="geoClose" aria-label="Close" class="p-2 text-white/70 hover:text-accent-gold transition-colors">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
+    <dialog id="geoview-dialog" aria-labelledby="geoview-title" aria-describedby="geoview-intro">
+        <div class="geo-body">
+            <div class="geo-heading">
+                <h2 id="geoview-title">Geo Viewer</h2>
+                <button type="button" id="geoview-close" data-i18n-aria="geoClose" aria-label="Close" autofocus>
+                    <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <p id="geoview-intro" class="geo-intro" data-i18n="geoIntro">Explore your aerial mapping projects.</p>
+            <a href="https://geoview.praerialphoto.com/" target="_blank" rel="noopener noreferrer" class="geo-access geo-client">
+                <span class="geo-icon" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg></span>
+                <span class="geo-copy"><span class="geo-label" data-i18n="geoClient">Client Access</span><span class="geo-detail" data-i18n="geoClientDetail">View your maps and 3D models.</span></span>
+                <svg class="geo-arrow" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+            </a>
         </div>
-        <div class="flex flex-col gap-3">
-            <a href="https://geoview.praerialphoto.com/" target="_blank" rel="noopener noreferrer" data-i18n="geoClient" class="block border border-accent-gold bg-accent-gold text-deep-black px-6 py-4 text-center uppercase tracking-widest text-xs font-medium hover:bg-clean-white hover:border-clean-white transition-colors">Client Access</a>
-            <a href="https://admin.praerialphoto.com/" target="_blank" rel="noopener noreferrer" data-i18n="geoAdmin" class="block border border-white/20 px-6 py-4 text-center uppercase tracking-widest text-xs hover:text-accent-gold hover:border-accent-gold transition-colors">Admin Access</a>
+        <div class="geo-footer">
+            <a href="https://admin.praerialphoto.com/" target="_blank" rel="noopener noreferrer" class="geo-access geo-admin">
+                <span class="geo-icon" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                <span class="geo-copy"><span class="geo-label" data-i18n="geoAdmin">Admin Access</span><span class="geo-detail" data-i18n="geoAdminDetail">Authorized personnel only.</span></span>
+                <svg class="geo-arrow" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
         </div>
     </dialog>
 
@@ -436,7 +496,7 @@
     <script>
         const translations = {
             en: {
-                navPortfolio: "PORTFOLIO", navAbout: "THE VISION", navStore: "PRINTS", navContact: "CONTACT", navGeoViewer: "Geo Viewer", geoClient: "Client Access", geoAdmin: "Admin Access", geoClose: "Close",
+                navPortfolio: "PORTFOLIO", navAbout: "THE VISION", navStore: "PRINTS", navContact: "CONTACT", navGeoViewer: "Geo Viewer", geoClient: "Client Access", geoAdmin: "Admin Access", geoClose: "Close", geoIntro: "Explore your aerial mapping projects.", geoClientDetail: "View your maps and 3D models.", geoAdminDetail: "Authorized personnel only.",
                 heroTitle: "PUERTO RICO<br>FROM ABOVE",
                 heroSub: "Aerial photography capturing the natural beauty of the island from a unique perspective.",
                 heroBtn: "Print Store", quote: "\"Some places can only be truly appreciated from the sky.\"",
@@ -452,7 +512,7 @@
                 contactBtn: "Send an Email", footerText: "&copy; 2026 PR Aerial Photo. All rights reserved."
             },
             es: {
-                navPortfolio: "PORTAFOLIO", navAbout: "LA VISIÓN", navStore: "TIENDA", navContact: "CONTACTO", navGeoViewer: "Geo Viewer", geoClient: "Acceso de clientes", geoAdmin: "Acceso administrativo", geoClose: "Cerrar",
+                navPortfolio: "PORTAFOLIO", navAbout: "LA VISIÓN", navStore: "TIENDA", navContact: "CONTACTO", navGeoViewer: "Geo Viewer", geoClient: "Acceso de clientes", geoAdmin: "Acceso administrativo", geoClose: "Cerrar", geoIntro: "Explora tus proyectos de cartografía aérea.", geoClientDetail: "Consulta tus mapas y modelos 3D.", geoAdminDetail: "Solo personal autorizado.",
                 heroTitle: "PUERTO RICO<br>DESDE EL CIELO",
                 heroSub: "Fotografía aérea capturando la belleza natural de la isla desde una perspectiva única.",
                 heroBtn: "Tienda de Impresiones", quote: "\"Algunos lugares solo pueden apreciarse verdaderamente desde el cielo.\"",
@@ -470,6 +530,7 @@
         };
 
         function setLanguage(lang) {
+            document.documentElement.lang = lang;
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if(translations[lang][key]) el.innerHTML = translations[lang][key];
