@@ -5,3 +5,6 @@ All construction imagery is illustrative; viewer is an interface demonstration, 
 DEV deployment target: prap-website-dev; previous production-of-DEV deployment e8a44f9b-56b8-4510-86f3-f86c8fcc4549. Unchanged videos referenced from that immutable DEV release in the direct upload copy, not copied. Keep source video paths relative for future release. No production DNS or deployment changes.
 Rollback: revert DEV deployment to prior deployment and revert DEV branch commit as authorized.
 Acceptance pending: PM visual review and real browser/mobile checks. Production release requires separate explicit approval.
+
+## DEV 0.2.0 — integrated section
+The original index.html is the sole navigation shell. #geoviewer mounts the Geo Viewer template; #prap-geo and other section anchors are deep links. Original nav and mobile overlay are reused. Home links restore home; prior geoviewer.html redirects to the integrated section. The demonstration is mounted only on Geo Viewer visits and removed on exit; home videos are paused and unloaded during Geo Viewer navigation. Existing client login remains unchanged. Desktop and a simulated mobile viewport are to be checked before PM approval. No production publication.
