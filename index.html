@@ -13,7 +13,7 @@
     <meta name="description" content="Discover breathtaking aerial photography and drone video of Puerto Rico by FAA Part 107 certified pilot Ángel Maldonado. Fine art prints, commercial projects, and tourism campaigns.">
     <meta name="keywords" content="Puerto Rico aerial photography, drone pilot Puerto Rico, Ángel Maldonado, drone photography, Puerto Rico landscapes, fine art drone prints, commercial drone services PR, PR Aerial Photo">
     <meta name="author" content="Ángel Maldonado">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="noindex, nofollow">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -209,7 +209,7 @@
             <a href="#store" data-i18n="navStore" class="hover:text-accent-gold transition-colors duration-300">PRINTS</a>
             <a href="#contact" data-i18n="navContact" class="hover:text-accent-gold transition-colors duration-300">CONTACT</a>
             
-            <button type="button" data-geoview-open data-i18n="navGeoViewer" aria-haspopup="dialog" class="hover:text-accent-gold transition-colors duration-300 uppercase">Geo Viewer</button>
+            <a href="geoviewer.html" data-i18n="navGeoViewer" class="hover:text-accent-gold transition-colors duration-300 uppercase">Geo Viewer</a>
             
             <div class="flex items-center space-x-3 xl:space-x-6 ml-4 xl:ml-8 border-l border-white/20 pl-4 xl:pl-8">
                 <!-- Social Icons -->
@@ -251,7 +251,7 @@
         <a href="#about" data-i18n="navAbout" class="mobile-link w-3/4 text-center border-b border-white/5 pb-4 hover:text-accent-gold transition-colors">LA VISIÓN</a>
         <a href="#store" data-i18n="navStore" class="mobile-link w-3/4 text-center border-b border-white/5 pb-4 hover:text-accent-gold transition-colors">TIENDA</a>
         <a href="#contact" data-i18n="navContact" class="mobile-link w-3/4 text-center border-b border-white/5 pb-4 hover:text-accent-gold transition-colors">CONTACTO</a>
-        <button type="button" data-geoview-open data-i18n="navGeoViewer" aria-haspopup="dialog" class="w-3/4 text-center pb-4 hover:text-accent-gold transition-colors uppercase">Geo Viewer</button>
+        <a href="geoviewer.html" data-i18n="navGeoViewer" class="w-3/4 text-center pb-4 hover:text-accent-gold transition-colors uppercase">Geo Viewer</a>
         
         <!-- Mobile Social Icons -->
         <div class="flex space-x-10 mt-8 pt-4">
@@ -267,30 +267,7 @@
         </div>
     </div>
 
-    <!-- Geo Viewer: access selector (informational page planned for a later release) -->
-    <dialog id="geoview-dialog" aria-labelledby="geoview-title" aria-describedby="geoview-intro">
-        <div class="geo-body">
-            <div class="geo-heading">
-                <h2 id="geoview-title">Geo Viewer</h2>
-                <button type="button" id="geoview-close" data-i18n-aria="geoClose" aria-label="Close" autofocus>
-                    <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-            <p id="geoview-intro" class="geo-intro" data-i18n="geoIntro">Explore your aerial mapping projects.</p>
-            <a href="https://geoview.praerialphoto.com/" target="_blank" rel="noopener noreferrer" class="geo-access geo-client">
-                <span class="geo-icon" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg></span>
-                <span class="geo-copy"><span class="geo-label" data-i18n="geoClient">Client Access</span><span class="geo-detail" data-i18n="geoClientDetail">View your maps and 3D models.</span></span>
-                <svg class="geo-arrow" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
-            </a>
-        </div>
-        <div class="geo-footer">
-            <a href="https://admin.praerialphoto.com/" target="_blank" rel="noopener noreferrer" class="geo-access geo-admin">
-                <span class="geo-icon" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
-                <span class="geo-copy"><span class="geo-label" data-i18n="geoAdmin">Admin Access</span><span class="geo-detail" data-i18n="geoAdminDetail">Authorized personnel only.</span></span>
-                <svg class="geo-arrow" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-            </a>
-        </div>
-    </dialog>
+    
 
     <!-- HERO SECTION -->
     <section class="h-screen flex items-center justify-center text-center px-4 relative overflow-hidden">
@@ -611,24 +588,6 @@
             mobileBtn.addEventListener('click', toggleMenu);
             document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', toggleMenu));
 
-            // Geo Viewer: shared native accessible dialog for desktop and mobile
-            const geoDialog = document.getElementById('geoview-dialog');
-            let geoReturnFocus;
-            document.querySelectorAll('[data-geoview-open]').forEach(button => {
-                button.addEventListener('click', () => {
-                    geoReturnFocus = isMenuOpen ? mobileBtn : button;
-                    if (isMenuOpen) toggleMenu();
-                    geoDialog.showModal();
-                });
-            });
-            document.getElementById('geoview-close').addEventListener('click', () => geoDialog.close());
-            geoDialog.addEventListener('click', event => {
-                if (event.target !== geoDialog) return;
-                const rect = geoDialog.getBoundingClientRect();
-                if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) geoDialog.close();
-            });
-            geoDialog.addEventListener('close', () => geoReturnFocus?.focus());
-
             // --- LÓGICA DE PANTALLA COMPLETA (LIGHTBOX) ---
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightbox-img');
@@ -725,3 +684,4 @@
     </script>
 </body>
 </html>
+
