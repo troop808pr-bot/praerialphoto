@@ -1,0 +1,10 @@
+{
+  "name": "prap-website",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.cjs -i ./styles/tailwind.css -o ./assets/tailwind.min.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.19"
+  }
+}
