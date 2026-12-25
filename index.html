@@ -702,11 +702,10 @@ html.prap-geo-route #prap-home{display:none!important}
 }
 @media(max-width:360px){#prap-preview .hero h1{font-size:36px}#prap-preview .service-grid{grid-template-columns:1fr}}
 
-/* Source photographs share the exact same native aspect ratio. */
-#prap-preview .compare{aspect-ratio:288/150;max-width:920px;margin:0 auto;touch-action:pan-y;cursor:ew-resize}
-#prap-preview .compare img{display:block;width:100%;height:auto;aspect-ratio:288/155;object-fit:contain;pointer-events:none}
-/* Align the central photogrammetry vertically by 5 native image pixels. Crop the
-   shared display area instead of resampling or altering either source photo. */
+/* Preserve the native proportions of the high-resolution source photographs. */
+#prap-preview .compare{aspect-ratio:1612/918;max-width:920px;margin:0 auto;touch-action:pan-y;cursor:ew-resize}
+#prap-preview .compare img{display:block;width:100%;height:auto;object-fit:contain;pointer-events:none}
+/* Align the common display area using the lower edge of the slightly taller before image. */
 #prap-preview .compare .before{top:auto;bottom:0}
 #prap-preview .compare .after{top:0;bottom:auto}
 #prap-preview .compare .split-handle,#prap-preview .compare .split-line,#prap-preview .compare .comparison-label{pointer-events:none}
@@ -810,7 +809,7 @@ html.prap-geo-route #prap-home{display:none!important}
 </section>
 <section id="prap-progress" class="section progress">
 <div class="section-title"><h2 data-en="Construction Progress" data-es="Progreso de construcción">Construction Progress</h2><p data-en="Visual records across project milestones, from site preparation to completion." data-es="Registros visuales a través de las etapas del proyecto, desde la preparación hasta su finalización.">Visual records across project milestones, from site preparation to completion.</p></div>
-<div class="compare" id="prap-compare"><img class="before" src="assets/construction-before.webp" width="288" height="155" loading="lazy" decoding="async" alt="Earlier aerial view of the construction site from Google imagery"><img class="after" src="assets/construction-after.webp" width="288" height="155" loading="lazy" decoding="async" alt="Later aerial view of the same site with photogrammetry"><div class="split-line"></div><div class="split-handle">↔</div><span class="comparison-label left" data-en="BEFORE" data-es="ANTES">BEFORE</span><span class="comparison-label right" data-en="AFTER" data-es="DESPUÉS">AFTER</span></div>
+<div class="compare" id="prap-compare"><img class="before" src="assets/construction-before.webp?v=024" width="1614" height="923" loading="lazy" decoding="async" alt="Earlier aerial view of the construction site from Google imagery"><img class="after" src="assets/construction-after.webp?v=024" width="1612" height="918" loading="lazy" decoding="async" alt="Later aerial view of the same site with photogrammetry"><div class="split-line"></div><div class="split-handle">↔</div><span class="comparison-label left" data-en="BEFORE" data-es="ANTES">BEFORE</span><span class="comparison-label right" data-en="AFTER" data-es="DESPUÉS">AFTER</span></div>
 <input class="range" type="range" id="prap-range" value="50" min="0" max="100" aria-label="Compare construction stages">
 <p class="note" data-en="Before: Google imagery supplied by the owner. After: aerial photogrammetry. Visual comparison only; not a measurement of change." data-es="Antes: imagen de Google suministrada por el propietario. Después: fotogrametría aérea. Comparación visual; no constituye una medición del cambio.">Before: Google imagery supplied by the owner. After: aerial photogrammetry. Visual comparison only; not a measurement of change.</p>
 </section>
@@ -828,7 +827,7 @@ html.prap-geo-route #prap-home{display:none!important}
 <div class="login-card admin-card"><div class="admin-copy"><h3 data-en="Administrative Access" data-es="Acceso administrativo">Administrative Access</h3><p data-en="Authorized personnel only." data-es="Solo personal autorizado.">Authorized personnel only.</p></div><a class="button admin-button" href="https://admin.praerialphoto.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="shield-check" aria-hidden="true"></i><span data-en="Admin Login" data-es="Admin Login">Admin Login</span></a></div></div>
 </section>
 <section class="cta"><h2 data-en="Let’s document your next project." data-es="Documentemos tu próximo proyecto.">Let’s document your next project.</h2><a class="button black" href="#contact" data-en="Request a proposal" data-es="Solicitar propuesta">Request a proposal</a></section>
-<footer class="footer"><a class="brand" href="#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>DEV · v0.2.3</span><span data-en="DEV · illustrative preview" data-es="DEV · vista ilustrativa">DEV · illustrative preview</span></footer>
+<footer class="footer"><a class="brand" href="#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>DEV · v0.2.4</span><span data-en="DEV · illustrative preview" data-es="DEV · vista ilustrativa">DEV · illustrative preview</span></footer>
 </section>
     </template>
     <!-- Lightbox Modal (Pantalla Completa) -->
