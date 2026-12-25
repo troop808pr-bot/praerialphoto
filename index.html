@@ -701,6 +701,66 @@ html.prap-geo-route #prap-home{display:none!important}
 #prap-preview .rv-workspace{min-width:0}
 }
 @media(max-width:360px){#prap-preview .hero h1{font-size:36px}#prap-preview .service-grid{grid-template-columns:1fr}}
+
+/* Source photographs share the exact same native aspect ratio. */
+#prap-preview .compare{aspect-ratio:288/150;max-width:920px;margin:0 auto;touch-action:pan-y;cursor:ew-resize}
+#prap-preview .compare img{display:block;width:100%;height:auto;aspect-ratio:288/155;object-fit:contain;pointer-events:none}
+/* Align the central photogrammetry vertically by 5 native image pixels. Crop the
+   shared display area instead of resampling or altering either source photo. */
+#prap-preview .compare .before{top:auto;bottom:0}
+#prap-preview .compare .after{top:0;bottom:auto}
+#prap-preview .compare .split-handle,#prap-preview .compare .split-line,#prap-preview .compare .comparison-label{pointer-events:none}
+#prap-preview .range{display:block;max-width:920px;margin:12px auto 0;min-height:36px}
+#prap-preview .rv-mobile-dock,#prap-preview .rv-sheet-head,#prap-preview .rv-actions .rv-mobile-indicators{display:none}
+@media(max-width:700px),(max-width:950px) and (max-height:550px){
+ #prap-preview .viewer{padding-inline: max(12px,3.5%)}
+ #prap-preview .real-viewer{border-radius:12px}
+ #prap-preview .rv-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;padding:9px}
+ #prap-preview .rv-brand{grid-column:1;grid-row:1;gap:5px;min-width:0}
+ #prap-preview .rv-brand strong{white-space:normal;font-size:13px;line-height:1.15}
+ #prap-preview .rv-brand small{display:none}
+ #prap-preview .rv-logo{height:34px;width:34px}
+ #prap-preview .rv-head>.rv-tabs{grid-column:1/-1;grid-row:2;min-width:0;display:flex;gap:4px}
+ #prap-preview .rv-head>.rv-tabs button{flex:1;min-height:44px;font-size:13px}
+ #prap-preview .rv-actions{grid-column:2;grid-row:1;width:auto;justify-content:flex-end;flex-wrap:nowrap}
+ #prap-preview .rv-actions #prap-toggle-panel,#prap-preview .rv-actions .rv-gold,#prap-preview .rv-actions>span{display:none}
+ #prap-preview .rv-actions .rv-mobile-indicators{display:flex;gap:11px;padding:8px;background:none;border:0;color:#e1edf4}
+ #prap-preview .rv-mobile-indicators svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ #prap-preview .rv-workspace,#prap-preview .rv-workspace.panel-closed{display:block;position:relative;overflow:hidden;min-width:0;isolation:isolate}
+ #prap-preview .rv-stage{min-height:clamp(340px,62svh,520px);width:100%}
+ #prap-preview .rv-map-name{top:9px;left:57px;max-width:calc(100% - 115px);padding:6px 8px}
+ #prap-preview .rv-map-name strong{font-size:11px}
+ #prap-preview .rv-map-name small{font-size:10px}
+ #prap-preview .rv-tools{right:8px;top:8px;gap:4px}
+ #prap-preview .rv-tools button{width:44px;height:44px}
+ #prap-preview .rv-compass{left:8px;top:8px;width:40px}
+ #prap-preview .rv-scale{display:block;bottom:8px;left:8px}
+ #prap-preview .rv-stage-label{right:8px;left:auto;bottom:8px}
+ #prap-preview .rv-mobile-dock{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;padding:5px;background:#112532;border-top:1px solid #365466}
+ #prap-preview .rv-mobile-dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:54px;line-height:1.1;font-size:11px;font-weight:600;color:#cadbe4;background:transparent;border:1px solid transparent;border-radius:9px;padding:4px 2px}
+ #prap-preview .rv-mobile-dock button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+ #prap-preview .rv-mobile-dock button[aria-expanded=true]{background:#29495a;border-color:#436373;color:#f1d293}
+ #prap-preview .rv-panel{display:block;position:absolute;inset:auto 0 0;z-index:6;width:100%;max-height:88%;overflow-y:auto;overscroll-behavior:contain;border:1px solid #476679;border-bottom:0;border-radius:18px 18px 0 0;background:#132a39;box-shadow:0 -8px 26px #0008;padding:0 14px 14px}
+ #prap-preview .rv-panel .rv-sheet-head{display:block;position:sticky;top:0;z-index:1;background:#132a39;border-bottom:1px solid #345061;padding:4px 0 7px;margin-bottom:10px}
+ #prap-preview .rv-grip{display:block;width:34px;height:4px;border-radius:4px;background:#849da9;margin:5px auto}
+ #prap-preview .rv-sheet-head>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ #prap-preview .rv-sheet-head strong{font-size:16px}
+ #prap-preview .rv-sheet-head button{width:44px;height:44px;font-size:25px;border:1px solid #436373;border-radius:8px;color:white;background:#243c4c;line-height:1}
+ #prap-preview .rv-panel>.rv-mode,#prap-preview .rv-panel>.rv-project,#prap-preview .rv-panel>.rv-section{display:none!important}
+ #prap-preview .rv-panel[data-category=explore]>.rv-project,#prap-preview .rv-panel[data-category=explore]>#prap-rv-explore:not([hidden]),#prap-preview .rv-panel[data-category=layers]>#prap-rv-layers:not([hidden]),#prap-preview .rv-panel[data-category=measure]>#prap-rv-analysis:not([hidden]),#prap-preview .rv-panel[data-category=model]>#prap-rv-model:not([hidden]),#prap-preview .rv-panel[data-category=files]>.rv-doc{display:block!important}
+ #prap-preview .rv-panel .rv-section{padding:10px 2px;border:none;background:transparent}
+ #prap-preview .rv-panel .rv-subhead{font-size:14px}
+ #prap-preview .rv-panel small,#prap-preview .rv-location,#prap-preview .rv-check,#prap-preview .rv-ghost,#prap-preview .rv-select,#prap-preview .rv-opacity,#prap-preview .rv-analysis-list,#prap-preview .rv-report{font-size:12px}
+ #prap-preview .rv-panel .rv-ghost,#prap-preview .rv-panel .rv-select{padding:10px}
+ #prap-preview .rv-foot{font-size:10px;padding:8px}
+ #prap-preview .rv-caption .button{width:100%;min-height:44px;justify-content:center}
+}
+@media(max-width:950px) and (max-height:550px) and (orientation:landscape){
+ #prap-preview .rv-stage{min-height:300px}
+ #prap-preview .rv-panel{inset:0 auto 0 0;width:min(335px,56%);max-height:none;border-radius:0 14px 14px 0}
+ #prap-preview .rv-mobile-dock button{flex-direction:row;min-height:44px}
+}
+
 </style>
 
 <div class="hero">
@@ -723,9 +783,9 @@ html.prap-geo-route #prap-home{display:none!important}
 <div class="real-viewer" aria-label="Representative interface of PR Aerial GeoViewer">
 <div class="rv-head"><div class="rv-brand"><div class="rv-logo" aria-hidden="true"></div><div><strong>PR Aerial <em>GeoViewer</em></strong><small>Puerto Rico Aerial Photography</small></div></div>
 <div class="rv-tabs" role="group" aria-label="View"><button type="button" data-layer="ortho" aria-pressed="true">Mapa 2D</button><button type="button" data-layer="mesh" aria-pressed="false">Modelo 3D</button></div>
-<div class="rv-actions"><button type="button" id="prap-toggle-panel" aria-expanded="true"><i data-lucide="panel-left" aria-hidden="true"></i> Panel</button><span class="rv-gold">PDF ↓</span><span><i data-lucide="camera" aria-hidden="true"></i> Captura</span><span aria-label="Pantalla completa"><i data-lucide="maximize" aria-hidden="true"></i></span></div></div>
+<div class="rv-actions"><button type="button" id="prap-toggle-panel" aria-expanded="true"><i data-lucide="panel-left" aria-hidden="true"></i> Panel</button><span class="rv-gold">PDF ↓</span><span><i data-lucide="camera" aria-hidden="true"></i> Captura</span><span aria-label="Pantalla completa"><i data-lucide="maximize" aria-hidden="true"></i></span><span class="rv-mobile-indicators" aria-label="Vista representativa: captura y pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span></div></div>
 <div class="rv-workspace" id="prap-rv-workspace">
-<aside class="rv-panel" id="prap-rv-panel">
+<aside class="rv-panel" id="prap-rv-panel"><div class="rv-sheet-head"><span class="rv-grip" aria-hidden="true"></span><div><strong id="prap-sheet-title">Explorar</strong><button type="button" id="prap-sheet-close" aria-label="Cerrar panel">×</button></div></div>
 <div class="rv-project"><h3>Proyecto demostrativo</h3><p>Fotogrametría aérea</p><div class="rv-location"><i data-lucide="map-pin" aria-hidden="true"></i> Ubicación en Puerto Rico</div><div class="rv-location">Ver ubicación en Google Maps ↗</div><div class="rv-metrics"><div><small>Área</small><strong>— <small>acres</small></strong></div><div><small>GSD</small><strong>— <small>cm/px</small></strong></div></div></div>
 <div class="rv-tabs rv-mode" role="group" aria-label="Workspace mode"><button data-mode="explore" aria-pressed="true" type="button">Explorar</button><button data-mode="analysis" aria-pressed="false" type="button">Analizar</button></div>
 <div class="rv-section" id="prap-rv-explore"><div class="rv-subhead">Detalle del mapa</div><small>Ortomosaico · Vista ilustrativa</small><div class="rv-ghost">Encuadrar proyecto</div></div>
@@ -738,15 +798,21 @@ html.prap-geo-route #prap-home{display:none!important}
 <div class="rv-tools" aria-label="Navigation preview"><button type="button" data-map-action="in" aria-label="Acercar">+</button><button type="button" data-map-action="out" aria-label="Alejar">−</button><button type="button" data-map-action="reset" aria-label="Encuadrar">⌖</button><button type="button" data-map-action="left" aria-label="Girar izquierda">↶</button><button type="button" data-map-action="right" aria-label="Girar derecha">↷</button></div>
 <div class="rv-scale">Escala ilustrativa<div></div></div><div class="rv-stage-label">Vista demostrativa</div></div>
 </div>
-<div class="rv-foot">Solo para referencia · Imagen ilustrativa · Herramientas de medición sujetas a la exactitud validada del proyecto.</div>
+<nav class="rv-mobile-dock" aria-label="Herramientas del visor">
+<button type="button" data-mobile-tab="explore" aria-controls="prap-rv-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/></svg>Explorar</button>
+<button type="button" data-mobile-tab="layers" aria-controls="prap-rv-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>Capas</button>
+<button type="button" data-mobile-tab="measure" aria-controls="prap-rv-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 16 13-13 5 5L8 21zM7 12l2 2m2-6 2 2m2-6 2 2"/></svg>Medir</button>
+<button type="button" data-mobile-tab="model" aria-controls="prap-rv-panel" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5m-9 5v8"/></svg>Modelo</button>
+<button type="button" data-mobile-tab="files" aria-controls="prap-rv-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>Archivos</button>
+</nav><div class="rv-foot">Solo para referencia · Imagen ilustrativa · Herramientas de medición sujetas a la exactitud validada del proyecto.</div>
 </div>
-<div class="rv-caption"><span data-en="Interface based on the existing GeoViewer. Illustrative project, not a live client map." data-es="Interfaz basada en el GeoViewer existente. Proyecto ilustrativo, no mapa de un cliente.">Interface based on the existing GeoViewer. Illustrative project, not a live client map.</span><a class="button primary" href="https://geoview.praerialphoto.com/" target="_blank" rel="noopener" data-en="Client Login" data-es="Acceso clientes">Client Login</a></div>
+<div class="rv-caption"><span data-en="Interface based on the existing GeoViewer. Illustrative project, not a live client map." data-es="Interfaz basada en el GeoViewer existente. Proyecto ilustrativo, no mapa de un cliente.">Interface based on the existing GeoViewer. Illustrative project, not a live client map.</span></div>
 </section>
 <section id="prap-progress" class="section progress">
 <div class="section-title"><h2 data-en="Construction Progress" data-es="Progreso de construcción">Construction Progress</h2><p data-en="Visual records across project milestones, from site preparation to completion." data-es="Registros visuales a través de las etapas del proyecto, desde la preparación hasta su finalización.">Visual records across project milestones, from site preparation to completion.</p></div>
-<div class="compare" id="prap-compare"><div class="sprite before"></div><div class="sprite after"></div><div class="split-line"></div><div class="split-handle">↔</div><span class="comparison-label left" data-en="EARLIER STAGE" data-es="ETAPA INICIAL">EARLIER STAGE</span><span class="comparison-label right" data-en="LATER STAGE" data-es="ETAPA POSTERIOR">LATER STAGE</span></div>
+<div class="compare" id="prap-compare"><img class="before" src="assets/construction-before.webp" width="288" height="155" loading="lazy" decoding="async" alt="Earlier aerial view of the construction site from Google imagery"><img class="after" src="assets/construction-after.webp" width="288" height="155" loading="lazy" decoding="async" alt="Later aerial view of the same site with photogrammetry"><div class="split-line"></div><div class="split-handle">↔</div><span class="comparison-label left" data-en="BEFORE" data-es="ANTES">BEFORE</span><span class="comparison-label right" data-en="AFTER" data-es="DESPUÉS">AFTER</span></div>
 <input class="range" type="range" id="prap-range" value="50" min="0" max="100" aria-label="Compare construction stages">
-<p class="note" data-en="Illustrative comparison of construction stages; not a measured project." data-es="Comparación ilustrativa de etapas de construcción; no corresponde a un proyecto medido.">Illustrative comparison of construction stages; not a measured project.</p>
+<p class="note" data-en="Before: Google imagery supplied by the owner. After: aerial photogrammetry. Visual comparison only; not a measurement of change." data-es="Antes: imagen de Google suministrada por el propietario. Después: fotogrametría aérea. Comparación visual; no constituye una medición del cambio.">Before: Google imagery supplied by the owner. After: aerial photogrammetry. Visual comparison only; not a measurement of change.</p>
 </section>
 <section class="section quality">
 <div class="section-title"><h2 data-en="Accuracy & Quality" data-es="Exactitud y calidad">Accuracy &amp; Quality</h2><p data-en="Clear documentation of the methodology and limitations of each deliverable." data-es="Documentación clara de la metodología y las limitaciones de cada entregable.">Clear documentation of the methodology and limitations of each deliverable.</p></div>
@@ -762,7 +828,7 @@ html.prap-geo-route #prap-home{display:none!important}
 <div class="login-card admin-card"><div class="admin-copy"><h3 data-en="Administrative Access" data-es="Acceso administrativo">Administrative Access</h3><p data-en="Authorized personnel only." data-es="Solo personal autorizado.">Authorized personnel only.</p></div><a class="button admin-button" href="https://admin.praerialphoto.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="shield-check" aria-hidden="true"></i><span data-en="Admin Login" data-es="Admin Login">Admin Login</span></a></div></div>
 </section>
 <section class="cta"><h2 data-en="Let’s document your next project." data-es="Documentemos tu próximo proyecto.">Let’s document your next project.</h2><a class="button black" href="#contact" data-en="Request a proposal" data-es="Solicitar propuesta">Request a proposal</a></section>
-<footer class="footer"><a class="brand" href="#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>PROD · v0.2.1</span><span data-en="Illustrative preview" data-es="Vista ilustrativa">Illustrative preview</span></footer>
+<footer class="footer"><a class="brand" href="#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>PROD · v0.2.3</span><span data-en="Illustrative preview" data-es="Vista ilustrativa">Illustrative preview</span></footer>
 </section>
     </template>
     <!-- Lightbox Modal (Pantalla Completa) -->
@@ -798,17 +864,35 @@ panorama:{en:'Immersive spherical imagery to document a site from selected captu
 let zoom=1,rotation=0;
 const stage=root.querySelector('#prap-rv-stage'), panel=root.querySelector('#prap-rv-panel');
 let mode='explore';
+const mobileQuery=matchMedia('(max-width:700px),(max-width:950px) and (max-height:550px)');
+const workspace=root.querySelector('#prap-rv-workspace'), dock=root.querySelector('.rv-mobile-dock'), desktopToggle=root.querySelector('#prap-toggle-panel');
+const mobileButtons=[...dock.querySelectorAll('[data-mobile-tab]')];
+let mobileCategory='explore',desktopOpen=true;
+function setPanel(open){panel.hidden=!open;workspace.classList.toggle('panel-closed',!open);desktopToggle.setAttribute('aria-expanded',String(open));mobileButtons.forEach(b=>b.setAttribute('aria-expanded',String(open&&mobileQuery.matches&&b.dataset.mobileTab===mobileCategory)));}
+function updateDock(){mobileButtons.forEach(b=>{const c=b.dataset.mobileTab;b.hidden=layer==='mesh'?['layers','measure'].includes(c):c==='model';});}
+function mobileLayout(){if(mobileQuery.matches){panel.dataset.category=mobileCategory;setPanel(false);}else{delete panel.dataset.category;setPanel(desktopOpen);}}
+mobileQuery.addEventListener('change',mobileLayout);
+mobileLayout();
+mobileButtons.forEach(b=>b.addEventListener('click',()=>{const next=b.dataset.mobileTab;if(!panel.hidden&&mobileCategory===next){setPanel(false);return;}mobileCategory=next;panel.dataset.category=next;root.querySelector('#prap-sheet-title').textContent=b.textContent.trim();mode=next==='measure'?'analysis':'explore';showMode();setPanel(true);}));
+root.querySelector('#prap-sheet-close').addEventListener('click',()=>{setPanel(false);mobileButtons.find(b=>b.dataset.mobileTab===mobileCategory)?.focus();});
+
 const updateView=()=>{stage.style.setProperty('--map-zoom',zoom);stage.style.setProperty('--map-rotation',rotation+'deg');root.querySelector('#prap-rv-compass small').textContent=rotation+'°';};
 const showMode=()=>{root.querySelector('#prap-rv-analysis').hidden=mode!=='analysis'||layer==='mesh';root.querySelector('#prap-rv-layers').hidden=layer==='mesh';root.querySelector('#prap-rv-explore').hidden=layer==='mesh';root.querySelector('#prap-rv-model').hidden=layer!=='mesh';root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));};
-const displayLayer=(name)=>{layer=name;zoom=1;rotation=0;updateView();root.querySelector('#prap-view-layer').className='viewer-photo '+name;root.querySelector('#prap-view-layer').setAttribute('aria-label',name==='mesh'?'Vista ilustrativa de modelo 3D de construcción':'Vista aérea ilustrativa de un proyecto de construcción');root.querySelector('#prap-layer-label').textContent=name==='mesh'?'Modelo 3D texturizado':'Ortomosaico interactivo';root.querySelectorAll('[data-layer]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layer===name)));showMode();};
+const displayLayer=(name)=>{layer=name;zoom=1;rotation=0;updateView();root.querySelector('#prap-view-layer').className='viewer-photo '+name;root.querySelector('#prap-view-layer').setAttribute('aria-label',name==='mesh'?'Vista ilustrativa de modelo 3D de construcción':'Vista aérea ilustrativa de un proyecto de construcción');root.querySelector('#prap-layer-label').textContent=name==='mesh'?'Modelo 3D texturizado':'Ortomosaico interactivo';root.querySelectorAll('[data-layer]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layer===name)));showMode();updateDock();if(mobileQuery.matches)setPanel(false);};
 root.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>displayLayer(b.dataset.layer)));
 root.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;if(mode==='analysis'&&layer==='mesh')displayLayer('ortho');showMode();}));
 root.querySelectorAll('[data-map-action]').forEach(b=>b.addEventListener('click',()=>{switch(b.dataset.mapAction){case'in':zoom=Math.min(2,zoom+.15);break;case'out':zoom=Math.max(1,zoom-.15);break;case'left':rotation-=15;break;case'right':rotation+=15;break;case'reset':zoom=1;rotation=0;break;}updateView();}));
-root.querySelector('#prap-toggle-panel').addEventListener('click',e=>{panel.hidden=!panel.hidden;e.currentTarget.setAttribute('aria-expanded',String(!panel.hidden));root.querySelector('#prap-rv-workspace').classList.toggle('panel-closed',panel.hidden);});
+desktopToggle.addEventListener('click',()=>{desktopOpen=panel.hidden;setPanel(desktopOpen);});
 root.querySelectorAll('[data-service]').forEach(b=>b.addEventListener('click',()=>{service=b.dataset.service;root.querySelectorAll('[data-service]').forEach(s=>s.setAttribute('aria-pressed',String(s===b)));root.querySelector('#prap-service-detail').textContent=serviceDetails[service][lang];if(service==='ortho'||service==='mesh')displayLayer(service);}));
-root.querySelector('#prap-range').addEventListener('input',e=>root.querySelector('#prap-compare').style.setProperty('--split',e.target.value+'%'));
+const compare=root.querySelector('#prap-compare'), range=root.querySelector('#prap-range');
+range.addEventListener('input',()=>compare.style.setProperty('--split',range.value+'%'));
+function moveCompare(e){const b=compare.getBoundingClientRect();range.value=Math.round(Math.max(0,Math.min(1,(e.clientX-b.left)/b.width))*100);range.dispatchEvent(new Event('input'));}
+compare.addEventListener('pointerdown',e=>{if(e.button!==0)return;compare.setPointerCapture(e.pointerId);moveCompare(e);});
+compare.addEventListener('pointermove',e=>{if(compare.hasPointerCapture(e.pointerId))moveCompare(e);});
+updateDock();
 
-return function applyGeoLanguage(value){lang=value==='es'?'es':'en';root.lang=lang;root.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.dataset[lang]});root.querySelector('#prap-service-detail').textContent=serviceDetails[service][lang];};
+function applyGeoLanguage(value){lang=value==='es'?'es':'en';root.lang=lang;root.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.dataset[lang]});root.querySelector('#prap-service-detail').textContent=serviceDetails[service][lang];};
+applyGeoLanguage.dispose=()=>mobileQuery.removeEventListener('change',mobileLayout);return applyGeoLanguage;
 }
 
         let geoLanguageUpdate=null;
@@ -964,7 +1048,7 @@ return function applyGeoLanguage(value){lang=value==='es'?'es':'en';root.lang=la
                         geoLanguageUpdate=initGeoViewer(host.querySelector('#prap-preview'));
                         geoLanguageUpdate(document.documentElement.lang);
                     }else{
-                        geoLanguageUpdate=null;host.replaceChildren();
+                        geoLanguageUpdate?.dispose?.();geoLanguageUpdate=null;host.replaceChildren();
                         switchHomeVideos(true);reveal();
                     }
                     document.title=isGeo?'Geo Viewer · Mapping & Photogrammetry | Puerto Rico Aerial Photography':originalTitle;
