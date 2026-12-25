@@ -703,8 +703,12 @@ html.prap-geo-route #prap-home{display:none!important}
 @media(max-width:360px){#prap-preview .hero h1{font-size:36px}#prap-preview .service-grid{grid-template-columns:1fr}}
 
 /* Source photographs share the exact same native aspect ratio. */
-#prap-preview .compare{aspect-ratio:288/155;max-width:920px;margin:0 auto;touch-action:pan-y;cursor:ew-resize}
-#prap-preview .compare img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#prap-preview .compare{aspect-ratio:288/150;max-width:920px;margin:0 auto;touch-action:pan-y;cursor:ew-resize}
+#prap-preview .compare img{display:block;width:100%;height:auto;aspect-ratio:288/155;object-fit:contain;pointer-events:none}
+/* Align the central photogrammetry vertically by 5 native image pixels. Crop the
+   shared display area instead of resampling or altering either source photo. */
+#prap-preview .compare .before{top:auto;bottom:0}
+#prap-preview .compare .after{top:0;bottom:auto}
 #prap-preview .compare .split-handle,#prap-preview .compare .split-line,#prap-preview .compare .comparison-label{pointer-events:none}
 #prap-preview .range{display:block;max-width:920px;margin:12px auto 0;min-height:36px}
 #prap-preview .rv-mobile-dock,#prap-preview .rv-sheet-head,#prap-preview .rv-actions .rv-mobile-indicators{display:none}
@@ -802,7 +806,7 @@ html.prap-geo-route #prap-home{display:none!important}
 <button type="button" data-mobile-tab="files" aria-controls="prap-rv-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>Archivos</button>
 </nav><div class="rv-foot">Solo para referencia · Imagen ilustrativa · Herramientas de medición sujetas a la exactitud validada del proyecto.</div>
 </div>
-<div class="rv-caption"><span data-en="Interface based on the existing GeoViewer. Illustrative project, not a live client map." data-es="Interfaz basada en el GeoViewer existente. Proyecto ilustrativo, no mapa de un cliente.">Interface based on the existing GeoViewer. Illustrative project, not a live client map.</span><a class="button primary" href="https://geoview.praerialphoto.com/" target="_blank" rel="noopener" data-en="Client Login" data-es="Acceso clientes">Client Login</a></div>
+<div class="rv-caption"><span data-en="Interface based on the existing GeoViewer. Illustrative project, not a live client map." data-es="Interfaz basada en el GeoViewer existente. Proyecto ilustrativo, no mapa de un cliente.">Interface based on the existing GeoViewer. Illustrative project, not a live client map.</span></div>
 </section>
 <section id="prap-progress" class="section progress">
 <div class="section-title"><h2 data-en="Construction Progress" data-es="Progreso de construcción">Construction Progress</h2><p data-en="Visual records across project milestones, from site preparation to completion." data-es="Registros visuales a través de las etapas del proyecto, desde la preparación hasta su finalización.">Visual records across project milestones, from site preparation to completion.</p></div>
@@ -824,7 +828,7 @@ html.prap-geo-route #prap-home{display:none!important}
 <div class="login-card admin-card"><div class="admin-copy"><h3 data-en="Administrative Access" data-es="Acceso administrativo">Administrative Access</h3><p data-en="Authorized personnel only." data-es="Solo personal autorizado.">Authorized personnel only.</p></div><a class="button admin-button" href="https://admin.praerialphoto.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="shield-check" aria-hidden="true"></i><span data-en="Admin Login" data-es="Admin Login">Admin Login</span></a></div></div>
 </section>
 <section class="cta"><h2 data-en="Let’s document your next project." data-es="Documentemos tu próximo proyecto.">Let’s document your next project.</h2><a class="button black" href="#contact" data-en="Request a proposal" data-es="Solicitar propuesta">Request a proposal</a></section>
-<footer class="footer"><a class="brand" href="#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>DEV · v0.2.2</span><span data-en="DEV · illustrative preview" data-es="DEV · vista ilustrativa">DEV · illustrative preview</span></footer>
+<footer class="footer"><a class="brand" href="#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>DEV · v0.2.3</span><span data-en="DEV · illustrative preview" data-es="DEV · vista ilustrativa">DEV · illustrative preview</span></footer>
 </section>
     </template>
     <!-- Lightbox Modal (Pantalla Completa) -->
