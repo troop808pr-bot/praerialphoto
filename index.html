@@ -862,7 +862,7 @@ html.prap-geo-route #prap-home{display:none!important}
 <div class="login-card admin-card"><div class="admin-copy"><h3 data-en="Administrative Access" data-es="Acceso administrativo">Administrative Access</h3><p data-en="Authorized personnel only." data-es="Solo personal autorizado.">Authorized personnel only.</p></div><a class="button admin-button" href="https://admin.praerialphoto.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="shield-check" aria-hidden="true"></i><span data-en="Admin Login" data-es="Admin Login">Admin Login</span></a></div></div>
 </section>
 <section class="cta"><h2 data-en="Let’s document your next project." data-es="Documentemos tu próximo proyecto.">Let’s document your next project.</h2><a class="button black" href="#contact" data-en="Request a proposal" data-es="Solicitar propuesta">Request a proposal</a></section>
-<footer class="footer"><a class="brand" href="#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>DEV · v0.2.5</span><span data-en="DEV · illustrative preview" data-es="DEV · vista ilustrativa">DEV · illustrative preview</span></footer>
+<footer class="footer"><a class="brand" href="#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>DEV · v0.2.6</span><span data-en="DEV · illustrative preview" data-es="DEV · vista ilustrativa">DEV · illustrative preview</span></footer>
 </section>
     </template>
     <!-- Lightbox Modal (Pantalla Completa) -->
@@ -893,7 +893,7 @@ function createPanorama(root,getLang){
  const card=root.querySelector('#prap-panorama'),stage=root.querySelector('#prap-pano-stage'),status=root.querySelector('#prap-pano-status');
  const buttons=[...card.querySelectorAll('[data-pano]')],autoButton=buttons.find(b=>b.dataset.pano==='auto'),fullButton=buttons.find(b=>b.dataset.pano==='full');
  const src='assets/construction-panorama.webp?v=025',PI=Math.PI,rad=PI/180,clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
- let active=false,epoch=0,canvas=null,gl=null,program=null,buffer=null,texture=null,img=null,resize=null,observer=null,handlers=null,frame=0,last=0,ready=false,visible=false,auto=false,yaw=0,pitch=-20*rad,fov=78*rad,loc=null,points=new Map(),pinch=0,message='loading';
+ let active=false,epoch=0,canvas=null,gl=null,program=null,buffer=null,texture=null,img=null,resize=null,observer=null,handlers=null,frame=0,last=0,ready=false,visible=false,auto=false,yaw=0,pitch=-20*rad,fov=78*rad,loc=null,cpu=null,points=new Map(),pinch=0,message='loading';
  const copy={loading:['Loading 360° view…','Cargando vista 360°…'],fallback:['Interactive view is unavailable on this device. Full panoramic image shown.','Vista interactiva no disponible en este dispositivo. Se muestra la imagen panorámica.'],error:['Unable to load the panorama. Select another service and try again.','No se pudo cargar la panorámica. Selecciona otro servicio y vuelve a intentarlo.']};
  const labels={left:['Rotate left','Girar a la izquierda'],right:['Rotate right','Girar a la derecha'],in:['Zoom in','Acercar'],out:['Zoom out','Alejar']};
  function language(){const i=getLang()==='es'?1:0;status.textContent=copy[message]?.[i]||'';buttons.forEach(b=>{if(labels[b.dataset.pano])b.setAttribute('aria-label',labels[b.dataset.pano][i])});if(canvas)canvas.setAttribute('aria-label',i?'Panorama interactivo. Usa las flechas para girar y más o menos para acercar.':'Interactive panorama. Use arrow keys to look around and plus or minus to zoom.');}
@@ -908,10 +908,39 @@ function createPanorama(root,getLang){
  function changeZoom(scale){fov=clamp(fov*scale,28*rad,100*rad);schedule()}
  function draw(t){frame=0;if(!active||!ready||!visible||document.hidden)return;
   if(auto&&last)yaw=(yaw+Math.min(t-last,60)*0.000095)%(2*PI);last=auto?t:0;
+  if(cpu){drawCPU();if(auto)schedule();return}
   const dpr=Math.min(devicePixelRatio||1,2),w=Math.max(1,Math.min(2304,Math.round(canvas.clientWidth*dpr))),h=Math.max(1,Math.min(1500,Math.round(canvas.clientHeight*dpr)));
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
   gl.viewport(0,0,w,h);gl.useProgram(program);gl.uniform2f(loc.cs,Math.cos(yaw),Math.sin(yaw));gl.uniform2f(loc.cp,Math.cos(pitch),Math.sin(pitch));gl.uniform2f(loc.scale,w/h*Math.tan(fov/2),Math.tan(fov/2));gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(auto)schedule();
  }
+ function drawCPU(){
+  // Reproject the equirectangular texture in software when WebGL is unavailable.
+  const aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight);
+  const w=Math.max(1,Math.min(860,Math.round(canvas.clientWidth))),h=Math.max(1,Math.min(620,Math.round(w/aspect)));
+  if(canvas.width!==w||canvas.height!==h||!cpu.out){canvas.width=w;canvas.height=h;cpu.out=cpu.ctx.createImageData(w,h)}
+  const out=cpu.out.data,src=cpu.pixels,sw=cpu.sw,sh=cpu.sh,t=Math.tan(fov/2),sx=aspect*t,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),TAU=2*PI;
+  const xcoords=new Float32Array(w);for(let x=0;x<w;x++)xcoords[x]=((x+.5)/w*2-1)*sx;
+  let k=0;
+  for(let y=0;y<h;y++){
+   const vy=(1-(y+.5)/h*2)*t, ry=vy*cp+sp,rz=cp-vy*sp;
+   for(let x=0;x<w;x++){
+    const vx=xcoords[x],dx=vx*cy+rz*sy,dz=rz*cy-vx*sy;
+    const u=(Math.atan2(dx,dz)/TAU+.5)*sw, v=(.5-Math.asin(clamp(ry/Math.sqrt(vx*vx+vy*vy+1),-1,1))/PI)*sh;
+    const ix=(Math.floor(u)%sw+sw)%sw,iy=clamp(Math.floor(v),0,sh-1),i=(iy*sw+ix)*4;
+    out[k++]=src[i];out[k++]=src[i+1];out[k++]=src[i+2];out[k++]=255;
+   }
+  }
+  cpu.ctx.putImageData(cpu.out,0,0);
+ }
+ function initCPU(){
+  releaseGL();canvas?.remove();canvas=null;makeCanvas();
+  const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw Error('Canvas unavailable');
+  const textureCanvas=document.createElement('canvas');textureCanvas.width=img.naturalWidth;textureCanvas.height=img.naturalHeight;
+  const tc=textureCanvas.getContext('2d',{willReadFrequently:true});tc.drawImage(img,0,0);
+  cpu={ctx,pixels:tc.getImageData(0,0,textureCanvas.width,textureCanvas.height).data,sw:textureCanvas.width,sh:textureCanvas.height,out:null};
+  textureCanvas.width=textureCanvas.height=1;ready=true;setStatus('');controls(true);schedule();
+ }
+ function interactiveFallback(){try{initCPU()}catch{fallback()}}
  function compile(kind,source){const shader=gl.createShader(kind);gl.shaderSource(shader,source);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){gl.deleteShader(shader);throw Error('Panorama shader unavailable')}return shader}
  function initWebGL(){
   gl=canvas.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:false,powerPreference:'low-power'});
@@ -923,7 +952,7 @@ function createPanorama(root,getLang){
   texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);if(gl.getError()!==gl.NO_ERROR)throw Error('Panorama texture unavailable');
   gl.uniform1i(gl.getUniformLocation(program,'tex'),0);loc={cs:gl.getUniformLocation(program,'cs'),cp:gl.getUniformLocation(program,'cp'),scale:gl.getUniformLocation(program,'scale')};
  }
- function releaseGL(){stopFrame();ready=false;if(gl){try{if(texture)gl.deleteTexture(texture);if(buffer)gl.deleteBuffer(buffer);if(program)gl.deleteProgram(program)}catch{}gl=null}program=buffer=texture=loc=null}
+ function releaseGL(){stopFrame();ready=false;cpu=null;if(gl){try{if(texture)gl.deleteTexture(texture);if(buffer)gl.deleteBuffer(buffer);if(program)gl.deleteProgram(program)}catch{}gl=null}program=buffer=texture=loc=null}
  function fallback(){releaseGL();canvas?.remove();canvas=null;if(img){img.alt=getLang()==='es'?'Panorámica aérea del proyecto':'Aerial panorama of the construction site';stage.prepend(img)}setStatus('fallback');status.style.inset='auto 0 0';controls(false)}
  function onPointer(e){if(!ready||e.button!==0)return;setAuto(false);canvas.setPointerCapture(e.pointerId);points.set(e.pointerId,[e.clientX,e.clientY]);if(points.size===2){let [a,b]=points.values();pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}}
  function onMove(e){if(!points.has(e.pointerId))return;const prev=points.get(e.pointerId);points.set(e.pointerId,[e.clientX,e.clientY]);if(points.size===2){let [a,b]=points.values();const distance=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch>0&&distance>0)changeZoom(pinch/distance);pinch=distance}else if(points.size===1)move(e.clientX-prev[0],e.clientY-prev[1])}
@@ -931,11 +960,12 @@ function createPanorama(root,getLang){
  function key(e){if(!ready)return;const keys=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','_','Home'];if(!keys.includes(e.key))return;e.preventDefault();setAuto(false);switch(e.key){case'ArrowLeft':yaw-=8*rad;break;case'ArrowRight':yaw+=8*rad;break;case'ArrowUp':pitch=clamp(pitch+8*rad,-85*rad,85*rad);break;case'ArrowDown':pitch=clamp(pitch-8*rad,-85*rad,85*rad);break;case'+':case'=':changeZoom(.85);break;case'-':case'_':changeZoom(1.18);break;case'Home':reset();break}schedule()}
  async function full(){if(!active)return;if(document.fullscreenElement===card){await document.exitFullscreen();return}if(card.classList.contains('pano-expanded')){card.classList.remove('pano-expanded');syncFull();schedule();return}try{if(!card.requestFullscreen)throw Error('unavailable');await card.requestFullscreen()}catch{if(!active)return;card.classList.add('pano-expanded');syncFull();schedule()}}
  function hide(){if(!active)return;active=false;epoch++;setAuto(false);stopFrame();if(document.fullscreenElement===card)document.exitFullscreen().catch(()=>{});card.classList.remove('pano-expanded');syncFull();handlers?.abort();handlers=null;resize?.disconnect();resize=null;observer?.disconnect();observer=null;points.clear();pinch=0;releaseGL();canvas?.remove();canvas=null;if(img){img.onload=img.onerror=null;img.removeAttribute('src');img.remove();img=null}card.hidden=true;visible=false;status.style.inset='';setStatus('loading')}
+ function makeCanvas(){const signal=handlers.signal;canvas=document.createElement('canvas');canvas.tabIndex=0;canvas.setAttribute('role','img');stage.prepend(canvas);language();canvas.addEventListener('pointerdown',onPointer,{signal});canvas.addEventListener('pointermove',onMove,{signal});['pointerup','pointercancel','lostpointercapture'].forEach(n=>canvas.addEventListener(n,onEnd,{signal}));canvas.addEventListener('wheel',e=>{if(!ready)return;e.preventDefault();setAuto(false);changeZoom(Math.exp(clamp(e.deltaY,-200,200)*.002))},{passive:false,signal});canvas.addEventListener('keydown',key,{signal});canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(active)interactiveFallback()},{signal});}
  function show(){if(active)return;active=true;const current=++epoch;card.hidden=false;controls(false);reset();setStatus('loading');handlers=new AbortController();const signal=handlers.signal;
-  canvas=document.createElement('canvas');canvas.tabIndex=0;canvas.setAttribute('role','img');stage.prepend(canvas);language();canvas.addEventListener('pointerdown',onPointer,{signal});canvas.addEventListener('pointermove',onMove,{signal});['pointerup','pointercancel','lostpointercapture'].forEach(n=>canvas.addEventListener(n,onEnd,{signal}));canvas.addEventListener('wheel',e=>{if(!ready)return;e.preventDefault();setAuto(false);changeZoom(Math.exp(clamp(e.deltaY,-200,200)*.002))},{passive:false,signal});canvas.addEventListener('keydown',key,{signal});canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(active)fallback()},{signal});
+  makeCanvas();
   document.addEventListener('fullscreenchange',()=>{syncFull();schedule()},{signal});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&card.classList.contains('pano-expanded')){card.classList.remove('pano-expanded');syncFull();schedule()}},{signal});document.addEventListener('visibilitychange',()=>{if(document.hidden){stopFrame()}else schedule()},{signal});
   visible=true;if('IntersectionObserver'in window){observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(!visible)stopFrame();else schedule()},{threshold:0});observer.observe(stage)}if('ResizeObserver'in window){resize=new ResizeObserver(schedule);resize.observe(stage)}else window.addEventListener('resize',schedule,{signal});
-  img=new Image();img.decoding='async';img.onload=()=>{if(!active||epoch!==current)return;try{initWebGL();ready=true;setStatus('');controls(true);schedule()}catch{fallback()}};img.onerror=()=>{if(active&&epoch===current){setStatus('error');controls(false)}};img.src=src;
+  img=new Image();img.decoding='async';img.onload=()=>{if(!active||epoch!==current)return;try{initWebGL();ready=true;setStatus('');controls(true);schedule()}catch{interactiveFallback()}};img.onerror=()=>{if(active&&epoch===current){setStatus('error');controls(false)}};img.src=src;
  }
  buttons.forEach(b=>b.addEventListener('click',()=>{if(!active)return;let a=b.dataset.pano;if(a==='full'){full();return}if(!ready)return;if(a==='auto'){setAuto(!auto);return}setAuto(false);switch(a){case'left':yaw-=15*rad;break;case'right':yaw+=15*rad;break;case'in':changeZoom(.85);break;case'out':changeZoom(1.18);break;case'reset':reset();break}schedule()}));
  return {show,hide,language};
