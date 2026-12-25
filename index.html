@@ -33,28 +33,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'deep-black': '#111111',
-                        'luxury-dark': '#050505',
-                        'clean-white': '#FFFFFF',
-                        'ocean-blue': '#0A2342',
-                        'soft-gray': '#F5F5F7',
-                        'accent-gold': '#C5A059',
-                    },
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'serif'],
-                        sans: ['"Montserrat"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Locally compiled Tailwind CSS (v3.4.19) -->
+    <link rel="stylesheet" href="assets/tailwind.min.css?v=028">
 
     <!-- Custom CSS for Animations and Parallax -->
     <style>
@@ -839,31 +819,31 @@ body.prap-pano-locked{overflow:hidden!important}
 </section>
 <section id="prap-geo" class="section viewer">
 <div class="viewer-copy"><div class="eyebrow">PR Aerial GeoViewer</div><h2 data-en="Explore every detail." data-es="Explora cada detalle.">Explore every detail.</h2><p data-en="Review your orthomosaic and 3D model, switch map layers, explore terrain and access technical documentation from the same workspace." data-es="Consulta tu ortomosaico y modelo 3D, cambia las capas, explora el terreno y accede a la documentación técnica desde un mismo espacio.">Review your orthomosaic and 3D model, switch map layers, explore terrain and access technical documentation from the same workspace.</p></div>
-<div class="real-viewer" aria-label="Representative interface of PR Aerial GeoViewer">
+<div class="real-viewer" aria-label="Representative interface of PR Aerial GeoViewer" data-aria-en="Representative interface of PR Aerial GeoViewer" data-aria-es="Interfaz representativa de PR Aerial GeoViewer">
 <div class="rv-head"><div class="rv-brand"><div class="rv-logo" aria-hidden="true"></div><div><strong>PR Aerial <em>GeoViewer</em></strong><small>Puerto Rico Aerial Photography</small></div></div>
-<div class="rv-tabs" role="group" aria-label="View"><button type="button" data-layer="ortho" aria-pressed="true">Mapa 2D</button><button type="button" data-layer="mesh" aria-pressed="false">Modelo 3D</button></div>
-<div class="rv-actions"><button type="button" id="prap-toggle-panel" aria-expanded="true"><i data-lucide="panel-left" aria-hidden="true"></i> Panel</button><span class="rv-gold">PDF ↓</span><span><i data-lucide="camera" aria-hidden="true"></i> Captura</span><span aria-label="Pantalla completa"><i data-lucide="maximize" aria-hidden="true"></i></span><span class="rv-mobile-indicators" aria-label="Vista representativa: captura y pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span></div></div>
+<div class="rv-tabs" role="group" aria-label="View" data-aria-en="View" data-aria-es="Vista"><button type="button" data-layer="ortho" aria-pressed="true" data-text-en="2D Map" data-text-es="Mapa 2D">2D Map</button><button type="button" data-layer="mesh" aria-pressed="false" data-text-en="3D Model" data-text-es="Modelo 3D">3D Model</button></div>
+<div class="rv-actions"><button type="button" id="prap-toggle-panel" aria-expanded="true"><i data-lucide="panel-left" aria-hidden="true"></i> Panel</button><span class="rv-gold">PDF ↓</span><span data-text-en="Snapshot" data-text-es="Captura"><i data-lucide="camera" aria-hidden="true"></i> Snapshot</span><span aria-label="Fullscreen" data-aria-en="Fullscreen" data-aria-es="Pantalla completa"><i data-lucide="maximize" aria-hidden="true"></i></span><span class="rv-mobile-indicators" aria-label="Illustrative view: snapshot and fullscreen" data-aria-en="Illustrative view: snapshot and fullscreen" data-aria-es="Vista representativa: captura y pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span></div></div>
 <div class="rv-workspace" id="prap-rv-workspace">
-<aside class="rv-panel" id="prap-rv-panel"><div class="rv-sheet-head"><span class="rv-grip" aria-hidden="true"></span><div><strong id="prap-sheet-title">Explorar</strong><button type="button" id="prap-sheet-close" aria-label="Cerrar panel">×</button></div></div>
-<div class="rv-project"><h3>Proyecto demostrativo</h3><p>Fotogrametría aérea</p><div class="rv-location"><i data-lucide="map-pin" aria-hidden="true"></i> Ubicación en Puerto Rico</div><div class="rv-location">Ver ubicación en Google Maps ↗</div><div class="rv-metrics"><div><small>Área</small><strong>— <small>acres</small></strong></div><div><small>GSD</small><strong>— <small>cm/px</small></strong></div></div></div>
-<div class="rv-tabs rv-mode" role="group" aria-label="Workspace mode"><button data-mode="explore" aria-pressed="true" type="button">Explorar</button><button data-mode="analysis" aria-pressed="false" type="button">Analizar</button></div>
-<div class="rv-section" id="prap-rv-explore"><div class="rv-subhead">Detalle del mapa</div><small>Ortomosaico · Vista ilustrativa</small><div class="rv-ghost">Encuadrar proyecto</div></div>
-<div class="rv-section" id="prap-rv-layers"><div class="rv-subhead">Capas del mapa</div><small>Mapa base</small><div class="rv-select">Sin mapa base <span>⌄</span></div><div class="rv-ghost">Ver Puerto Rico</div><div class="rv-check"><i data-lucide="check-square" aria-hidden="true" class="rv-check-on"></i> Ortomosaico</div><div class="rv-opacity">Opacidad ortomosaico <span>100%</span></div><div class="rv-track"><i></i></div><div class="rv-check"><i data-lucide="square" aria-hidden="true"></i> Curvas de nivel (1 m)</div><div class="rv-check"><i data-lucide="square" aria-hidden="true"></i> Elevaciones (DTM / DSM)</div></div>
-<div class="rv-section" id="prap-rv-analysis" hidden><div class="rv-subhead">Herramientas</div><div class="rv-select">Distancia <span>⌄</span></div><div class="rv-analysis-list"><span>Distancia</span><span>Área</span><span>Perfil de elevación</span><span>Coordenadas GPS</span></div></div>
-<div class="rv-section" id="prap-rv-model" hidden><div class="rv-subhead">Explorar el modelo</div><small>Arrastra para girar. Usa los botones + y −, la rueda o dos dedos para acercar y alejar.</small><div class="rv-ghost">Restablecer vista 3D</div></div>
-<div class="rv-section rv-doc"><div class="rv-subhead">Reporte Técnico</div><div class="rv-report"><span>PDF</span><div>Reporte técnico<small>Documento PDF</small></div><b>↓</b></div></div>
+<aside class="rv-panel" id="prap-rv-panel"><div class="rv-sheet-head"><span class="rv-grip" aria-hidden="true"></span><div><strong id="prap-sheet-title">Explore</strong><button type="button" id="prap-sheet-close" aria-label="Close panel" data-aria-en="Close panel" data-aria-es="Cerrar panel">×</button></div></div>
+<div class="rv-project"><h3 data-text-en="Demo project" data-text-es="Proyecto demostrativo">Demo project</h3><p data-text-en="Aerial photogrammetry" data-text-es="Fotogrametría aérea">Aerial photogrammetry</p><div class="rv-location" data-text-en="Location in Puerto Rico" data-text-es="Ubicación en Puerto Rico"><i data-lucide="map-pin" aria-hidden="true"></i> Location in Puerto Rico</div><div class="rv-location" data-text-en="View location in Google Maps ↗" data-text-es="Ver ubicación en Google Maps ↗">View location in Google Maps ↗</div><div class="rv-metrics"><div><small data-text-en="Area" data-text-es="Área">Area</small><strong>— <small>acres</small></strong></div><div><small>GSD</small><strong>— <small>cm/px</small></strong></div></div></div>
+<div class="rv-tabs rv-mode" role="group" aria-label="Workspace mode" data-aria-en="Workspace mode" data-aria-es="Modo de trabajo"><button data-mode="explore" aria-pressed="true" type="button" data-text-en="Explore" data-text-es="Explorar">Explore</button><button data-mode="analysis" aria-pressed="false" type="button" data-text-en="Analyze" data-text-es="Analizar">Analyze</button></div>
+<div class="rv-section" id="prap-rv-explore"><div class="rv-subhead" data-text-en="Map details" data-text-es="Detalle del mapa">Map details</div><small data-text-en="Orthomosaic · Illustrative view" data-text-es="Ortomosaico · Vista ilustrativa">Orthomosaic · Illustrative view</small><div class="rv-ghost" data-text-en="Fit project" data-text-es="Encuadrar proyecto">Fit project</div></div>
+<div class="rv-section" id="prap-rv-layers"><div class="rv-subhead" data-text-en="Map layers" data-text-es="Capas del mapa">Map layers</div><small data-text-en="Basemap" data-text-es="Mapa base">Basemap</small><div class="rv-select" data-text-en="No basemap" data-text-es="Sin mapa base">No basemap <span>⌄</span></div><div class="rv-ghost" data-text-en="View Puerto Rico" data-text-es="Ver Puerto Rico">View Puerto Rico</div><div class="rv-check" data-text-en="Orthomosaic" data-text-es="Ortomosaico"><i data-lucide="check-square" aria-hidden="true" class="rv-check-on"></i> Orthomosaic</div><div class="rv-opacity" data-text-en="Orthomosaic opacity" data-text-es="Opacidad ortomosaico">Orthomosaic opacity <span>100%</span></div><div class="rv-track"><i></i></div><div class="rv-check" data-text-en="Contour lines (1 m)" data-text-es="Curvas de nivel (1 m)"><i data-lucide="square" aria-hidden="true"></i> Contour lines (1 m)</div><div class="rv-check" data-text-en="Elevations (DTM / DSM)" data-text-es="Elevaciones (DTM / DSM)"><i data-lucide="square" aria-hidden="true"></i> Elevations (DTM / DSM)</div></div>
+<div class="rv-section" id="prap-rv-analysis" hidden><div class="rv-subhead" data-text-en="Tools" data-text-es="Herramientas">Tools</div><div class="rv-select" data-text-en="Distance" data-text-es="Distancia">Distance <span>⌄</span></div><div class="rv-analysis-list"><span data-text-en="Distance" data-text-es="Distancia">Distance</span><span data-text-en="Area" data-text-es="Área">Area</span><span data-text-en="Elevation profile" data-text-es="Perfil de elevación">Elevation profile</span><span data-text-en="GPS coordinates" data-text-es="Coordenadas GPS">GPS coordinates</span></div></div>
+<div class="rv-section" id="prap-rv-model" hidden><div class="rv-subhead" data-text-en="Explore the model" data-text-es="Explorar el modelo">Explore the model</div><small data-text-en="Drag to rotate. Use + and −, scroll or pinch to zoom." data-text-es="Arrastra para girar. Usa los botones + y −, la rueda o dos dedos para acercar y alejar.">Drag to rotate. Use + and −, scroll or pinch to zoom.</small><div class="rv-ghost" data-text-en="Reset 3D view" data-text-es="Restablecer vista 3D">Reset 3D view</div></div>
+<div class="rv-section rv-doc"><div class="rv-subhead" data-text-en="Technical Report" data-text-es="Reporte Técnico">Technical Report</div><div class="rv-report"><span>PDF</span><div data-text-en="Technical report" data-text-es="Reporte técnico">Technical report<small data-text-en="PDF document" data-text-es="Documento PDF">PDF document</small></div><b>↓</b></div></div>
 </aside>
-<div class="rv-stage" id="prap-rv-stage"><div class="rv-image-pane"><div id="prap-view-layer" class="viewer-photo ortho" role="img" aria-label="Vista aérea ilustrativa de un proyecto de construcción"></div></div><div class="rv-map-name"><strong>Proyecto demostrativo</strong><small id="prap-layer-label" aria-live="polite">Ortomosaico interactivo</small></div><div class="rv-compass" id="prap-rv-compass">N<span>↑</span><small>0°</small></div>
-<div class="rv-tools" aria-label="Navigation preview"><button type="button" data-map-action="in" aria-label="Acercar">+</button><button type="button" data-map-action="out" aria-label="Alejar">−</button><button type="button" data-map-action="reset" aria-label="Encuadrar">⌖</button><button type="button" data-map-action="left" aria-label="Girar izquierda">↶</button><button type="button" data-map-action="right" aria-label="Girar derecha">↷</button></div>
-<div class="rv-scale">Escala ilustrativa<div></div></div><div class="rv-stage-label">Vista demostrativa</div></div>
+<div class="rv-stage" id="prap-rv-stage"><div class="rv-image-pane"><div id="prap-view-layer" class="viewer-photo ortho" role="img" aria-label="Illustrative aerial view of a construction site"></div></div><div class="rv-map-name"><strong data-text-en="Demo project" data-text-es="Proyecto demostrativo">Demo project</strong><small id="prap-layer-label" aria-live="polite">Interactive orthomosaic</small></div><div class="rv-compass" id="prap-rv-compass">N<span>↑</span><small>0°</small></div>
+<div class="rv-tools" aria-label="Navigation preview" data-aria-en="Navigation preview" data-aria-es="Vista previa de navegación"><button type="button" data-map-action="in" aria-label="Zoom in" data-aria-en="Zoom in" data-aria-es="Acercar">+</button><button type="button" data-map-action="out" aria-label="Zoom out" data-aria-en="Zoom out" data-aria-es="Alejar">−</button><button type="button" data-map-action="reset" aria-label="Fit project" data-aria-en="Fit project" data-aria-es="Encuadrar">⌖</button><button type="button" data-map-action="left" aria-label="Rotate left" data-aria-en="Rotate left" data-aria-es="Girar izquierda">↶</button><button type="button" data-map-action="right" aria-label="Rotate right" data-aria-en="Rotate right" data-aria-es="Girar derecha">↷</button></div>
+<div class="rv-scale" data-text-en="Illustrative scale" data-text-es="Escala ilustrativa">Illustrative scale<div></div></div><div class="rv-stage-label" data-text-en="Demo view" data-text-es="Vista demostrativa">Demo view</div></div>
 </div>
-<nav class="rv-mobile-dock" aria-label="Herramientas del visor">
-<button type="button" data-mobile-tab="explore" aria-controls="prap-rv-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/></svg>Explorar</button>
-<button type="button" data-mobile-tab="layers" aria-controls="prap-rv-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>Capas</button>
-<button type="button" data-mobile-tab="measure" aria-controls="prap-rv-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 16 13-13 5 5L8 21zM7 12l2 2m2-6 2 2m2-6 2 2"/></svg>Medir</button>
-<button type="button" data-mobile-tab="model" aria-controls="prap-rv-panel" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5m-9 5v8"/></svg>Modelo</button>
-<button type="button" data-mobile-tab="files" aria-controls="prap-rv-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>Archivos</button>
-</nav><div class="rv-foot">Solo para referencia · Imagen ilustrativa · Herramientas de medición sujetas a la exactitud validada del proyecto.</div>
+<nav class="rv-mobile-dock" aria-label="Viewer tools" data-aria-en="Viewer tools" data-aria-es="Herramientas del visor">
+<button type="button" data-mobile-tab="explore" aria-controls="prap-rv-panel" aria-expanded="false" data-text-en="Explore" data-text-es="Explorar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/></svg>Explore</button>
+<button type="button" data-mobile-tab="layers" aria-controls="prap-rv-panel" aria-expanded="false" data-text-en="Layers" data-text-es="Capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>Layers</button>
+<button type="button" data-mobile-tab="measure" aria-controls="prap-rv-panel" aria-expanded="false" data-text-en="Measure" data-text-es="Medir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 16 13-13 5 5L8 21zM7 12l2 2m2-6 2 2m2-6 2 2"/></svg>Measure</button>
+<button type="button" data-mobile-tab="model" aria-controls="prap-rv-panel" aria-expanded="false" hidden data-text-en="Model" data-text-es="Modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5m-9 5v8"/></svg>Model</button>
+<button type="button" data-mobile-tab="files" aria-controls="prap-rv-panel" aria-expanded="false" data-text-en="Files" data-text-es="Archivos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>Files</button>
+</nav><div class="rv-foot" data-text-en="For reference only · Illustrative image · Measurement tools subject to validated project accuracy." data-text-es="Solo para referencia · Imagen ilustrativa · Herramientas de medición sujetas a la exactitud validada del proyecto.">For reference only · Illustrative image · Measurement tools subject to validated project accuracy.</div>
 </div>
 <div class="rv-caption"><span data-en="Interface based on the existing GeoViewer. Illustrative project, not a live client map." data-es="Interfaz basada en el GeoViewer existente. Proyecto ilustrativo, no mapa de un cliente.">Interface based on the existing GeoViewer. Illustrative project, not a live client map.</span></div>
 </section>
@@ -887,7 +867,7 @@ body.prap-pano-locked{overflow:hidden!important}
 <div class="login-card admin-card"><div class="admin-copy"><h3 data-en="Administrative Access" data-es="Acceso administrativo">Administrative Access</h3><p data-en="Authorized personnel only." data-es="Solo personal autorizado.">Authorized personnel only.</p></div><a class="button admin-button" href="https://admin.praerialphoto.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="shield-check" aria-hidden="true"></i><span data-en="Admin Login" data-es="Admin Login">Admin Login</span></a></div></div>
 </section>
 <section class="cta"><h2 data-en="Let’s document your next project." data-es="Documentemos tu próximo proyecto.">Let’s document your next project.</h2><a class="button black" href="#contact" data-en="Request a proposal" data-es="Solicitar propuesta">Request a proposal</a></section>
-<footer class="footer"><a class="brand" href="#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>PROD · v0.2.7</span></footer>
+<footer class="footer"><a class="brand" href="#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>PROD · v0.2.9</span></footer>
 </section>
     </template>
     <!-- Lightbox Modal (Pantalla Completa) -->
@@ -1027,7 +1007,7 @@ root.querySelector('#prap-sheet-close').addEventListener('click',()=>{setPanel(f
 
 const updateView=()=>{stage.style.setProperty('--map-zoom',zoom);stage.style.setProperty('--map-rotation',rotation+'deg');root.querySelector('#prap-rv-compass small').textContent=rotation+'°';};
 const showMode=()=>{root.querySelector('#prap-rv-analysis').hidden=mode!=='analysis'||layer==='mesh';root.querySelector('#prap-rv-layers').hidden=layer==='mesh';root.querySelector('#prap-rv-explore').hidden=layer==='mesh';root.querySelector('#prap-rv-model').hidden=layer!=='mesh';root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));};
-const displayLayer=(name)=>{layer=name;zoom=1;rotation=0;updateView();root.querySelector('#prap-view-layer').className='viewer-photo '+name;root.querySelector('#prap-view-layer').setAttribute('aria-label',name==='mesh'?'Vista ilustrativa de modelo 3D de construcción':'Vista aérea ilustrativa de un proyecto de construcción');root.querySelector('#prap-layer-label').textContent=name==='mesh'?'Modelo 3D texturizado':'Ortomosaico interactivo';root.querySelectorAll('[data-layer]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layer===name)));showMode();updateDock();if(mobileQuery.matches)setPanel(false);};
+const displayLayer=(name)=>{layer=name;zoom=1;rotation=0;updateView();root.querySelector('#prap-view-layer').className='viewer-photo '+name;updateLayerLanguage();root.querySelectorAll('[data-layer]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layer===name)));showMode();updateDock();if(mobileQuery.matches)setPanel(false);};
 root.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>displayLayer(b.dataset.layer)));
 root.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;if(mode==='analysis'&&layer==='mesh')displayLayer('ortho');showMode();}));
 root.querySelectorAll('[data-map-action]').forEach(b=>b.addEventListener('click',()=>{switch(b.dataset.mapAction){case'in':zoom=Math.min(2,zoom+.15);break;case'out':zoom=Math.max(1,zoom-.15);break;case'left':rotation-=15;break;case'right':rotation+=15;break;case'reset':zoom=1;rotation=0;break;}updateView();}));
@@ -1040,7 +1020,21 @@ compare.addEventListener('pointerdown',e=>{if(e.button!==0)return;compare.setPoi
 compare.addEventListener('pointermove',e=>{if(compare.hasPointerCapture(e.pointerId))moveCompare(e);});
 updateDock();
 
-function applyGeoLanguage(value){lang=value==='es'?'es':'en';root.lang=lang;root.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.dataset[lang]});root.querySelector('#prap-service-detail').textContent=serviceDetails[service][lang];panorama.language();};
+function updateLayerLanguage(){
+ const mesh=layer==='mesh',es=lang==='es';
+ root.querySelector('#prap-view-layer').setAttribute('aria-label',mesh?(es?'Vista ilustrativa de modelo 3D de construcción':'Illustrative view of a 3D construction model'):(es?'Vista aérea ilustrativa de un proyecto de construcción':'Illustrative aerial view of a construction site'));
+ root.querySelector('#prap-layer-label').textContent=mesh?(es?'Modelo 3D texturizado':'Textured 3D model'):(es?'Ortomosaico interactivo':'Interactive orthomosaic');
+}
+function updateViewerLanguage(){
+ root.querySelectorAll('[data-text-en]').forEach(el=>{
+  const node=[...el.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+  if(node)node.textContent=node.textContent.replace(node.textContent.trim(),el.dataset[lang==='es'?'textEs':'textEn']);
+ });
+ root.querySelectorAll('[data-aria-en]').forEach(el=>el.setAttribute('aria-label',el.dataset[lang==='es'?'ariaEs':'ariaEn']));
+ root.querySelector('#prap-sheet-title').textContent=mobileButtons.find(b=>b.dataset.mobileTab===mobileCategory).textContent.trim();
+ updateLayerLanguage();
+}
+function applyGeoLanguage(value){lang=value==='es'?'es':'en';root.lang=lang;root.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.dataset[lang]});root.querySelector('#prap-service-detail').textContent=serviceDetails[service][lang];updateViewerLanguage();panorama.language();};
 applyGeoLanguage.dispose=()=>{panorama.hide();mobileQuery.removeEventListener('change',mobileLayout)};return applyGeoLanguage;
 }
 
