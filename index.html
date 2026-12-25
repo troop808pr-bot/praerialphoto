@@ -761,10 +761,14 @@ html.prap-geo-route #prap-home{display:none!important}
 }
 
 /* On-demand spherical photography viewer; hidden for every other service. */
-#prap-preview .pano-card{margin:22px 0 0;background:#111;color:#fff;border:1px solid #3a352b;border-radius:12px;overflow:hidden;box-shadow:0 14px 34px #0002}
+#prap-preview .pano-card{margin:22px 0 0;scroll-margin-top:100px;background:#111;color:#fff;border:1px solid #3a352b;border-radius:12px;overflow:hidden;box-shadow:0 14px 34px #0002}
 #prap-preview .pano-head{padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #ffffff1a}
+#prap-preview .pano-heading{display:flex;flex-direction:column;gap:3px;min-width:0}
+#prap-preview .pano-close{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:6px 12px;border:1px solid #ffffff30;border-radius:7px;color:#fff;background:#222;font-size:13px;cursor:pointer}
+#prap-preview .pano-close:hover{color:#e2c58b;border-color:#c5a059}
+#prap-preview .pano-close span:first-child{font-size:22px;color:#e2c58b;line-height:1}
 #prap-preview .pano-head strong{font-size:14px;letter-spacing:.08em;color:#e2c58b}
-#prap-preview .pano-head span{font-size:12px;color:#ccc}
+#prap-preview .pano-heading>span{font-size:12px;color:#ccc;line-height:1.4}
 #prap-preview .pano-stage{height:clamp(250px,46vw,510px);position:relative;background:#16212c;overflow:hidden}
 #prap-preview .pano-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-3px}
 #prap-preview .pano-stage canvas:active{cursor:grabbing}
@@ -777,9 +781,30 @@ html.prap-geo-route #prap-home{display:none!important}
 #prap-preview .pano-controls button:disabled{opacity:.4;cursor:default}
 #prap-preview .pano-toolbar small{font-size:11px;color:#ccc}
 #prap-preview .pano-card:fullscreen,#prap-preview .pano-card.pano-expanded{width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;background:#111;display:flex;flex-direction:column}
-#prap-preview .pano-card.pano-expanded{position:fixed;inset:0;z-index:9999}
+#prap-preview .pano-card.pano-expanded{position:fixed;inset:0;z-index:9999;height:100dvh;overscroll-behavior:contain}
+body.prap-pano-locked{overflow:hidden!important}
+#prap-preview .pano-card:fullscreen .pano-head,#prap-preview .pano-card.pano-expanded .pano-head{padding-top:max(12px,env(safe-area-inset-top))}
+#prap-preview .pano-card:fullscreen .pano-toolbar,#prap-preview .pano-card.pano-expanded .pano-toolbar{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 #prap-preview .pano-card:fullscreen .pano-stage,#prap-preview .pano-card.pano-expanded .pano-stage{height:auto;flex:1;min-height:0}
-@media(max-width:520px){#prap-preview .pano-head{padding:12px;align-items:flex-start;flex-direction:column;gap:4px}#prap-preview .pano-toolbar{padding:9px}#prap-preview .pano-controls button{min-height:44px;min-width:44px;padding:7px 9px}#prap-preview .pano-stage{height:310px}}
+@media(max-width:520px){
+ #prap-preview .pano-card{scroll-margin-top:96px;margin-top:16px}
+ #prap-preview .pano-head{padding:10px 12px;gap:8px;align-items:center}
+ #prap-preview .pano-head strong{font-size:12px}
+ #prap-preview .pano-heading>span{font-size:11px}
+ #prap-preview .pano-close{padding:6px 9px;min-width:64px}
+ #prap-preview .pano-toolbar{padding:10px;gap:8px}
+ #prap-preview .pano-controls{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));width:100%;gap:6px}
+ #prap-preview .pano-controls button{min-height:44px;min-width:0;padding:6px 4px;grid-column:span 3;font-size:15px}
+ #prap-preview .pano-controls button:nth-child(n+5){grid-column:span 4;font-size:12px}
+ #prap-preview .pano-toolbar small{width:100%;text-align:center;line-height:1.35}
+ #prap-preview .pano-stage{height:clamp(220px,78vw,340px)}
+ #prap-preview .pano-card:fullscreen .pano-stage,#prap-preview .pano-card.pano-expanded .pano-stage{height:auto;flex:1;min-height:0}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #prap-preview .pano-card:fullscreen .pano-head,#prap-preview .pano-card.pano-expanded .pano-head{padding:5px 12px}
+ #prap-preview .pano-card:fullscreen .pano-toolbar,#prap-preview .pano-card.pano-expanded .pano-toolbar{padding:6px 12px}
+ #prap-preview .pano-card:fullscreen .pano-toolbar small,#prap-preview .pano-card.pano-expanded .pano-toolbar small{display:none}
+}
 
 </style>
 
@@ -794,11 +819,11 @@ html.prap-geo-route #prap-home{display:none!important}
 <button type="button" class="service" data-service="ortho" aria-pressed="true"><div class="sprite ortho"></div><h3 data-en="Orthomosaic Mapping" data-es="Mapeo ortomosaico">Orthomosaic Mapping</h3><p data-en="Georeferenced aerial imagery." data-es="Imágenes aéreas georreferenciadas.">Georeferenced aerial imagery.</p></button>
 <button type="button" class="service" data-service="mesh" aria-pressed="false"><div class="sprite mesh"></div><h3 data-en="3D Photogrammetry" data-es="Fotogrametría 3D">3D Photogrammetry</h3><p data-en="Explore terrain and structures." data-es="Explora terrenos y estructuras.">Explore terrain and structures.</p></button>
 <button type="button" class="service" data-service="photo" aria-pressed="false"><div class="sprite photo"></div><h3 data-en="Aerial Photography" data-es="Fotografía aérea">Aerial Photography</h3><p data-en="High-resolution site details." data-es="Detalles del sitio en alta resolución.">High-resolution site details.</p></button>
-<button type="button" class="service" data-service="panorama" aria-pressed="false"><div class="sprite panorama"></div><h3 data-en="360° Photography" data-es="Fotografía 360°">360° Photography</h3><p data-en="Immersive site perspectives." data-es="Perspectivas inmersivas del sitio.">Immersive site perspectives.</p></button>
+<button type="button" class="service" data-service="panorama" aria-pressed="false" aria-controls="prap-panorama" aria-expanded="false"><div class="sprite panorama"></div><h3 data-en="360° Photography" data-es="Fotografía 360°">360° Photography</h3><p data-en="Immersive site perspectives." data-es="Perspectivas inmersivas del sitio.">Immersive site perspectives.</p></button>
 </div>
 <div class="service-detail"><span id="prap-service-detail" aria-live="polite">A consistent overhead view to document site conditions, coordinate work and support project review. Measurements depend on validated project accuracy.</span><a class="button black" href="#prap-geo" data-en="View platform" data-es="Ver plataforma">View platform</a></div>
 <div id="prap-panorama" class="pano-card" hidden>
- <div class="pano-head"><strong data-en="360° AERIAL VIEW" data-es="VISTA AÉREA 360°">360° AERIAL VIEW</strong><span data-en="Construction site · Spherical photography" data-es="Proyecto de construcción · Fotografía esférica">Construction site · Spherical photography</span></div>
+ <div class="pano-head"><div class="pano-heading"><strong data-en="360° AERIAL VIEW" data-es="VISTA AÉREA 360°">360° AERIAL VIEW</strong><span data-en="Construction site · Spherical photography" data-es="Proyecto de construcción · Fotografía esférica">Construction site · Spherical photography</span></div><button type="button" class="pano-close" data-pano="close" aria-label="Close 360 view"><span aria-hidden="true">×</span><span data-en="Close" data-es="Cerrar">Close</span></button></div>
  <div class="pano-stage" id="prap-pano-stage"><div id="prap-pano-status" class="pano-status" role="status"></div></div>
  <div class="pano-toolbar">
   <div class="pano-controls">
@@ -808,7 +833,7 @@ html.prap-geo-route #prap-home{display:none!important}
    <button type="button" data-pano="auto" aria-pressed="false" data-en="Auto rotate" data-es="Giro automático">Auto rotate</button>
    <button type="button" data-pano="full" aria-pressed="false" data-en="Fullscreen" data-es="Pantalla completa">Fullscreen</button>
   </div>
-  <small data-en="Drag to explore · Scroll or pinch to zoom" data-es="Arrastra para explorar · Rueda o pellizca para acercar">Drag to explore · Scroll or pinch to zoom</small>
+  <small data-en="Drag to explore · Pinch or scroll to zoom" data-es="Arrastra para explorar · Pellizca o usa la rueda para acercar">Drag to explore · Pinch or scroll to zoom</small>
  </div>
 </div>
 </section>
@@ -862,7 +887,7 @@ html.prap-geo-route #prap-home{display:none!important}
 <div class="login-card admin-card"><div class="admin-copy"><h3 data-en="Administrative Access" data-es="Acceso administrativo">Administrative Access</h3><p data-en="Authorized personnel only." data-es="Solo personal autorizado.">Authorized personnel only.</p></div><a class="button admin-button" href="https://admin.praerialphoto.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="shield-check" aria-hidden="true"></i><span data-en="Admin Login" data-es="Admin Login">Admin Login</span></a></div></div>
 </section>
 <section class="cta"><h2 data-en="Let’s document your next project." data-es="Documentemos tu próximo proyecto.">Let’s document your next project.</h2><a class="button black" href="#contact" data-en="Request a proposal" data-es="Solicitar propuesta">Request a proposal</a></section>
-<footer class="footer"><a class="brand" href="#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>DEV · v0.2.6</span><span data-en="DEV · illustrative preview" data-es="DEV · vista ilustrativa">DEV · illustrative preview</span></footer>
+<footer class="footer"><a class="brand" href="#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>DEV · v0.2.7</span><span data-en="DEV · illustrative preview" data-es="DEV · vista ilustrativa">DEV · illustrative preview</span></footer>
 </section>
     </template>
     <!-- Lightbox Modal (Pantalla Completa) -->
@@ -889,17 +914,17 @@ html.prap-geo-route #prap-home{display:none!important}
     <!-- Scripts -->
     <script>
 /* Perspective projection of a 2:1 equirectangular photo, rendered only when selected. */
-function createPanorama(root,getLang){
+function createPanorama(root,getLang,onClose){
  const card=root.querySelector('#prap-panorama'),stage=root.querySelector('#prap-pano-stage'),status=root.querySelector('#prap-pano-status');
  const buttons=[...card.querySelectorAll('[data-pano]')],autoButton=buttons.find(b=>b.dataset.pano==='auto'),fullButton=buttons.find(b=>b.dataset.pano==='full');
  const src='assets/construction-panorama.webp?v=025',PI=Math.PI,rad=PI/180,clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
  let active=false,epoch=0,canvas=null,gl=null,program=null,buffer=null,texture=null,img=null,resize=null,observer=null,handlers=null,frame=0,last=0,ready=false,visible=false,auto=false,yaw=0,pitch=-20*rad,fov=78*rad,loc=null,cpu=null,points=new Map(),pinch=0,message='loading';
  const copy={loading:['Loading 360° view…','Cargando vista 360°…'],fallback:['Interactive view is unavailable on this device. Full panoramic image shown.','Vista interactiva no disponible en este dispositivo. Se muestra la imagen panorámica.'],error:['Unable to load the panorama. Select another service and try again.','No se pudo cargar la panorámica. Selecciona otro servicio y vuelve a intentarlo.']};
- const labels={left:['Rotate left','Girar a la izquierda'],right:['Rotate right','Girar a la derecha'],in:['Zoom in','Acercar'],out:['Zoom out','Alejar']};
+ const labels={close:['Close 360 view','Cerrar vista 360'],left:['Rotate left','Girar a la izquierda'],right:['Rotate right','Girar a la derecha'],in:['Zoom in','Acercar'],out:['Zoom out','Alejar']};
  function language(){const i=getLang()==='es'?1:0;status.textContent=copy[message]?.[i]||'';buttons.forEach(b=>{if(labels[b.dataset.pano])b.setAttribute('aria-label',labels[b.dataset.pano][i])});if(canvas)canvas.setAttribute('aria-label',i?'Panorama interactivo. Usa las flechas para girar y más o menos para acercar.':'Interactive panorama. Use arrow keys to look around and plus or minus to zoom.');}
  function setStatus(m){message=m;status.hidden=!m;language()}
- function controls(enabled){buttons.forEach(b=>{if(b.dataset.pano!=='full')b.disabled=!enabled})}
- function syncFull(){fullButton.setAttribute('aria-pressed',String(document.fullscreenElement===card||card.classList.contains('pano-expanded')))}
+ function controls(enabled){buttons.forEach(b=>{if(!['full','close'].includes(b.dataset.pano))b.disabled=!enabled})}
+ function syncFull(){const expanded=document.fullscreenElement===card||card.classList.contains('pano-expanded');fullButton.setAttribute('aria-pressed',String(expanded));fullButton.dataset.en=expanded?'Exit full screen':'Fullscreen';fullButton.dataset.es=expanded?'Salir de pantalla completa':'Pantalla completa';fullButton.textContent=getLang()==='es'?fullButton.dataset.es:fullButton.dataset.en;document.body.classList.toggle('prap-pano-locked',card.classList.contains('pano-expanded'))}
  function stopFrame(){if(frame)cancelAnimationFrame(frame);frame=0;last=0}
  function schedule(){if(active&&ready&&visible&&!document.hidden&&!frame)frame=requestAnimationFrame(draw)}
  function reset(){yaw=0;pitch=-20*rad;fov=78*rad;schedule()}
@@ -959,21 +984,27 @@ function createPanorama(root,getLang){
  function onEnd(e){points.delete(e.pointerId);pinch=0}
  function key(e){if(!ready)return;const keys=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','_','Home'];if(!keys.includes(e.key))return;e.preventDefault();setAuto(false);switch(e.key){case'ArrowLeft':yaw-=8*rad;break;case'ArrowRight':yaw+=8*rad;break;case'ArrowUp':pitch=clamp(pitch+8*rad,-85*rad,85*rad);break;case'ArrowDown':pitch=clamp(pitch-8*rad,-85*rad,85*rad);break;case'+':case'=':changeZoom(.85);break;case'-':case'_':changeZoom(1.18);break;case'Home':reset();break}schedule()}
  async function full(){if(!active)return;if(document.fullscreenElement===card){await document.exitFullscreen();return}if(card.classList.contains('pano-expanded')){card.classList.remove('pano-expanded');syncFull();schedule();return}try{if(!card.requestFullscreen)throw Error('unavailable');await card.requestFullscreen()}catch{if(!active)return;card.classList.add('pano-expanded');syncFull();schedule()}}
- function hide(){if(!active)return;active=false;epoch++;setAuto(false);stopFrame();if(document.fullscreenElement===card)document.exitFullscreen().catch(()=>{});card.classList.remove('pano-expanded');syncFull();handlers?.abort();handlers=null;resize?.disconnect();resize=null;observer?.disconnect();observer=null;points.clear();pinch=0;releaseGL();canvas?.remove();canvas=null;if(img){img.onload=img.onerror=null;img.removeAttribute('src');img.remove();img=null}card.hidden=true;visible=false;status.style.inset='';setStatus('loading')}
+ function hide(){if(!active)return;active=false;epoch++;setAuto(false);stopFrame();if(document.fullscreenElement===card)document.exitFullscreen().catch(()=>{});card.classList.remove('pano-expanded');syncFull();fullButton.setAttribute('aria-pressed','false');fullButton.dataset.en='Fullscreen';fullButton.dataset.es='Pantalla completa';fullButton.textContent=getLang()==='es'?fullButton.dataset.es:fullButton.dataset.en;handlers?.abort();handlers=null;resize?.disconnect();resize=null;observer?.disconnect();observer=null;points.clear();pinch=0;releaseGL();canvas?.remove();canvas=null;if(img){img.onload=img.onerror=null;img.removeAttribute('src');img.remove();img=null}card.hidden=true;visible=false;status.style.inset='';setStatus('loading')}
  function makeCanvas(){const signal=handlers.signal;canvas=document.createElement('canvas');canvas.tabIndex=0;canvas.setAttribute('role','img');stage.prepend(canvas);language();canvas.addEventListener('pointerdown',onPointer,{signal});canvas.addEventListener('pointermove',onMove,{signal});['pointerup','pointercancel','lostpointercapture'].forEach(n=>canvas.addEventListener(n,onEnd,{signal}));canvas.addEventListener('wheel',e=>{if(!ready)return;e.preventDefault();setAuto(false);changeZoom(Math.exp(clamp(e.deltaY,-200,200)*.002))},{passive:false,signal});canvas.addEventListener('keydown',key,{signal});canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(active)interactiveFallback()},{signal});}
- function show(){if(active)return;active=true;const current=++epoch;card.hidden=false;controls(false);reset();setStatus('loading');handlers=new AbortController();const signal=handlers.signal;
+ function show(){if(active)return;active=true;const current=++epoch;card.hidden=false;controls(false);if(matchMedia('(max-width:700px)').matches)requestAnimationFrame(()=>{if(active&&epoch===current)card.scrollIntoView({block:'start',behavior:'instant'})});reset();setStatus('loading');handlers=new AbortController();const signal=handlers.signal;
   makeCanvas();
-  document.addEventListener('fullscreenchange',()=>{syncFull();schedule()},{signal});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&card.classList.contains('pano-expanded')){card.classList.remove('pano-expanded');syncFull();schedule()}},{signal});document.addEventListener('visibilitychange',()=>{if(document.hidden){stopFrame()}else schedule()},{signal});
+  document.addEventListener('fullscreenchange',()=>{syncFull();schedule()},{signal});document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(card.classList.contains('pano-expanded')){card.classList.remove('pano-expanded');syncFull();schedule()}else if(document.fullscreenElement!==card&&card.contains(document.activeElement)){onClose()}},{signal});document.addEventListener('visibilitychange',()=>{if(document.hidden){stopFrame()}else schedule()},{signal});
   visible=true;if('IntersectionObserver'in window){observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(!visible)stopFrame();else schedule()},{threshold:0});observer.observe(stage)}if('ResizeObserver'in window){resize=new ResizeObserver(schedule);resize.observe(stage)}else window.addEventListener('resize',schedule,{signal});
   img=new Image();img.decoding='async';img.onload=()=>{if(!active||epoch!==current)return;try{initWebGL();ready=true;setStatus('');controls(true);schedule()}catch{interactiveFallback()}};img.onerror=()=>{if(active&&epoch===current){setStatus('error');controls(false)}};img.src=src;
  }
- buttons.forEach(b=>b.addEventListener('click',()=>{if(!active)return;let a=b.dataset.pano;if(a==='full'){full();return}if(!ready)return;if(a==='auto'){setAuto(!auto);return}setAuto(false);switch(a){case'left':yaw-=15*rad;break;case'right':yaw+=15*rad;break;case'in':changeZoom(.85);break;case'out':changeZoom(1.18);break;case'reset':reset();break}schedule()}));
+ buttons.forEach(b=>b.addEventListener('click',()=>{if(!active)return;let a=b.dataset.pano;if(a==='close'){onClose();return}if(a==='full'){full();return}if(!ready)return;if(a==='auto'){setAuto(!auto);return}setAuto(false);switch(a){case'left':yaw-=15*rad;break;case'right':yaw+=15*rad;break;case'in':changeZoom(.85);break;case'out':changeZoom(1.18);break;case'reset':reset();break}schedule()}));
  return {show,hide,language};
 }
 
 function initGeoViewer(root){
-let lang='en',service='ortho',layer='ortho';
-const panorama=createPanorama(root,()=>lang);
+let lang='en',service='ortho',layer='ortho',previousService='ortho';
+const panorama=createPanorama(root,()=>lang,()=>{
+ panorama.hide();service=previousService;root.querySelector('[data-service=panorama]').setAttribute('aria-expanded','false');
+ root.querySelectorAll('[data-service]').forEach(s=>s.setAttribute('aria-pressed',String(s.dataset.service===service)));
+ root.querySelector('#prap-service-detail').textContent=serviceDetails[service][lang];
+ const trigger=root.querySelector('[data-service=panorama]');trigger.focus({preventScroll:true});
+ requestAnimationFrame(()=>trigger.scrollIntoView({block:'center',behavior:'instant'}));
+ });
 const serviceDetails={
 ortho:{en:'A consistent overhead view to document site conditions, coordinate work and support project review. Measurements depend on validated project accuracy.',es:'Una vista cenital consistente para documentar condiciones, coordinar trabajos y revisar el proyecto. Las mediciones dependen de la exactitud validada.'},
 mesh:{en:'A textured digital reconstruction for exploring structures, terrain and visual relationships from multiple perspectives.',es:'Una reconstrucción digital texturizada para explorar estructuras, terreno y relaciones espaciales desde distintas perspectivas.'},
@@ -1001,7 +1032,7 @@ root.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>
 root.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;if(mode==='analysis'&&layer==='mesh')displayLayer('ortho');showMode();}));
 root.querySelectorAll('[data-map-action]').forEach(b=>b.addEventListener('click',()=>{switch(b.dataset.mapAction){case'in':zoom=Math.min(2,zoom+.15);break;case'out':zoom=Math.max(1,zoom-.15);break;case'left':rotation-=15;break;case'right':rotation+=15;break;case'reset':zoom=1;rotation=0;break;}updateView();}));
 desktopToggle.addEventListener('click',()=>{desktopOpen=panel.hidden;setPanel(desktopOpen);});
-root.querySelectorAll('[data-service]').forEach(b=>b.addEventListener('click',()=>{service=b.dataset.service;root.querySelectorAll('[data-service]').forEach(s=>s.setAttribute('aria-pressed',String(s===b)));root.querySelector('#prap-service-detail').textContent=serviceDetails[service][lang];if(service==='panorama')panorama.show();else panorama.hide();if(service==='ortho'||service==='mesh')displayLayer(service);}));
+root.querySelectorAll('[data-service]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.service==='panorama'&&service!=='panorama')previousService=service;service=b.dataset.service;root.querySelector('[data-service=panorama]').setAttribute('aria-expanded',String(service==='panorama'));root.querySelectorAll('[data-service]').forEach(s=>s.setAttribute('aria-pressed',String(s===b)));root.querySelector('#prap-service-detail').textContent=serviceDetails[service][lang];if(service==='panorama')panorama.show();else panorama.hide();if(service==='ortho'||service==='mesh')displayLayer(service);}));
 const compare=root.querySelector('#prap-compare'), range=root.querySelector('#prap-range');
 range.addEventListener('input',()=>compare.style.setProperty('--split',range.value+'%'));
 function moveCompare(e){const b=compare.getBoundingClientRect();range.value=Math.round(Math.max(0,Math.min(1,(e.clientX-b.left)/b.width))*100);range.dispatchEvent(new Event('input'));}
