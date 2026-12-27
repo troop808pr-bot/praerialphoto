@@ -1,1 +1,1739 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Geo Viewer | Puerto Rico Aerial Photography</title><script>location.replace('./'+(location.hash.startsWith('#prap-')?location.hash:'#geoviewer'))</script></head><body><a href="./#geoviewer">Open Geo Viewer</a></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Favicon / Icono del Navegador -->
+    <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1jEtX0DxSOFCtAHIGYAyGOUD9AJctzFAn">
+    <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1jEtX0DxSOFCtAHIGYAyGOUD9AJctzFAn">
+    
+    <!-- SEO Optimization Meta Tags -->
+    <title>Drone Mapping &amp; Photogrammetry | PR Aerial GeoViewer</title>
+    <meta name="description" content="Explore Puerto Rico aerial mapping, orthomosaics, 3D photogrammetry, 360° photography and construction progress with the public PR Aerial GeoViewer.">
+    <meta name="keywords" content="Puerto Rico aerial photography, drone pilot Puerto Rico, Ángel Maldonado, drone photography, Puerto Rico landscapes, fine art drone prints, commercial drone services PR, PR Aerial Photo">
+    <meta name="author" content="Ángel Maldonado">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://praerialphoto.com/geoviewer.html">
+    <meta property="og:url" content="https://praerialphoto.com/geoviewer.html">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Drone Mapping &amp; Photogrammetry | PR Aerial GeoViewer">
+    <meta property="og:description" content="Explore Puerto Rico aerial mapping, orthomosaics, 3D photogrammetry, 360° photography and construction progress with the public PR Aerial GeoViewer.">
+    <meta property="og:image" content="https://lh3.googleusercontent.com/d/1Ip4F85A_cC8uubsyrchVCvEfnSTg6Tr0">
+    
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Drone Mapping &amp; Photogrammetry | PR Aerial GeoViewer">
+    <meta name="twitter:description" content="Explore Puerto Rico aerial mapping, orthomosaics, 3D photogrammetry, 360° photography and construction progress with the public PR Aerial GeoViewer.">
+    <meta name="twitter:image" content="https://lh3.googleusercontent.com/d/1Ip4F85A_cC8uubsyrchVCvEfnSTg6Tr0">
+    <meta name="twitter:site" content="@pr_aerial_photo">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Locally compiled Tailwind CSS (v3.4.19) -->
+    <link rel="stylesheet" href="assets/tailwind.min.css?v=028">
+
+    <!-- Custom CSS for Animations and Parallax -->
+    <style>
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+        
+        /* Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #111111; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C5A059; }
+
+        /* --- NAVEGACIÓN ULTRA-FLUIDA --- */
+        .header-transition {
+            /* Definición simétrica para ida y vuelta */
+            transition: 
+                padding 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                backdrop-filter 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                border-bottom 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: padding, background-color, backdrop-filter;
+            background-color: rgba(5, 5, 5, 0);
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0);
+        }
+
+        .nav-compact {
+            padding-top: 0.5rem !important;
+            padding-bottom: 0.5rem !important;
+            background-color: rgba(5, 5, 5, 0.88) !important;
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px -10px rgba(0,0,0,0.6);
+        }
+
+        /* Transición del Logo y Texto de Marca */
+        #nav-brand, #logo-container {
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+
+        .nav-compact #nav-brand {
+            transform: scale(0.88);
+            transform-origin: left center;
+        }
+
+        .nav-compact #logo-container {
+            transform: scale(0.82);
+        }
+
+        #geoview-dialog {
+            --geo-gold: #C5A059;
+            --geo-gold-light: #E2C58B;
+            width: calc(100% - 2rem);
+            max-width: 30rem;
+            max-height: calc(100dvh - 2rem);
+            margin: auto;
+            padding: 0;
+            overflow-y: auto;
+            background: #171717;
+            color: #FFFFFF;
+            border: 1px solid rgba(197, 160, 89, .55);
+            border-radius: 12px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, .48);
+            font-family: "Montserrat", sans-serif;
+        }
+        #geoview-dialog[open] { animation: geo-enter .28s cubic-bezier(.2,.75,.25,1) both; }
+        #geoview-dialog::backdrop { background: rgba(5, 5, 5, .78); backdrop-filter: blur(8px); }
+        @keyframes geo-enter { from { opacity: 0; transform: translateY(9px) scale(.985); } to { opacity: 1; transform: none; } }
+        .geo-body { padding: clamp(1.25rem, 5vw, 2rem); }
+        .geo-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+        #geoview-title { font-family: "Playfair Display", serif; font-size: clamp(1.8rem, 6vw, 2.5rem); line-height: 1.15; letter-spacing: -.02em; color: var(--geo-gold-light); }
+        #geoview-close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 6px; color: #C9C4BA; transition: color .2s, background .2s; }
+        #geoview-close:hover { background: #292724; color: var(--geo-gold-light); }
+        .geo-intro { margin: .75rem 0 1.5rem; color: #C9C4BA; font-size: .875rem; line-height: 1.6; }
+        .geo-access { display: flex; align-items: center; gap: .875rem; text-align: left; border-radius: 6px; transition: background .2s, color .2s, box-shadow .2s; }
+        .geo-client { padding: 1.1rem .95rem; background: var(--geo-gold); color: #111111; border: 1px solid var(--geo-gold); }
+        .geo-client:hover { background: var(--geo-gold-light); box-shadow: 0 4px 20px rgba(197, 160, 89, .15); }
+        .geo-icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border: 1px solid rgba(17, 17, 17, .35); border-radius: 50%; }
+        .geo-icon svg { width: 22px; height: 22px; }
+        .geo-copy { flex: 1; min-width: 0; }
+        .geo-label { display: block; font-size: .82rem; font-weight: 600; line-height: 1.4; letter-spacing: .045em; text-transform: uppercase; overflow-wrap: anywhere; }
+        .geo-detail { display: block; margin-top: .25rem; font-size: .75rem; line-height: 1.55; }
+        .geo-arrow { width: 19px; height: 19px; flex: none; }
+        .geo-footer { background: #1E1D1B; border-top: 1px solid #39352E; padding: 1rem clamp(1.25rem, 5vw, 2rem); }
+        .geo-admin { padding: .5rem 0; color: #E4D5B4; }
+        .geo-admin .geo-icon { border-color: #6B5D43; color: var(--geo-gold-light); }
+        .geo-admin .geo-detail { color: #C9C4BA; }
+        .geo-admin .geo-arrow { color: var(--geo-gold-light); }
+        .geo-admin:hover { color: #FFFFFF; background: #292724; }
+        #geoview-dialog :focus-visible { outline: 2px solid var(--geo-gold-light); outline-offset: 4px; }
+        @media (max-width: 360px) {
+            .geo-access { gap: .55rem; }
+            .geo-client { padding: .9rem .65rem; }
+            .geo-icon { width: 33px; height: 33px; }
+            .geo-icon svg { width: 18px; height: 18px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #geoview-dialog[open] { animation: none; }
+            #geoview-dialog .geo-access, #geoview-close { transition: none; }
+        }
+        @media (max-height: 700px) and (max-width: 1023px) {
+            #mobile-menu { justify-content: flex-start; overflow-y: auto; padding-top: 7.5rem; padding-bottom: 2rem; gap: 0.5rem; }
+            #mobile-menu > * { margin-top: 0 !important; margin-bottom: 0 !important; flex-shrink: 0; }
+        }
+
+        /* Mobile Tap Highlight */
+        * { -webkit-tap-highlight-color: transparent; }
+
+        .safe-padding {
+            padding-top: max(1.5rem, env(safe-area-inset-top));
+            padding-left: max(1.5rem, env(safe-area-inset-left));
+            padding-right: max(1.5rem, env(safe-area-inset-right));
+        }
+    </style>
+<style>
+html.prap-geo-route #prap-home{display:none!important}
+#prap-geo-host[hidden],#prap-home[hidden]{display:none!important}
+#prap-home section[id]{scroll-margin-top:100px}
+#nav-brand:focus-visible,#mobile-menu-btn:focus-visible{outline:2px solid #C5A059;outline-offset:4px}
+</style>
+<script>if(!location.hash||location.hash==='#geoviewer'||location.hash.startsWith('#prap-'))document.documentElement.classList.add('prap-geo-route')</script>
+</head>
+<body class="font-sans text-deep-black bg-clean-white antialiased overflow-x-hidden">
+
+    <!-- Navigation con transición ultra-fluida -->
+    <nav class="header-transition fixed w-full z-[70] top-0 py-8 px-6 md:px-10 safe-padding flex justify-between items-center bg-transparent text-white">
+        <!-- Brand -->
+        <a id="nav-brand" href="./#home" class="flex items-center gap-4 md:gap-5 font-sans tracking-[0.15em] font-light text-[9px] sm:text-[10px] md:text-xs text-white uppercase relative max-w-[90%] group">
+            <div id="logo-container" class="relative w-16 h-16 md:w-20 md:h-20 flex items-center justify-center">
+                <img src="assets/prap-logo.png" 
+                     alt="PR Aerial Photo Logo" 
+                     class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110 drop-shadow-2xl"
+                     onerror="this.style.display='none'">
+            </div>
+            <span class="drop-shadow-2xl leading-relaxed opacity-90 group-hover:opacity-100 transition-opacity duration-500">
+                Puerto Rico <br class="sm:hidden"> Aerial Photography
+            </span>
+        </a>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden lg:flex items-center space-x-4 xl:space-x-7 2xl:space-x-10 text-[11px] tracking-[0.2em] font-light uppercase whitespace-nowrap">
+            <a href="./#portfolio" data-i18n="navPortfolio" class="hover:text-accent-gold transition-colors duration-300">PORTFOLIO</a>
+            <a href="./#about" data-i18n="navAbout" class="hover:text-accent-gold transition-colors duration-300">THE VISION</a>
+            <a href="./#store" data-i18n="navStore" class="hover:text-accent-gold transition-colors duration-300">PRINTS</a>
+            <a href="./#contact" data-i18n="navContact" class="hover:text-accent-gold transition-colors duration-300">CONTACT</a>
+            
+            <a href="geoviewer.html" data-i18n="navGeoViewer" class="hover:text-accent-gold transition-colors duration-300 uppercase">Geo Viewer</a>
+            
+            <div class="flex items-center space-x-3 xl:space-x-6 ml-4 xl:ml-8 border-l border-white/20 pl-4 xl:pl-8">
+                <!-- Social Icons -->
+                <a href="https://www.instagram.com/pr_aerial_photo/" target="_blank" class="text-white/80 hover:text-accent-gold transition-all duration-300 hover:-translate-y-1">
+                    <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a href="https://www.facebook.com/praerialphoto" target="_blank" class="text-white/80 hover:text-accent-gold transition-all duration-300 hover:-translate-y-1">
+                    <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+                </a>
+                <a href="https://x.com/pr_aerial_photo" target="_blank" class="text-white/80 hover:text-accent-gold transition-all duration-300 hover:-translate-y-1">
+                    <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+
+                <!-- Language Toggle -->
+                <div class="flex items-center space-x-3 pl-3 xl:pl-6 ml-2 border-l border-white/20 font-sans tracking-widest text-[10px]">
+                    <button onclick="setLanguage('en')" id="lang-en" class="transition duration-300 text-white hover:text-accent-gold">EN</button>
+                    <span class="text-white/30 font-light">|</span>
+                    <button onclick="setLanguage('es')" id="lang-es" class="transition duration-300 text-white/50 hover:text-white">ES</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation" aria-controls="mobile-menu" aria-expanded="false" class="lg:hidden text-white hover:text-accent-gold transition-colors duration-300 p-2">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" inert aria-hidden="true" class="fixed inset-0 w-full h-[100dvh] bg-deep-black/95 backdrop-blur-2xl text-clean-white flex flex-col items-center justify-center space-y-5 sm:space-y-7 text-lg tracking-[0.25em] font-light opacity-0 pointer-events-none transition-all duration-500 lg:hidden z-[60]">
+        <div class="flex space-x-6 mb-8 text-xs font-sans tracking-widest border border-white/10 px-8 py-3 rounded-full bg-white/5">
+            <button onclick="setLanguage('en'); toggleMenu();" id="lang-en-mob" class="text-white/50 transition">EN</button>
+            <span class="text-white/30">|</span>
+            <button onclick="setLanguage('es'); toggleMenu();" id="lang-es-mob" class="text-white transition">ES</button>
+        </div>
+        <a href="./#portfolio" data-i18n="navPortfolio" class="mobile-link w-3/4 text-center border-b border-white/5 pb-4 hover:text-accent-gold transition-colors">PORTAFOLIO</a>
+        <a href="./#about" data-i18n="navAbout" class="mobile-link w-3/4 text-center border-b border-white/5 pb-4 hover:text-accent-gold transition-colors">LA VISIÓN</a>
+        <a href="./#store" data-i18n="navStore" class="mobile-link w-3/4 text-center border-b border-white/5 pb-4 hover:text-accent-gold transition-colors">TIENDA</a>
+        <a href="./#contact" data-i18n="navContact" class="mobile-link w-3/4 text-center border-b border-white/5 pb-4 hover:text-accent-gold transition-colors">CONTACTO</a>
+        <a href="geoviewer.html" data-i18n="navGeoViewer" class="mobile-link w-3/4 text-center pb-4 hover:text-accent-gold transition-colors uppercase">Geo Viewer</a>
+        
+        <!-- Mobile Social Icons -->
+        <div class="flex space-x-10 mt-8 pt-4">
+            <a href="https://www.instagram.com/pr_aerial_photo/" target="_blank" aria-label="Instagram" class="text-white/70 hover:text-accent-gold transition hover:scale-110 transform">
+                <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/praerialphoto" target="_blank" aria-label="Facebook" class="text-white/70 hover:text-accent-gold transition hover:scale-110 transform">
+                <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+            </a>
+            <a href="https://x.com/pr_aerial_photo" target="_blank" aria-label="X (Twitter)" class="text-white/70 hover:text-accent-gold transition hover:scale-110 transform">
+                <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+        </div>
+    </div>
+
+    
+
+    <main id="prap-home" hidden inert>
+    <!-- HERO SECTION -->
+    <section class="h-screen flex items-center justify-center text-center px-4 relative overflow-hidden">
+        <!-- Video Background -->
+        <video class="absolute inset-0 w-full h-full object-cover z-0" autoplay loop muted playsinline preload="auto">
+            <source data-prap-video-src="Hero_2.mp4" type="video/mp4">
+        </video>
+        
+        <!-- Capa Oscura (Overlay) para legibilidad del texto -->
+        <div class="absolute inset-0 bg-gradient-to-b from-deep-black/40 to-deep-black/70 z-0"></div>
+
+        <div class="reveal max-w-4xl z-10 text-white relative">
+            <h1 data-i18n="heroTitle" class="font-serif text-5xl md:text-7xl lg:text-8xl mb-6 tracking-wide drop-shadow-2xl">PUERTO RICO<br>DESDE EL CIELO</h1>
+            <p data-i18n="heroSub" class="font-sans font-light text-lg md:text-xl mb-10 max-w-2xl mx-auto opacity-90 drop-shadow-lg">
+                Fotografía aérea capturando la belleza natural de la isla desde una perspectiva única.
+            </p>
+            <a href="./#store" data-i18n="heroBtn" class="inline-block border border-white text-white px-10 py-4 uppercase tracking-widest text-sm hover:bg-white hover:text-deep-black transition-all duration-500 shadow-xl">
+                Tienda de Impresiones
+            </a>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white opacity-50 z-10">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </section>
+
+    <!-- QUOTE SECTION -->
+    <section class="bg-deep-black text-white py-32 px-6 text-center">
+        <div class="max-w-4xl mx-auto reveal">
+            <h2 data-i18n="quote" class="font-serif text-3xl md:text-5xl italic leading-relaxed mb-6">"Some places can only be truly appreciated from the sky."</h2>
+            <p class="font-sans font-light text-gray-400 text-sm md:text-base tracking-wide max-w-xl mx-auto uppercase">
+                Puerto Rico Aerial Photography
+            </p>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="portfolio" class="bg-soft-gray py-24 px-6 md:px-12 lg:px-24">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 data-i18n="galleryTitle" class="font-serif text-3xl md:text-4xl mb-4 text-deep-black uppercase tracking-widest">Breathtaking Perspectives</h2>
+                <p data-i18n="galleryTags" class="font-sans text-xs md:text-sm tracking-[0.2em] text-gray-500 uppercase">
+                    Nature &nbsp;•&nbsp; Coasts &nbsp;•&nbsp; Landscapes &nbsp;•&nbsp; Puerto Rico
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+                <div class="md:col-span-2 overflow-hidden group reveal">
+                    <img loading="lazy" src="https://lh3.googleusercontent.com/d/1Pb5u_vgCQ3AbYlDjPi_lzeabOAn2wgmg" alt="Aerial Shot 1" class="w-full h-[400px] md:h-[600px] object-cover transition duration-700 group-hover:scale-105">
+                </div>
+                <div class="overflow-hidden group reveal" style="transition-delay: 100ms;">
+                    <img loading="lazy" src="https://lh3.googleusercontent.com/d/1_PdI4Qk7wQkEWQ7n4TNjKNdOkLy43v_c" alt="Aerial Shot 2" class="w-full h-[400px] md:h-[600px] object-cover transition duration-700 group-hover:scale-105">
+                </div>
+                <div class="overflow-hidden group reveal">
+                    <img loading="lazy" src="https://lh3.googleusercontent.com/d/1XSmP081mdJujoxCn6Ez2pLlLPThaonEv" alt="Aerial Shot 3" class="w-full h-80 object-cover transition duration-700 group-hover:scale-105">
+                </div>
+                <div class="hidden md:block extra-gallery-item overflow-hidden group reveal" style="transition-delay: 100ms;">
+                    <img loading="lazy" src="https://lh3.googleusercontent.com/d/10kcs9No9EB8NBUGv0YE0_xOi5Uz7TfTg" alt="Aerial Shot 4" class="w-full h-80 object-cover transition duration-700 group-hover:scale-105">
+                </div>
+                <div class="hidden md:block extra-gallery-item overflow-hidden group reveal" style="transition-delay: 200ms;">
+                    <img loading="lazy" src="https://lh3.googleusercontent.com/d/17-COHRemdFLf7LG2h1gCj0aUjEAhC903" alt="Aerial Shot 5" class="w-full h-80 object-cover transition duration-700 group-hover:scale-105">
+                </div>
+                <div class="hidden md:block extra-gallery-item md:col-span-2 overflow-hidden group reveal">
+                    <img loading="lazy" src="https://lh3.googleusercontent.com/d/1IG60Zb7eS8YVIX05m70KScNZbtngyQ9I" alt="Aerial Shot 6" class="w-full h-80 object-cover transition duration-700 group-hover:scale-105">
+                </div>
+                <div class="hidden md:block extra-gallery-item overflow-hidden group reveal" style="transition-delay: 100ms;">
+                    <img loading="lazy" src="https://lh3.googleusercontent.com/d/103H28TOz2evaWYrIEEufRHFW3JmXOsPS" alt="Aerial Shot 7" class="w-full h-80 object-cover transition duration-700 group-hover:scale-105">
+                </div>
+                <div class="hidden md:block extra-gallery-item overflow-hidden group reveal">
+                    <img loading="lazy" src="https://lh3.googleusercontent.com/d/1j4QCJ02ymlrp7N7joo2jIRz4vI4B6Fln" alt="Aerial Shot 8" class="w-full h-80 object-cover transition duration-700 group-hover:scale-105">
+                </div>
+                <div class="hidden md:block extra-gallery-item md:col-span-2 overflow-hidden group reveal" style="transition-delay: 100ms;">
+                    <img loading="lazy" src="https://lh3.googleusercontent.com/d/1xS-CDJhYEf47KbYYtOI48M8z0vbeioR-" alt="Aerial Shot 9" class="w-full h-80 object-cover transition duration-700 group-hover:scale-105">
+                </div>
+            </div>
+            <div class="text-center mt-12 md:hidden reveal">
+                <button id="view-more-gallery" data-i18n="showMoreBtn" class="inline-block bg-deep-black text-white px-10 py-4 uppercase tracking-widest text-xs hover:bg-gray-800 transition-colors shadow-lg">
+                    Show More
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISION SECTION -->
+    <section id="about" class="bg-clean-white flex flex-col md:flex-row">
+        <div class="w-full md:w-1/2 h-[500px] md:h-auto bg-gray-800 flex items-center justify-center p-12 overflow-hidden">
+            <img loading="lazy" src="https://lh3.googleusercontent.com/d/1jEtX0DxSOFCtAHIGYAyGOUD9AJctzFAn" alt="PR Aerial Photo Logo" class="w-full max-w-md h-auto object-contain reveal hover:scale-105 transition duration-700">
+        </div>
+        <div class="w-full md:w-1/2 flex items-center justify-center p-12 md:p-24 lg:p-32">
+            <div class="max-w-lg reveal">
+                <h2 data-i18n="aboutTitle" class="font-serif text-3xl md:text-5xl mb-8">THE VISION</h2>
+                <p data-i18n="aboutP1" class="font-sans font-light leading-relaxed mb-6 text-gray-700 text-sm md:text-base">
+                    Puerto Rico Aerial Photography is dedicated to capturing the breathtaking beauty of Puerto Rico from the sky. 
+                </p>
+                <p data-i18n="aboutP2" class="font-sans font-light leading-relaxed mb-8 text-gray-700 text-sm md:text-base">
+                    Using professional drone technology and a passion for nature, each photograph reveals perspectives that transform familiar landscapes into cinematic works of art. My mission is to share the untamed spirit of the island.
+                </p>
+                
+                <div class="mt-12 flex items-center gap-6">
+                    <div class="w-16 h-16 md:w-20 md:h-20 rounded-full overflow-hidden shadow-lg border-2 border-white flex-shrink-0">
+                        <img loading="lazy" src="https://lh3.googleusercontent.com/d/1wlio_ae5Ina9eoZrO6eyVUVKDsdW0d8y" alt="Ángel Maldonado" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <p class="font-sans font-bold tracking-[0.2em] text-xs uppercase text-deep-black">Ángel Maldonado</p>
+                        <p data-i18n="dronePilot" class="font-sans text-[10px] tracking-[0.3em] uppercase text-gray-400 mt-2 font-medium">Drone Photographer</p>
+                        <p class="font-sans text-[10px] tracking-[0.3em] uppercase text-gray-400 mt-1 font-bold">FAA Part 107</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO REELS SECTION -->
+    <section class="bg-deep-black py-24 px-6 text-clean-white">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="mb-16 reveal">
+                <h2 data-i18n="videoTitle" class="font-serif text-3xl md:text-4xl mb-4 text-white/95">PUERTO RICO IN MOTION</h2>
+                <p data-i18n="videoSub" class="font-sans font-light text-gray-400">Experience the rhythm of the waves and the wind.</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-center gap-8 md:gap-12">
+                <div class="w-full md:w-72 h-[500px] bg-black rounded-3xl overflow-hidden border-4 border-gray-800 relative reveal">
+                    <video class="w-full h-full object-cover" autoplay loop muted playsinline preload="auto">
+                        <source data-prap-video-src="mi-reel.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="w-full md:w-72 h-[500px] bg-black rounded-3xl overflow-hidden border-4 border-gray-800 relative reveal" style="transition-delay: 150ms;">
+                    <video class="w-full h-full object-cover" autoplay loop muted playsinline preload="auto">
+                        <source data-prap-video-src="mi-reel_2.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="w-full md:w-72 h-[500px] bg-black rounded-3xl overflow-hidden border-4 border-gray-800 relative reveal" style="transition-delay: 300ms;">
+                    <video class="w-full h-full object-cover" autoplay loop muted playsinline preload="auto">
+                        <source data-prap-video-src="mi-reel_3.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRINT STORE -->
+    <section id="store" class="bg-soft-gray py-24 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+            <div class="w-full lg:w-1/2 reveal">
+                <img loading="lazy" src="https://lh3.googleusercontent.com/d/1f-UwNc2sqTpF3Egm3edAQ3NOxbNfAhDV" alt="Triptych Print Mockup" class="w-full h-auto shadow-2xl rounded-sm">
+            </div>
+            <div class="w-full lg:w-1/2 reveal">
+                <h2 data-i18n="storeTitle" class="font-serif text-3xl md:text-5xl mb-6 text-deep-black">BRING PUERTO RICO TO YOUR WALL</h2>
+                <p data-i18n="storeP" class="font-sans font-light text-gray-600 mb-8 max-w-lg">Transform your space with limited edition, high-quality prints capturing the breathtaking aerial views of the island.</p>
+                <ul class="font-sans text-sm tracking-widest text-deep-black uppercase space-y-4 mb-10 border-l border-gray-300 pl-6">
+                    <li data-i18n="storeL1">Fine Art Prints</li>
+                    <li data-i18n="storeL2">Canvas Formats</li>
+                    <li data-i18n="storeL3">Large Format Prints</li>
+                    <li data-i18n="storeL4">Metal Prints</li>
+                </ul>
+                <p data-i18n="storeSizes" class="font-sans text-xs text-gray-500 mb-8 tracking-widest">SIZES: SMALL | MEDIUM | LARGE | PREMIUM GALLERY</p>
+                <a href="https://praerialphoto.darkroom.com/" target="_blank" data-i18n="storeBtn" class="inline-block bg-deep-black text-white px-8 py-4 uppercase tracking-widest text-xs hover:bg-gray-800 transition-colors shadow-lg">
+                    Print Store
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="bg-ocean-blue py-32 px-6 text-center text-white relative">
+        <div class="max-w-3xl mx-auto reveal">
+            <h2 data-i18n="contactTitle" class="font-serif text-4xl md:text-5xl mb-8">WORK WITH ME</h2>
+            <p data-i18n="contactP" class="font-sans font-light text-gray-300 text-lg mb-12">
+                Available for commercial projects, tourism campaigns, hotel features, and fine art print inquiries. Let's elevate your brand's perspective.
+            </p>
+            <a href="mailto:puertoricoaerialphotography@gmail.com" data-i18n="contactBtn" class="inline-block bg-clean-white text-ocean-blue px-12 py-5 uppercase tracking-[0.2em] font-medium text-sm hover:bg-gray-200 transition-colors shadow-2xl">
+                Send an Email
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-deep-black text-gray-500 text-center py-8 font-sans text-xs tracking-wider border-t border-white/5">
+        <p data-i18n="footerText">&copy; 2026 PR Aerial Photo. Todos los derechos reservados.</p>
+    </footer>
+
+    </main>
+    <!-- Geo Viewer: a deferred section inside the original document -->
+    <main id="prap-geo-host">
+<section id="prap-preview" lang="en">
+<style>#prap-preview i[data-lucide]{display:inline-block;font-style:normal}#prap-preview i[data-lucide=lock-keyhole]:before{content:"▣"}#prap-preview i[data-lucide=log-in]:before{content:"↪"}#prap-preview i[data-lucide=panel-left]:before{content:"☷"}#prap-preview i[data-lucide=camera]:before{content:"◉"}#prap-preview i[data-lucide=maximize]:before{content:"⛶"}#prap-preview i[data-lucide=map-pin]:before{content:"⌖"}#prap-preview i[data-lucide=check-square]:before{content:"☑"}#prap-preview i[data-lucide=square]:before{content:"□"}#prap-preview i[data-lucide=scan-line]:before{content:"◎"}#prap-preview i[data-lucide=crosshair]:before{content:"⊕"}#prap-preview i[data-lucide=clipboard-list]:before{content:"▤"}#prap-preview i[data-lucide=shield-check]:before{content:"✓"}
+
+#prap-preview{--black:#111111;--deep:#050505;--gold:#C5A059;--gold-light:#E2C58B;--ocean:#0A2342;--gray:#F5F5F7;--white:#fff;--rv-logo:url("assets/prap-logo.png");--viewer-image:url("assets/geoview-demo.webp");--sprite:url('assets/geoview-gallery.webp');color:var(--black);background:var(--white);font-family:Montserrat,Arial,sans-serif;overflow:hidden;line-height:1.55;font-size:13px}
+#prap-preview *{box-sizing:border-box}
+#prap-preview a{color:inherit;text-decoration:none}
+#prap-preview button,#prap-preview input{font:inherit}
+#prap-preview h1,#prap-preview h2,#prap-preview h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.13;letter-spacing:-.025em;margin:0}
+#prap-preview p{margin:0}
+#prap-preview .prap-header{background:var(--deep);color:white;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 3.5%;min-height:86px}
+#prap-preview .brand{display:flex;align-items:center;gap:9px;min-width:0}
+#prap-preview .brand img{height:65px;width:65px;object-fit:contain}
+#prap-preview .brand span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;line-height:1.6;max-width:145px}
+#prap-preview .nav{display:flex;align-items:center;gap:18px;font-size:9px;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+#prap-preview .nav .active{color:var(--gold-light);border-bottom:1px solid var(--gold);padding-bottom:5px}
+#prap-preview .header-actions{display:flex;align-items:center;gap:9px}
+#prap-preview .button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:10px 18px;border:1px solid var(--gold);background:transparent;color:var(--gold-light);text-transform:uppercase;font-weight:600;font-size:10px;letter-spacing:.12em;text-align:center;transition:background .2s,color .2s}
+#prap-preview .button:hover{background:var(--gold-light);color:var(--deep)}
+#prap-preview .button.primary{background:var(--gold);color:var(--deep)}
+#prap-preview .button.primary:hover{background:var(--gold-light)}
+#prap-preview .button.black{border-color:var(--black);color:var(--black)}
+#prap-preview .button.black:hover{background:var(--black);color:white}
+#prap-preview .lang{border:0;background:transparent;color:#ddd;font-size:10px;letter-spacing:.08em;padding:7px}
+#prap-preview .hero{position:relative;min-height:365px;display:flex;align-items:center;justify-content:center;background:#17261c;isolation:isolate;color:white;text-align:center;overflow:hidden}
+#prap-preview .hero-image{position:absolute;inset:0;z-index:-2;overflow:hidden}
+#prap-preview .hero-image .sprite{position:absolute;width:100%;height:100%;background-size:227.56% 921.6%;background-position:90.2% 78.4%}
+#prap-preview .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#05050566,#050505a8);z-index:-1}
+#prap-preview .hero-content{max-width:760px;padding:36px 24px}
+#prap-preview .eyebrow{font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-light);margin-bottom:14px}
+#prap-preview .hero h1{font-size:clamp(40px,6.1vw,66px);margin:0 0 14px;color:#fff}
+#prap-preview .hero p{font-size:14px;max-width:520px;margin:0 auto 23px;color:#f4f4f4;font-weight:400}
+#prap-preview .hero-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+#prap-preview .section{padding:47px 5%;scroll-margin-top:12px}
+#prap-preview .section h2{font-size:clamp(29px,4.3vw,43px);margin-bottom:10px;color:inherit}
+#prap-preview .section-title{text-align:center;margin-bottom:26px}
+#prap-preview .section-title p{max-width:600px;margin:0 auto;color:#5c5c5c;font-size:12px}
+#prap-preview .section-title:after{content:"";display:block;width:38px;height:1px;background:var(--gold);margin:18px auto 0}
+#prap-preview .service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+#prap-preview .service{padding:0;text-align:left;border:0;background:transparent;color:#111;min-width:0}
+#prap-preview .service .sprite{height:134px;transition:filter .3s}
+#prap-preview .service:hover .sprite{filter:brightness(1.12)}
+#prap-preview .service h3{font-size:19px;margin:12px 0 5px}
+#prap-preview .service p{font-size:11px;color:#575757;line-height:1.6}
+#prap-preview .service[aria-pressed="true"] h3{color:#93702c}
+#prap-preview .service-detail{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:24px;padding:17px 0;border-top:1px solid #dedbd4;border-bottom:1px solid #dedbd4}
+#prap-preview .service-detail span{font-size:11px;color:#595959;max-width:570px}
+#prap-preview .sprite{background-image:var(--sprite);background-repeat:no-repeat;background-color:#18231c}
+#prap-preview .ortho{background-size:443.3% 966%;background-position:6.3% 31.3%}
+#prap-preview .mesh{background-size:458.2% 966%;background-position:36.4% 31.3%}
+#prap-preview .photo{background-size:443.3% 966%;background-position:65.9% 31.3%}
+#prap-preview .panorama{background-size:458% 966%;background-position:94.1% 31.3%}
+#prap-preview .viewer{background:#0a0a0a;color:#fff}
+#prap-preview .viewer-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);align-items:center;gap:24px}
+#prap-preview .viewer-copy p{font-size:12px;color:#c5c5c5;margin:13px 0 20px;max-width:330px}
+#prap-preview .viewer-demo{min-width:0;border:1px solid #433b2e;background:#151715}
+#prap-preview .viewer-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid #413a2d;background:#171717}
+#prap-preview .viewer-tabs button{flex:1;min-width:65px;padding:10px 5px;color:#d2d2d2;border:0;background:none;font-size:10px;white-space:nowrap}
+#prap-preview .viewer-tabs button[aria-pressed="true"]{color:var(--gold-light);background:#2e281d;box-shadow:inset 0 -2px var(--gold)}
+#prap-preview .viewer-stage{position:relative;height:254px;background:#101510;overflow:hidden}
+#prap-preview .viewer-stage .sprite{position:absolute;inset:0}
+#prap-preview .viewer-stage .mesh{background-size:157% 650%;background-position:100% 53.6%}
+#prap-preview .viewer-stage .ortho,#prap-preview .viewer-stage .photo,#prap-preview .viewer-stage .panorama{background-size:443.3% 966%}
+#prap-preview .viewer-footer{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;font-size:10px;color:#bcbcbc}
+#prap-preview .viewer-footer span:last-child{color:var(--gold-light)}
+#prap-preview .map-pin{position:absolute;background:#111d;color:var(--gold-light);border:1px solid var(--gold);border-radius:50%;width:36px;height:36px;display:grid;place-items:center;z-index:2;box-shadow:0 2px 8px #0009}
+#prap-preview .map-pin[hidden]{display:none} #prap-preview .map-pin svg{width:18px;height:18px}
+#prap-preview .map-pin.p1{top:46%;left:39%}
+#prap-preview .map-pin.p2{top:35%;right:20%}
+#prap-preview .progress{background:#fff}
+#prap-preview .compare{position:relative;overflow:hidden;aspect-ratio:2.45;background:#13251c;--split:50%}
+#prap-preview .compare .before,#prap-preview .compare .after{position:absolute;inset:0}
+#prap-preview .compare .before{background-size:222.6% 807%;background-position:9.7% 79.9%}
+#prap-preview .compare .after{background-size:222.6% 807%;background-position:90.6% 79.9%;clip-path:inset(0 0 0 var(--split))}
+#prap-preview .split-line{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:var(--gold-light)}
+#prap-preview .split-handle{position:absolute;left:var(--split);top:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#111;border:2px solid #fff;font-weight:600}
+#prap-preview .comparison-label{position:absolute;bottom:10px;padding:6px 9px;background:#050505cc;color:white;font-size:10px;letter-spacing:.13em}
+#prap-preview .comparison-label.left{left:10px}
+#prap-preview .comparison-label.right{right:10px}
+#prap-preview .range{width:100%;accent-color:var(--gold);margin:14px 0 0}
+#prap-preview .note{font-size:10px;color:#666;text-align:center;margin-top:8px}
+#prap-preview .quality{background:var(--gray)}
+#prap-preview .quality-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+#prap-preview .quality-item{text-align:center;border-right:1px solid #d7c6a6;padding:5px 15px}
+#prap-preview .quality-item:last-child{border:0}
+#prap-preview .quality-item svg{color:#987433;stroke-width:1.3;width:30px;height:30px;margin-bottom:6px}
+#prap-preview .quality-item h3{font-size:20px;margin-bottom:6px}
+#prap-preview .quality-item p{font-size:11px;color:#555}
+#prap-preview .login{background:var(--deep);color:#fff;padding:42px 5%;display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+#prap-preview .login h2{font-size:clamp(30px,4vw,43px);margin-bottom:11px}
+#prap-preview .login .login-text{color:#bcbcbc;font-size:12px;max-width:370px;line-height:1.8}
+#prap-preview .login-card{border:1px solid #56472f;padding:24px;background:#171717}
+#prap-preview .login-card h3{font-size:28px;color:var(--gold-light);margin-bottom:6px}
+#prap-preview .login-card p{color:#bcbcbc;font-size:11px;margin-bottom:18px}
+#prap-preview .login-card .button{width:100%}
+#prap-preview .login-note{margin-top:12px;color:#afa99d;font-size:10px;display:flex;gap:7px;align-items:center}
+#prap-preview .login-note svg{width:13px;height:13px;flex:none}
+#prap-preview .login-access{display:grid;gap:12px;min-width:0}
+#prap-preview .admin-card{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 24px;background:#121212;border-color:#393126}
+#prap-preview .admin-card h3{font-size:20px;margin:0 0 5px;color:#e1c68f}
+#prap-preview .admin-card p{margin:0;color:#bcbcbc;font-size:12px}
+#prap-preview .admin-card .admin-button{width:auto;white-space:nowrap;border-color:#9a7d46;color:#e1c68f;background:transparent;flex-shrink:0}
+#prap-preview .admin-card .admin-button:hover{background:#c5a059;color:#111}
+@media(max-width:480px){#prap-preview .admin-card{align-items:flex-start;flex-direction:column;gap:14px;padding:18px}#prap-preview .admin-card .admin-button{width:100%}}
+#prap-preview .admin{display:block;font-size:10px;letter-spacing:.06em;color:#c5a059!important;padding-top:13px;margin-top:13px;border-top:1px solid #3c352a}
+#prap-preview .cta{display:flex;justify-content:space-between;align-items:center;gap:20px;background:#eeeae2;padding:30px 5%}
+#prap-preview .cta h2{font-size:31px;max-width:420px}
+#prap-preview .footer{background:#111;color:#c6c6c6;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 5%;font-size:10px}
+#prap-preview .footer img{width:42px;height:42px;object-fit:contain}
+#prap-preview .footer .brand span{font-size:9px}
+#prap-preview .mobile-menu{display:none}
+@media(max-width:780px){#prap-preview .nav{gap:10px;font-size:8px}#prap-preview .brand span{display:none}#prap-preview .brand img{height:52px;width:52px}#prap-preview .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#prap-preview .service .sprite{height:165px}#prap-preview .viewer-layout{grid-template-columns:1fr}#prap-preview .viewer-copy p{max-width:100%}}
+@media(max-width:520px){#prap-preview .prap-header{min-height:70px;padding:9px 4%;flex-wrap:wrap}#prap-preview .nav{order:3;width:100%;overflow:hidden;justify-content:space-between;gap:7px;font-size:8px}#prap-preview .nav a:nth-child(2),#prap-preview .nav a:nth-child(3){display:none}#prap-preview .brand span{display:block;font-size:8px;max-width:100px}#prap-preview .header-actions{gap:2px}#prap-preview .header-actions .button{min-height:36px;padding:8px 10px;font-size:9px}#prap-preview .hero{min-height:320px}#prap-preview .hero h1{font-size:43px}#prap-preview .hero-content{padding:28px 15px}#prap-preview .hero p{font-size:12px}#prap-preview .section{padding:35px 5%}#prap-preview .service .sprite{height:111px}#prap-preview .service h3{font-size:17px}#prap-preview .service-detail{flex-direction:column;align-items:flex-start}#prap-preview .viewer-stage{height:210px}#prap-preview .quality-grid{grid-template-columns:1fr;gap:15px}#prap-preview .quality-item{border-right:0;border-bottom:1px solid #d7c6a6;padding-bottom:15px}#prap-preview .login{grid-template-columns:1fr;gap:22px}#prap-preview .cta{flex-direction:column;align-items:flex-start}#prap-preview .footer{flex-wrap:wrap}#prap-preview .compare{aspect-ratio:1.6}}
+#prap-preview .viewer-copy{text-align:center;max-width:680px;margin:auto}
+#prap-preview .viewer-copy p{max-width:620px;margin:12px auto 24px}
+#prap-preview .real-viewer{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f4f8fb;background:#0c1620;border:1px solid #355064;box-shadow:0 14px 40px #0008;border-radius:8px;overflow:hidden;font-size:11px}
+#prap-preview .real-viewer [hidden]{display:none!important}
+#prap-preview .rv-head{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:9px 12px;background:#112231;border-bottom:1px solid #355064;min-height:60px;flex-wrap:wrap}
+#prap-preview .rv-brand{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+#prap-preview .rv-logo{width:43px;height:43px;flex-shrink:0;background:var(--rv-logo) center/contain no-repeat}
+#prap-preview .rv-brand strong{display:block;white-space:nowrap;font-size:16px;letter-spacing:-.4px}
+#prap-preview .rv-brand em{color:#e9c680;font-style:normal}
+#prap-preview .rv-brand small{color:#b4c8d7;font-size:10px}
+#prap-preview .rv-tabs{display:flex;gap:3px;padding:3px;border-radius:7px;background:#0b1925;border:1px solid #2c465a}
+#prap-preview .rv-tabs button{font-family:inherit;padding:6px 9px;background:transparent;color:#c7d6e1;white-space:nowrap;border:1px solid transparent;border-radius:5px;font-size:11px;min-height:29px}
+#prap-preview .rv-tabs button[aria-pressed=true]{background:#e9c680;color:#172835;border-color:#f3dba8;font-weight:700}
+#prap-preview .rv-actions{display:flex;gap:5px;align-items:center;white-space:nowrap}
+#prap-preview .rv-actions>*{display:inline-flex;align-items:center;gap:4px;padding:6px 7px;border-radius:5px;color:#e1edf4;background:#1b3446;border:1px solid #3d5a6f;min-height:30px;font-family:inherit;font-size:10px;font-weight:650}
+#prap-preview .rv-actions svg{width:13px;height:13px}
+#prap-preview .rv-actions .rv-gold{background:#e9c680;color:#172835;border-color:#e9c680}
+#prap-preview .rv-workspace{display:grid;grid-template-columns:218px minmax(0,1fr);background:#0c1620}
+#prap-preview .rv-workspace.panel-closed{grid-template-columns:minmax(0,1fr)}
+#prap-preview .rv-panel{background:#132534;border-right:1px solid #30495c;padding:11px 10px;min-width:0;color:#edf4f8}
+#prap-preview .rv-project{padding:0 2px 10px}
+#prap-preview .rv-project h3{font-family:inherit;font-size:15px;font-weight:700;letter-spacing:-.3px;margin:0 0 3px}
+#prap-preview .rv-project p{font-size:10px;color:#adc0cd;margin:0 0 8px}
+#prap-preview .rv-location{font-size:10px;color:#d3e0e9;display:flex;gap:4px;align-items:center;margin:6px 0;text-decoration:underline;text-underline-offset:2px}
+#prap-preview .rv-location svg{width:13px;height:13px}
+#prap-preview .rv-metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+#prap-preview .rv-metrics>div{padding:7px 8px;background:#1a3141;border:1px solid #2e4a60;border-radius:6px}
+#prap-preview .rv-metrics small{display:block;color:#aebfcb;font-size:10px}
+#prap-preview .rv-metrics strong{font-size:14px;white-space:nowrap}
+#prap-preview .rv-metrics strong small{display:inline;font-size:10px}
+#prap-preview .rv-mode{margin:0 0 9px}
+#prap-preview .rv-mode button{flex:1;padding:4px 6px}
+#prap-preview .rv-section{padding:9px;margin:0 0 7px;background:#152b3a;border:1px solid #2d4659;border-radius:7px}
+#prap-preview .rv-subhead{font-size:11px;font-weight:700;color:#e6eef4;margin-bottom:7px}
+#prap-preview .rv-section small{font-size:10px;color:#aebfcc;display:block;line-height:1.4}
+#prap-preview .rv-ghost,#prap-preview .rv-select{padding:5px 7px;border:1px solid #3b5c72;background:#1c374a;border-radius:4px;text-align:center;color:#e4eef4;font-size:10px;margin-top:6px}
+#prap-preview .rv-select{display:flex;justify-content:space-between;text-align:left}
+#prap-preview .rv-check{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:10px}
+#prap-preview .rv-check svg{width:14px;height:14px;color:#9cb3c5;flex:none}
+#prap-preview .rv-check .rv-check-on{color:#e9c680}
+#prap-preview .rv-opacity{font-size:10px;display:flex;justify-content:space-between;margin:6px 0 3px;color:#cad8e2}
+#prap-preview .rv-track{height:4px;background:#314f66;border-radius:4px;position:relative}
+#prap-preview .rv-track i{display:block;height:4px;width:100%;background:#e9c680;border-radius:4px}
+#prap-preview .rv-analysis-list{display:grid;gap:6px;margin-top:9px;color:#cad8e2}
+#prap-preview .rv-report{display:flex;align-items:center;gap:6px;font-size:10px;color:#e4eef4}
+#prap-preview .rv-report>span{padding:4px 3px;border:1px solid #c0a36b;color:#e9c680;border-radius:3px;font-size:9px}
+#prap-preview .rv-report b{margin-left:auto;color:#e9c680;font-size:17px}
+#prap-preview .rv-report small{font-size:9px}
+#prap-preview .rv-stage{min-height:445px;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at center,#263e4a,#0f1c26)}
+#prap-preview .rv-stage .sprite{position:absolute;inset:0;transition:transform .2s;transform:scale(var(--map-zoom,1)) rotate(var(--map-rotation,0deg));background-size:443.3% 966%;background-color:#23352c}
+#prap-preview .rv-stage .mesh{background-size:458.2% 966%;background-position:36.4% 31.3%;background-color:#122735}
+#prap-preview .rv-map-name{position:absolute;top:12px;left:57px;padding:8px 10px;border:1px solid #415c6c;background:#112638e8;border-radius:6px;max-width:calc(100% - 110px)}
+#prap-preview .rv-map-name strong{font-size:12px;display:block;line-height:1.2}
+#prap-preview .rv-map-name small{font-size:10px;color:#a9c0d1}
+#prap-preview .rv-compass{position:absolute;left:10px;top:12px;background:#122431e8;border:1px solid #3f5969;border-radius:6px;text-align:center;width:35px;padding:5px;color:#e7eff4;font-size:10px;line-height:1}
+#prap-preview .rv-compass span{display:block;color:#e9c680;font-size:21px;line-height:1.3;transform:rotate(var(--map-rotation,0deg))}
+#prap-preview .rv-compass small{font-size:9px}
+#prap-preview .rv-tools{position:absolute;right:10px;top:12px;display:grid;gap:5px}
+#prap-preview .rv-tools button{font-family:inherit;width:34px;height:34px;font-size:20px;line-height:1;color:white;background:#182f40eb;border:1px solid #4c697b;border-radius:6px}
+#prap-preview .rv-scale,#prap-preview .rv-stage-label{position:absolute;bottom:11px;background:#142b3bea;padding:7px 8px;font-size:10px;border:1px solid #355266;border-radius:6px}
+#prap-preview .rv-scale{left:11px}
+#prap-preview .rv-scale div{border:2px solid white;border-top:none;height:5px;width:54px;margin-top:3px}
+#prap-preview .rv-stage-label{right:11px;color:#e9c680}
+#prap-preview .rv-foot{font-size:10px;background:#10222f;border-top:1px solid #314a5d;padding:7px 9px;color:#e7c98e;text-align:center;line-height:1.4}
+#prap-preview .rv-caption{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;color:#bcbcbc;font-size:11px}
+@media(max-width:640px){#prap-preview .rv-head{padding:7px;gap:6px}#prap-preview .rv-brand small{display:none}#prap-preview .rv-brand strong{font-size:14px}#prap-preview .rv-logo{width:33px;height:33px}#prap-preview .rv-actions{width:100%;justify-content:flex-end}#prap-preview .rv-actions>*{font-size:10px}#prap-preview .rv-workspace{grid-template-columns:170px minmax(0,1fr)}#prap-preview .rv-stage{min-height:425px}#prap-preview .rv-panel{padding:8px 6px}#prap-preview .rv-map-name{left:6px;top:68px;max-width:calc(100% - 46px);padding:6px}#prap-preview .rv-map-name strong{font-size:10px}#prap-preview .rv-map-name small{font-size:9px}#prap-preview .rv-scale{display:none}#prap-preview .rv-caption{flex-direction:column;align-items:flex-start}#prap-preview .rv-tabs button{font-size:10px;padding:5px}#prap-preview .rv-stage-label{font-size:9px;left:5px;right:auto}}
+@media(max-width:420px){#prap-preview .rv-workspace{grid-template-columns:1fr}#prap-preview .rv-stage{grid-row:1;min-height:240px}#prap-preview .rv-map-name{left:53px;top:10px}#prap-preview .rv-panel{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-right:0;border-top:1px solid #30495c}#prap-preview .rv-panel>*{min-width:0;margin:0}#prap-preview .rv-project{grid-column:span 2}#prap-preview .rv-mode{grid-column:span 2}#prap-preview .rv-doc{grid-column:span 2}}
+
+#prap-preview .main-logo{width:65px;height:65px;flex:none}
+#prap-preview .rv-image-pane{position:absolute;inset:0;display:grid;place-items:center;container-type:size;background:#0d1c27;overflow:hidden}
+#prap-preview .viewer-photo{background-image:var(--viewer-image);background-repeat:no-repeat;transform:scale(var(--map-zoom,1)) rotate(var(--map-rotation,0deg));transition:transform .2s}
+#prap-preview .rv-image-pane .viewer-photo.ortho{width:100%;height:100%;background-size:200% auto;background-position:left center}
+#prap-preview .rv-image-pane .viewer-photo.mesh{width:min(100cqw,75cqh);aspect-ratio:3/4;height:auto;max-width:100%;background-size:200% 100%;background-position:right center}
+@container (max-aspect-ratio: 3/4){#prap-preview .rv-image-pane .viewer-photo.ortho{background-size:auto 100%;background-position:left center}}
+@media(max-width:780px){#prap-preview .main-logo{width:52px;height:52px}}
+
+#prap-preview .hero-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 54%}
+#prap-preview .hero{min-height:clamp(420px,59vw,690px)}
+#prap-preview .hero h1{font-size:clamp(48px,6.4vw,96px);line-height:1.04}
+#prap-preview .hero-content{max-width:980px;padding:55px 24px}
+#prap-preview .hero p{font-size:clamp(13px,1.4vw,19px)}
+#prap-preview .section,#prap-preview .login{padding:clamp(45px,6vw,88px) max(5%,calc((100% - 1420px)/2))}
+#prap-preview .prap-header{min-height:92px;gap:20px;padding:10px 4%}
+#prap-preview .nav{font-size:11px;gap:clamp(12px,1.4vw,26px)}
+#prap-preview .header-actions .button{font-size:11px;min-height:44px}
+#prap-preview .brand span{font-size:11px}
+#prap-preview .service-grid{gap:22px}
+#prap-preview .service .sprite{height:auto;aspect-ratio:231/159}
+#prap-preview .service h3{font-size:clamp(19px,2vw,25px)}
+#prap-preview .service p{font-size:13px}
+#prap-preview .service-detail span{font-size:13px}
+#prap-preview .section-title p,#prap-preview .viewer-copy p,#prap-preview .login .login-text{font-size:14px}
+#prap-preview .viewer-copy h2{font-size:clamp(35px,4.2vw,58px)}
+#prap-preview .rv-stage{min-height:530px}
+#prap-preview .rv-workspace{grid-template-columns:260px minmax(0,1fr)}
+#prap-preview .rv-workspace.panel-closed{grid-template-columns:minmax(0,1fr)}
+#prap-preview .rv-panel{padding:14px}
+#prap-preview .rv-panel .rv-project h3{font-size:18px}
+#prap-preview .rv-subhead,#prap-preview .rv-check,#prap-preview .rv-actions>*{font-size:12px}
+#prap-preview .rv-tabs button{font-size:13px}
+#prap-preview .rv-brand strong{font-size:18px}
+#prap-preview .rv-head{padding:12px 16px}
+#prap-preview .rv-tools button{width:42px;height:42px}
+#prap-preview .quality-item p{font-size:12px}
+#prap-preview .login-card{padding:30px}
+#prap-preview .login-card p{font-size:13px}
+#prap-preview .footer{font-size:12px}
+#prap-preview .dev-chip{background:#e9c680;color:#111;padding:5px 10px;font-size:10px;letter-spacing:.1em}
+#prap-preview .rv-stage .viewer-photo{will-change:transform}
+#prap-preview .button:focus-visible,#prap-preview button:focus-visible,#prap-preview a:focus-visible{outline:2px solid #e9c680;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#prap-preview *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(max-width:930px){#prap-preview .prap-header{gap:8px;flex-wrap:wrap}#prap-preview .nav{order:3;width:100%;justify-content:center;gap:18px;flex-wrap:wrap;font-size:10px}#prap-preview .brand span{display:block}#prap-preview .rv-workspace{grid-template-columns:215px minmax(0,1fr)}#prap-preview .rv-stage{min-height:445px}}
+@media(max-width:640px){#prap-preview .hero{min-height:400px}#prap-preview .hero h1{font-size:clamp(39px,9vw,56px)}#prap-preview .nav{gap:10px;justify-content:flex-start;font-size:9px}#prap-preview .nav a:nth-child(2),#prap-preview .nav a:nth-child(3){display:inline}#prap-preview .service-grid{gap:12px}#prap-preview .service p{font-size:11px}#prap-preview .rv-workspace{grid-template-columns:1fr}#prap-preview .rv-stage{grid-row:1;min-height:300px}#prap-preview .rv-panel{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-right:0;border-top:1px solid #30495c}#prap-preview .rv-panel>*{min-width:0;margin:0}#prap-preview .rv-project,#prap-preview .rv-mode,#prap-preview .rv-doc{grid-column:span 2}#prap-preview .rv-head{padding:8px}#prap-preview .rv-brand strong{font-size:14px}#prap-preview .rv-tabs button{font-size:11px}#prap-preview .rv-actions>*{font-size:10px}#prap-preview .rv-tools button{width:38px;height:38px}#prap-preview .rv-caption{align-items:flex-start}#prap-preview .section,#prap-preview .login{padding:35px 5%}}
+
+#prap-preview .hero-content{padding-top:140px}
+#prap-preview .section,#prap-preview .login{scroll-margin-top:112px}
+#prap-preview [hidden]{display:none!important}
+@media(max-width:640px){
+#prap-preview .hero{min-height:490px}
+#prap-preview .hero-content{padding-top:120px}
+#prap-preview .section,#prap-preview .login{scroll-margin-top:92px}
+#prap-preview .rv-actions{justify-content:flex-start;flex-wrap:wrap}
+#prap-preview .rv-tools button{width:44px;height:44px}
+#prap-preview .rv-tabs button,#prap-preview #prap-toggle-panel{min-height:44px}
+#prap-preview .rv-head{flex-wrap:wrap}
+#prap-preview .rv-caption{flex-wrap:wrap}
+#prap-preview .rv-workspace{min-width:0}
+}
+@media(max-width:360px){#prap-preview .hero h1{font-size:36px}#prap-preview .service-grid{grid-template-columns:1fr}}
+
+/* Preserve the native proportions of the high-resolution source photographs. */
+#prap-preview .compare{aspect-ratio:1612/918;max-width:920px;margin:0 auto;touch-action:pan-y;cursor:ew-resize}
+#prap-preview .compare img{display:block;width:100%;height:auto;object-fit:contain;pointer-events:none}
+/* Align the common display area using the lower edge of the slightly taller before image. */
+#prap-preview .compare .before{top:auto;bottom:0}
+#prap-preview .compare .after{top:0;bottom:auto}
+#prap-preview .compare .split-handle,#prap-preview .compare .split-line,#prap-preview .compare .comparison-label{pointer-events:none}
+#prap-preview .range{display:block;max-width:920px;margin:12px auto 0;min-height:36px}
+#prap-preview .rv-mobile-dock,#prap-preview .rv-sheet-head,#prap-preview .rv-actions .rv-mobile-indicators{display:none}
+@media(max-width:700px),(max-width:950px) and (max-height:550px){
+ #prap-preview .viewer{padding-inline: max(12px,3.5%)}
+ #prap-preview .real-viewer{border-radius:12px}
+ #prap-preview .rv-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;padding:9px}
+ #prap-preview .rv-brand{grid-column:1;grid-row:1;gap:5px;min-width:0}
+ #prap-preview .rv-brand strong{white-space:normal;font-size:13px;line-height:1.15}
+ #prap-preview .rv-brand small{display:none}
+ #prap-preview .rv-logo{height:34px;width:34px}
+ #prap-preview .rv-head>.rv-tabs{grid-column:1/-1;grid-row:2;min-width:0;display:flex;gap:4px}
+ #prap-preview .rv-head>.rv-tabs button{flex:1;min-height:44px;font-size:13px}
+ #prap-preview .rv-actions{grid-column:2;grid-row:1;width:auto;justify-content:flex-end;flex-wrap:nowrap}
+ #prap-preview .rv-actions #prap-toggle-panel,#prap-preview .rv-actions .rv-gold,#prap-preview .rv-actions>span{display:none}
+ #prap-preview .rv-actions .rv-mobile-indicators{display:flex;gap:11px;padding:8px;background:none;border:0;color:#e1edf4}
+ #prap-preview .rv-mobile-indicators svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ #prap-preview .rv-workspace,#prap-preview .rv-workspace.panel-closed{display:block;position:relative;overflow:hidden;min-width:0;isolation:isolate}
+ #prap-preview .rv-stage{min-height:clamp(340px,62svh,520px);width:100%}
+ #prap-preview .rv-map-name{top:9px;left:57px;max-width:calc(100% - 115px);padding:6px 8px}
+ #prap-preview .rv-map-name strong{font-size:11px}
+ #prap-preview .rv-map-name small{font-size:10px}
+ #prap-preview .rv-tools{right:8px;top:8px;gap:4px}
+ #prap-preview .rv-tools button{width:44px;height:44px}
+ #prap-preview .rv-compass{left:8px;top:8px;width:40px}
+ #prap-preview .rv-scale{display:block;bottom:8px;left:8px}
+ #prap-preview .rv-stage-label{right:8px;left:auto;bottom:8px}
+ #prap-preview .rv-mobile-dock{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;padding:5px;background:#112532;border-top:1px solid #365466}
+ #prap-preview .rv-mobile-dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:54px;line-height:1.1;font-size:11px;font-weight:600;color:#cadbe4;background:transparent;border:1px solid transparent;border-radius:9px;padding:4px 2px}
+ #prap-preview .rv-mobile-dock button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+ #prap-preview .rv-mobile-dock button[aria-expanded=true]{background:#29495a;border-color:#436373;color:#f1d293}
+ #prap-preview .rv-panel{display:block;position:absolute;inset:auto 0 0;z-index:6;width:100%;max-height:88%;overflow-y:auto;overscroll-behavior:contain;border:1px solid #476679;border-bottom:0;border-radius:18px 18px 0 0;background:#132a39;box-shadow:0 -8px 26px #0008;padding:0 14px 14px}
+ #prap-preview .rv-panel .rv-sheet-head{display:block;position:sticky;top:0;z-index:1;background:#132a39;border-bottom:1px solid #345061;padding:4px 0 7px;margin-bottom:10px}
+ #prap-preview .rv-grip{display:block;width:34px;height:4px;border-radius:4px;background:#849da9;margin:5px auto}
+ #prap-preview .rv-sheet-head>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ #prap-preview .rv-sheet-head strong{font-size:16px}
+ #prap-preview .rv-sheet-head button{width:44px;height:44px;font-size:25px;border:1px solid #436373;border-radius:8px;color:white;background:#243c4c;line-height:1}
+ #prap-preview .rv-panel>.rv-mode,#prap-preview .rv-panel>.rv-project,#prap-preview .rv-panel>.rv-section{display:none!important}
+ #prap-preview .rv-panel[data-category=explore]>.rv-project,#prap-preview .rv-panel[data-category=explore]>#prap-rv-explore:not([hidden]),#prap-preview .rv-panel[data-category=layers]>#prap-rv-layers:not([hidden]),#prap-preview .rv-panel[data-category=measure]>#prap-rv-analysis:not([hidden]),#prap-preview .rv-panel[data-category=model]>#prap-rv-model:not([hidden]),#prap-preview .rv-panel[data-category=files]>.rv-doc{display:block!important}
+ #prap-preview .rv-panel .rv-section{padding:10px 2px;border:none;background:transparent}
+ #prap-preview .rv-panel .rv-subhead{font-size:14px}
+ #prap-preview .rv-panel small,#prap-preview .rv-location,#prap-preview .rv-check,#prap-preview .rv-ghost,#prap-preview .rv-select,#prap-preview .rv-opacity,#prap-preview .rv-analysis-list,#prap-preview .rv-report{font-size:12px}
+ #prap-preview .rv-panel .rv-ghost,#prap-preview .rv-panel .rv-select{padding:10px}
+ #prap-preview .rv-foot{font-size:10px;padding:8px}
+ #prap-preview .rv-caption .button{width:100%;min-height:44px;justify-content:center}
+}
+@media(max-width:950px) and (max-height:550px) and (orientation:landscape){
+ #prap-preview .rv-stage{min-height:300px}
+ #prap-preview .rv-panel{inset:0 auto 0 0;width:min(335px,56%);max-height:none;border-radius:0 14px 14px 0}
+ #prap-preview .rv-mobile-dock button{flex-direction:row;min-height:44px}
+}
+
+/* On-demand spherical photography viewer; hidden for every other service. */
+#prap-preview .pano-card{margin:22px 0 0;scroll-margin-top:100px;background:#111;color:#fff;border:1px solid #3a352b;border-radius:12px;overflow:hidden;box-shadow:0 14px 34px #0002}
+#prap-preview .pano-head{padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #ffffff1a}
+#prap-preview .pano-heading{display:flex;flex-direction:column;gap:3px;min-width:0}
+#prap-preview .pano-close{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:6px 12px;border:1px solid #ffffff30;border-radius:7px;color:#fff;background:#222;font-size:13px;cursor:pointer}
+#prap-preview .pano-close:hover{color:#e2c58b;border-color:#c5a059}
+#prap-preview .pano-close span:first-child{font-size:22px;color:#e2c58b;line-height:1}
+#prap-preview .pano-head strong{font-size:14px;letter-spacing:.08em;color:#e2c58b}
+#prap-preview .pano-heading>span{font-size:12px;color:#ccc;line-height:1.4}
+#prap-preview .pano-stage{height:clamp(250px,46vw,510px);position:relative;background:#16212c;overflow:hidden}
+#prap-preview .pano-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-3px}
+#prap-preview .pano-stage canvas:active{cursor:grabbing}
+#prap-preview .pano-stage img{width:100%;height:100%;object-fit:contain;display:block}
+#prap-preview .pano-status{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#111b;color:#fff;font-size:14px;padding:20px;pointer-events:none}
+#prap-preview .pano-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 15px}
+#prap-preview .pano-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#prap-preview .pano-controls button{border:1px solid #ffffff30;background:#222;color:#fff;min-height:40px;min-width:40px;padding:7px 12px;border-radius:7px;font-size:13px;cursor:pointer;line-height:1.2}
+#prap-preview .pano-controls button:hover,#prap-preview .pano-controls button[aria-pressed=true]{color:#e2c58b;border-color:#c5a059}
+#prap-preview .pano-controls button:disabled{opacity:.4;cursor:default}
+#prap-preview .pano-toolbar small{font-size:11px;color:#ccc}
+#prap-preview .pano-card:fullscreen,#prap-preview .pano-card.pano-expanded{width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;background:#111;display:flex;flex-direction:column}
+#prap-preview .pano-card.pano-expanded{position:fixed;inset:0;z-index:9999;height:100dvh;overscroll-behavior:contain}
+body.prap-pano-locked{overflow:hidden!important}
+#prap-preview .pano-card:fullscreen .pano-head,#prap-preview .pano-card.pano-expanded .pano-head{padding-top:max(12px,env(safe-area-inset-top))}
+#prap-preview .pano-card:fullscreen .pano-toolbar,#prap-preview .pano-card.pano-expanded .pano-toolbar{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#prap-preview .pano-card:fullscreen .pano-stage,#prap-preview .pano-card.pano-expanded .pano-stage{height:auto;flex:1;min-height:0}
+@media(max-width:520px){
+ #prap-preview .pano-card{scroll-margin-top:96px;margin-top:16px}
+ #prap-preview .pano-head{padding:10px 12px;gap:8px;align-items:center}
+ #prap-preview .pano-head strong{font-size:12px}
+ #prap-preview .pano-heading>span{font-size:11px}
+ #prap-preview .pano-close{padding:6px 9px;min-width:64px}
+ #prap-preview .pano-toolbar{padding:10px;gap:8px}
+ #prap-preview .pano-controls{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));width:100%;gap:6px}
+ #prap-preview .pano-controls button{min-height:44px;min-width:0;padding:6px 4px;grid-column:span 3;font-size:15px}
+ #prap-preview .pano-controls button:nth-child(n+5){grid-column:span 4;font-size:12px}
+ #prap-preview .pano-toolbar small{width:100%;text-align:center;line-height:1.35}
+ #prap-preview .pano-stage{height:clamp(220px,78vw,340px)}
+ #prap-preview .pano-card:fullscreen .pano-stage,#prap-preview .pano-card.pano-expanded .pano-stage{height:auto;flex:1;min-height:0}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #prap-preview .pano-card:fullscreen .pano-head,#prap-preview .pano-card.pano-expanded .pano-head{padding:5px 12px}
+ #prap-preview .pano-card:fullscreen .pano-toolbar,#prap-preview .pano-card.pano-expanded .pano-toolbar{padding:6px 12px}
+ #prap-preview .pano-card:fullscreen .pano-toolbar small,#prap-preview .pano-card.pano-expanded .pano-toolbar small{display:none}
+}
+
+</style>
+
+<div class="hero">
+<div class="hero-image"><img src="assets/geoview-hero.webp" alt="" fetchpriority="high" width="1672" height="941"></div>
+<div class="hero-content"><div class="eyebrow">Puerto Rico Aerial Photography</div><h1 data-en="Mapping & Photogrammetry" data-es="Mapeo y fotogrametría">Mapping &amp; Photogrammetry</h1><p data-en="Capture reality. Document progress. Explore every detail." data-es="Captura la realidad. Documenta el progreso. Explora cada detalle.">Capture reality. Document progress. Explore every detail.</p>
+<div class="hero-actions"><a class="button primary" href="#prap-services" data-en="Explore Services" data-es="Explorar servicios">Explore Services</a><a class="button" href="https://geoview.praerialphoto.com/" data-en="Client Login" data-es="Acceso clientes">Client Login</a></div></div>
+</div>
+<section id="prap-services" class="section">
+<div class="section-title"><h2 data-en="A new perspective on your project." data-es="Una nueva perspectiva de tu proyecto.">A new perspective on your project.</h2><p data-en="From comprehensive maps to immersive imagery, document the site at every stage." data-es="Desde mapas completos hasta imágenes inmersivas, documenta el proyecto en cada etapa.">From comprehensive maps to immersive imagery, document the site at every stage.</p></div>
+<div class="service-grid">
+<button type="button" class="service" data-service="ortho" aria-pressed="true"><div class="sprite ortho"></div><h3 data-en="Orthomosaic Mapping" data-es="Mapeo ortomosaico">Orthomosaic Mapping</h3><p data-en="Georeferenced aerial imagery." data-es="Imágenes aéreas georreferenciadas.">Georeferenced aerial imagery.</p></button>
+<button type="button" class="service" data-service="mesh" aria-pressed="false"><div class="sprite mesh"></div><h3 data-en="3D Photogrammetry" data-es="Fotogrametría 3D">3D Photogrammetry</h3><p data-en="Explore terrain and structures." data-es="Explora terrenos y estructuras.">Explore terrain and structures.</p></button>
+<button type="button" class="service" data-service="photo" aria-pressed="false"><div class="sprite photo"></div><h3 data-en="Aerial Photography" data-es="Fotografía aérea">Aerial Photography</h3><p data-en="High-resolution site details." data-es="Detalles del sitio en alta resolución.">High-resolution site details.</p></button>
+<button type="button" class="service" data-service="panorama" aria-pressed="false" aria-controls="prap-panorama" aria-expanded="false"><div class="sprite panorama"></div><h3 data-en="360° Photography" data-es="Fotografía 360°">360° Photography</h3><p data-en="Immersive site perspectives." data-es="Perspectivas inmersivas del sitio.">Immersive site perspectives.</p></button>
+</div>
+<div class="service-detail"><span id="prap-service-detail" aria-live="polite">A consistent overhead view to document site conditions, coordinate work and support project review. Measurements depend on validated project accuracy.</span><a class="button black" href="#prap-geo" data-en="View platform" data-es="Ver plataforma">View platform</a></div>
+<div id="prap-panorama" class="pano-card" hidden>
+ <div class="pano-head"><div class="pano-heading"><strong data-en="360° AERIAL VIEW" data-es="VISTA AÉREA 360°">360° AERIAL VIEW</strong><span data-en="Construction site · Spherical photography" data-es="Proyecto de construcción · Fotografía esférica">Construction site · Spherical photography</span></div><button type="button" class="pano-close" data-pano="close" aria-label="Close 360 view"><span aria-hidden="true">×</span><span data-en="Close" data-es="Cerrar">Close</span></button></div>
+ <div class="pano-stage" id="prap-pano-stage"><div id="prap-pano-status" class="pano-status" role="status"></div></div>
+ <div class="pano-toolbar">
+  <div class="pano-controls">
+   <button type="button" data-pano="left" aria-label="Rotate left">←</button><button type="button" data-pano="right" aria-label="Rotate right">→</button>
+   <button type="button" data-pano="in" aria-label="Zoom in">+</button><button type="button" data-pano="out" aria-label="Zoom out">−</button>
+   <button type="button" data-pano="reset" data-en="Reset" data-es="Restablecer">Reset</button>
+   <button type="button" data-pano="auto" aria-pressed="false" data-en="Auto rotate" data-es="Giro automático">Auto rotate</button>
+   <button type="button" data-pano="full" aria-pressed="false" data-en="Fullscreen" data-es="Pantalla completa">Fullscreen</button>
+  </div>
+  <small data-en="Drag to explore · Pinch or scroll to zoom" data-es="Arrastra para explorar · Pellizca o usa la rueda para acercar">Drag to explore · Pinch or scroll to zoom</small>
+ </div>
+</div>
+</section>
+<section id="prap-geo" class="section viewer">
+<div class="viewer-copy"><div class="eyebrow">PR Aerial GeoViewer</div><h2 data-en="Explore every detail." data-es="Explora cada detalle.">Explore every detail.</h2><p data-en="Review your orthomosaic and 3D model, switch map layers, explore terrain and access technical documentation from the same workspace." data-es="Consulta tu ortomosaico y modelo 3D, cambia las capas, explora el terreno y accede a la documentación técnica desde un mismo espacio.">Review your orthomosaic and 3D model, switch map layers, explore terrain and access technical documentation from the same workspace.</p></div>
+<div class="real-viewer" aria-label="Representative interface of PR Aerial GeoViewer" data-aria-en="Representative interface of PR Aerial GeoViewer" data-aria-es="Interfaz representativa de PR Aerial GeoViewer">
+<div class="rv-head"><div class="rv-brand"><div class="rv-logo" aria-hidden="true"></div><div><strong>PR Aerial <em>GeoViewer</em></strong><small>Puerto Rico Aerial Photography</small></div></div>
+<div class="rv-tabs" role="group" aria-label="View" data-aria-en="View" data-aria-es="Vista"><button type="button" data-layer="ortho" aria-pressed="true" data-text-en="2D Map" data-text-es="Mapa 2D">2D Map</button><button type="button" data-layer="mesh" aria-pressed="false" data-text-en="3D Model" data-text-es="Modelo 3D">3D Model</button></div>
+<div class="rv-actions"><button type="button" id="prap-toggle-panel" aria-expanded="true"><i data-lucide="panel-left" aria-hidden="true"></i> Panel</button><span class="rv-gold">PDF ↓</span><span data-text-en="Snapshot" data-text-es="Captura"><i data-lucide="camera" aria-hidden="true"></i> Snapshot</span><span aria-label="Fullscreen" data-aria-en="Fullscreen" data-aria-es="Pantalla completa"><i data-lucide="maximize" aria-hidden="true"></i></span><span class="rv-mobile-indicators" aria-label="Illustrative view: snapshot and fullscreen" data-aria-en="Illustrative view: snapshot and fullscreen" data-aria-es="Vista representativa: captura y pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span></div></div>
+<div class="rv-workspace" id="prap-rv-workspace">
+<aside class="rv-panel" id="prap-rv-panel"><div class="rv-sheet-head"><span class="rv-grip" aria-hidden="true"></span><div><strong id="prap-sheet-title">Explore</strong><button type="button" id="prap-sheet-close" aria-label="Close panel" data-aria-en="Close panel" data-aria-es="Cerrar panel">×</button></div></div>
+<div class="rv-project"><h3 data-text-en="Demo project" data-text-es="Proyecto demostrativo">Demo project</h3><p data-text-en="Aerial photogrammetry" data-text-es="Fotogrametría aérea">Aerial photogrammetry</p><div class="rv-location" data-text-en="Location in Puerto Rico" data-text-es="Ubicación en Puerto Rico"><i data-lucide="map-pin" aria-hidden="true"></i> Location in Puerto Rico</div><div class="rv-location" data-text-en="View location in Google Maps ↗" data-text-es="Ver ubicación en Google Maps ↗">View location in Google Maps ↗</div><div class="rv-metrics"><div><small data-text-en="Area" data-text-es="Área">Area</small><strong>— <small>acres</small></strong></div><div><small>GSD</small><strong>— <small>cm/px</small></strong></div></div></div>
+<div class="rv-tabs rv-mode" role="group" aria-label="Workspace mode" data-aria-en="Workspace mode" data-aria-es="Modo de trabajo"><button data-mode="explore" aria-pressed="true" type="button" data-text-en="Explore" data-text-es="Explorar">Explore</button><button data-mode="analysis" aria-pressed="false" type="button" data-text-en="Analyze" data-text-es="Analizar">Analyze</button></div>
+<div class="rv-section" id="prap-rv-explore"><div class="rv-subhead" data-text-en="Map details" data-text-es="Detalle del mapa">Map details</div><small data-text-en="Orthomosaic · Illustrative view" data-text-es="Ortomosaico · Vista ilustrativa">Orthomosaic · Illustrative view</small><div class="rv-ghost" data-text-en="Fit project" data-text-es="Encuadrar proyecto">Fit project</div></div>
+<div class="rv-section" id="prap-rv-layers"><div class="rv-subhead" data-text-en="Map layers" data-text-es="Capas del mapa">Map layers</div><small data-text-en="Basemap" data-text-es="Mapa base">Basemap</small><div class="rv-select" data-text-en="No basemap" data-text-es="Sin mapa base">No basemap <span>⌄</span></div><div class="rv-ghost" data-text-en="View Puerto Rico" data-text-es="Ver Puerto Rico">View Puerto Rico</div><div class="rv-check" data-text-en="Orthomosaic" data-text-es="Ortomosaico"><i data-lucide="check-square" aria-hidden="true" class="rv-check-on"></i> Orthomosaic</div><div class="rv-opacity" data-text-en="Orthomosaic opacity" data-text-es="Opacidad ortomosaico">Orthomosaic opacity <span>100%</span></div><div class="rv-track"><i></i></div><div class="rv-check" data-text-en="Contour lines (1 m)" data-text-es="Curvas de nivel (1 m)"><i data-lucide="square" aria-hidden="true"></i> Contour lines (1 m)</div><div class="rv-check" data-text-en="Elevations (DTM / DSM)" data-text-es="Elevaciones (DTM / DSM)"><i data-lucide="square" aria-hidden="true"></i> Elevations (DTM / DSM)</div></div>
+<div class="rv-section" id="prap-rv-analysis" hidden><div class="rv-subhead" data-text-en="Tools" data-text-es="Herramientas">Tools</div><div class="rv-select" data-text-en="Distance" data-text-es="Distancia">Distance <span>⌄</span></div><div class="rv-analysis-list"><span data-text-en="Distance" data-text-es="Distancia">Distance</span><span data-text-en="Area" data-text-es="Área">Area</span><span data-text-en="Elevation profile" data-text-es="Perfil de elevación">Elevation profile</span><span data-text-en="GPS coordinates" data-text-es="Coordenadas GPS">GPS coordinates</span></div></div>
+<div class="rv-section" id="prap-rv-model" hidden><div class="rv-subhead" data-text-en="Explore the model" data-text-es="Explorar el modelo">Explore the model</div><small data-text-en="Drag to rotate. Use + and −, scroll or pinch to zoom." data-text-es="Arrastra para girar. Usa los botones + y −, la rueda o dos dedos para acercar y alejar.">Drag to rotate. Use + and −, scroll or pinch to zoom.</small><div class="rv-ghost" data-text-en="Reset 3D view" data-text-es="Restablecer vista 3D">Reset 3D view</div></div>
+<div class="rv-section rv-doc"><div class="rv-subhead" data-text-en="Technical Report" data-text-es="Reporte Técnico">Technical Report</div><div class="rv-report"><span>PDF</span><div data-text-en="Technical report" data-text-es="Reporte técnico">Technical report<small data-text-en="PDF document" data-text-es="Documento PDF">PDF document</small></div><b>↓</b></div></div>
+</aside>
+<div class="rv-stage" id="prap-rv-stage"><div class="rv-image-pane"><div id="prap-view-layer" class="viewer-photo ortho" role="img" aria-label="Illustrative aerial view of a construction site"></div></div><div class="rv-map-name"><strong data-text-en="Demo project" data-text-es="Proyecto demostrativo">Demo project</strong><small id="prap-layer-label" aria-live="polite">Interactive orthomosaic</small></div><div class="rv-compass" id="prap-rv-compass">N<span>↑</span><small>0°</small></div>
+<div class="rv-tools" aria-label="Navigation preview" data-aria-en="Navigation preview" data-aria-es="Vista previa de navegación"><button type="button" data-map-action="in" aria-label="Zoom in" data-aria-en="Zoom in" data-aria-es="Acercar">+</button><button type="button" data-map-action="out" aria-label="Zoom out" data-aria-en="Zoom out" data-aria-es="Alejar">−</button><button type="button" data-map-action="reset" aria-label="Fit project" data-aria-en="Fit project" data-aria-es="Encuadrar">⌖</button><button type="button" data-map-action="left" aria-label="Rotate left" data-aria-en="Rotate left" data-aria-es="Girar izquierda">↶</button><button type="button" data-map-action="right" aria-label="Rotate right" data-aria-en="Rotate right" data-aria-es="Girar derecha">↷</button></div>
+<div class="rv-scale" data-text-en="Illustrative scale" data-text-es="Escala ilustrativa">Illustrative scale<div></div></div><div class="rv-stage-label" data-text-en="Demo view" data-text-es="Vista demostrativa">Demo view</div></div>
+</div>
+<nav class="rv-mobile-dock" aria-label="Viewer tools" data-aria-en="Viewer tools" data-aria-es="Herramientas del visor">
+<button type="button" data-mobile-tab="explore" aria-controls="prap-rv-panel" aria-expanded="false" data-text-en="Explore" data-text-es="Explorar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/></svg>Explore</button>
+<button type="button" data-mobile-tab="layers" aria-controls="prap-rv-panel" aria-expanded="false" data-text-en="Layers" data-text-es="Capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>Layers</button>
+<button type="button" data-mobile-tab="measure" aria-controls="prap-rv-panel" aria-expanded="false" data-text-en="Measure" data-text-es="Medir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 16 13-13 5 5L8 21zM7 12l2 2m2-6 2 2m2-6 2 2"/></svg>Measure</button>
+<button type="button" data-mobile-tab="model" aria-controls="prap-rv-panel" aria-expanded="false" hidden data-text-en="Model" data-text-es="Modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5m-9 5v8"/></svg>Model</button>
+<button type="button" data-mobile-tab="files" aria-controls="prap-rv-panel" aria-expanded="false" data-text-en="Files" data-text-es="Archivos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>Files</button>
+</nav><div class="rv-foot" data-text-en="For reference only · Illustrative image · Measurement tools subject to validated project accuracy." data-text-es="Solo para referencia · Imagen ilustrativa · Herramientas de medición sujetas a la exactitud validada del proyecto.">For reference only · Illustrative image · Measurement tools subject to validated project accuracy.</div>
+</div>
+<div class="rv-caption"><span data-en="Interface based on the existing GeoViewer. Illustrative project, not a live client map." data-es="Interfaz basada en el GeoViewer existente. Proyecto ilustrativo, no mapa de un cliente.">Interface based on the existing GeoViewer. Illustrative project, not a live client map.</span></div>
+</section>
+<section id="prap-progress" class="section progress">
+<div class="section-title"><h2 data-en="Construction Progress" data-es="Progreso de construcción">Construction Progress</h2><p data-en="Visual records across project milestones, from site preparation to completion." data-es="Registros visuales a través de las etapas del proyecto, desde la preparación hasta su finalización.">Visual records across project milestones, from site preparation to completion.</p></div>
+<div class="compare" id="prap-compare"><img class="before" src="assets/construction-before.webp?v=024" width="1614" height="923" loading="lazy" decoding="async" alt="Earlier aerial view of the construction site from Google imagery"><img class="after" src="assets/construction-after.webp?v=024" width="1612" height="918" loading="lazy" decoding="async" alt="Later aerial view of the same site with photogrammetry"><div class="split-line"></div><div class="split-handle">↔</div><span class="comparison-label left" data-en="BEFORE" data-es="ANTES">BEFORE</span><span class="comparison-label right" data-en="AFTER" data-es="DESPUÉS">AFTER</span></div>
+<input class="range" type="range" id="prap-range" value="50" min="0" max="100" aria-label="Compare construction stages">
+<p class="note" data-en="Before: Google imagery supplied by the owner. After: aerial photogrammetry. Visual comparison only; not a measurement of change." data-es="Antes: imagen de Google suministrada por el propietario. Después: fotogrametría aérea. Comparación visual; no constituye una medición del cambio.">Before: Google imagery supplied by the owner. After: aerial photogrammetry. Visual comparison only; not a measurement of change.</p>
+</section>
+<section class="section quality">
+<div class="section-title"><h2 data-en="Accuracy & Quality" data-es="Exactitud y calidad">Accuracy &amp; Quality</h2><p data-en="Clear documentation of the methodology and limitations of each deliverable." data-es="Documentación clara de la metodología y las limitaciones de cada entregable.">Clear documentation of the methodology and limitations of each deliverable.</p></div>
+<div class="quality-grid">
+<div class="quality-item"><i data-lucide="scan-line" aria-hidden="true"></i><h3>GSD</h3><p data-en="Spatial resolution, not positional accuracy." data-es="Resolución espacial, no exactitud posicional.">Spatial resolution, not positional accuracy.</p></div>
+<div class="quality-item"><i data-lucide="crosshair" aria-hidden="true"></i><h3 data-en="Accuracy" data-es="Exactitud">Accuracy</h3><p data-en="Project-specific accuracy based on validated control and methodology." data-es="Exactitud por proyecto según controles y metodología validados.">Project-specific accuracy based on validated control and methodology.</p></div>
+<div class="quality-item"><i data-lucide="clipboard-list" aria-hidden="true"></i><h3 data-en="Quality Reports" data-es="Informes de calidad">Quality Reports</h3><p data-en="Processing results and documented limitations." data-es="Resultados de procesamiento y limitaciones documentadas.">Processing results and documented limitations.</p></div>
+</div>
+</section>
+<section id="prap-login" class="login">
+<div><div class="eyebrow">Private Geo Viewer Portal</div><h2 data-en="Your project. Your perspective." data-es="Tu proyecto. Tu perspectiva.">Your project. Your perspective.</h2><p class="login-text" data-en="Already a client? Access your existing project using the secure Geo Viewer portal. Your maps, 3D models and documentation are available according to your assigned access." data-es="¿Ya eres cliente? Accede a tu proyecto existente desde el portal seguro Geo Viewer. Tus mapas, modelos 3D y documentación estarán disponibles según tus permisos.">Already a client? Access your existing project using the secure Geo Viewer portal. Your maps, 3D models and documentation are available according to your assigned access.</p></div>
+<div class="login-access"><div class="login-card"><h3 data-en="Client Login" data-es="Acceso de clientes">Client Login</h3><p data-en="Sign in with your existing Geo Viewer credentials." data-es="Inicia sesión con tus credenciales actuales de Geo Viewer.">Sign in with your existing Geo Viewer credentials.</p><a class="button primary" href="https://geoview.praerialphoto.com/" target="_blank" rel="noopener"><i data-lucide="log-in" aria-hidden="true"></i><span data-en="Open secure login" data-es="Abrir inicio de sesión seguro">Open secure login</span></a><div class="login-note"><i data-lucide="shield-check" aria-hidden="true"></i><span data-en="Continue to the existing authenticated portal." data-es="Continúa al portal de autenticación existente.">Continue to the existing authenticated portal.</span></div></div>
+<div class="login-card admin-card"><div class="admin-copy"><h3 data-en="Administrative Access" data-es="Acceso administrativo">Administrative Access</h3><p data-en="Authorized personnel only." data-es="Solo personal autorizado.">Authorized personnel only.</p></div><a class="button admin-button" href="https://admin.praerialphoto.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="shield-check" aria-hidden="true"></i><span data-en="Admin Login" data-es="Admin Login">Admin Login</span></a></div></div>
+</section>
+<section class="cta"><h2 data-en="Let’s document your next project." data-es="Documentemos tu próximo proyecto.">Let’s document your next project.</h2><a class="button black" href="./#contact" data-en="Request a proposal" data-es="Solicitar propuesta">Request a proposal</a></section>
+<footer class="footer"><a class="brand" href="./#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>PROD · v0.2.10</span></footer>
+</section>
+    </main>
+    <template id="prap-geo-template">
+<section id="prap-preview" lang="en">
+<style>#prap-preview i[data-lucide]{display:inline-block;font-style:normal}#prap-preview i[data-lucide=lock-keyhole]:before{content:"▣"}#prap-preview i[data-lucide=log-in]:before{content:"↪"}#prap-preview i[data-lucide=panel-left]:before{content:"☷"}#prap-preview i[data-lucide=camera]:before{content:"◉"}#prap-preview i[data-lucide=maximize]:before{content:"⛶"}#prap-preview i[data-lucide=map-pin]:before{content:"⌖"}#prap-preview i[data-lucide=check-square]:before{content:"☑"}#prap-preview i[data-lucide=square]:before{content:"□"}#prap-preview i[data-lucide=scan-line]:before{content:"◎"}#prap-preview i[data-lucide=crosshair]:before{content:"⊕"}#prap-preview i[data-lucide=clipboard-list]:before{content:"▤"}#prap-preview i[data-lucide=shield-check]:before{content:"✓"}
+
+#prap-preview{--black:#111111;--deep:#050505;--gold:#C5A059;--gold-light:#E2C58B;--ocean:#0A2342;--gray:#F5F5F7;--white:#fff;--rv-logo:url("assets/prap-logo.png");--viewer-image:url("assets/geoview-demo.webp");--sprite:url('assets/geoview-gallery.webp');color:var(--black);background:var(--white);font-family:Montserrat,Arial,sans-serif;overflow:hidden;line-height:1.55;font-size:13px}
+#prap-preview *{box-sizing:border-box}
+#prap-preview a{color:inherit;text-decoration:none}
+#prap-preview button,#prap-preview input{font:inherit}
+#prap-preview h1,#prap-preview h2,#prap-preview h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.13;letter-spacing:-.025em;margin:0}
+#prap-preview p{margin:0}
+#prap-preview .prap-header{background:var(--deep);color:white;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 3.5%;min-height:86px}
+#prap-preview .brand{display:flex;align-items:center;gap:9px;min-width:0}
+#prap-preview .brand img{height:65px;width:65px;object-fit:contain}
+#prap-preview .brand span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;line-height:1.6;max-width:145px}
+#prap-preview .nav{display:flex;align-items:center;gap:18px;font-size:9px;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+#prap-preview .nav .active{color:var(--gold-light);border-bottom:1px solid var(--gold);padding-bottom:5px}
+#prap-preview .header-actions{display:flex;align-items:center;gap:9px}
+#prap-preview .button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:10px 18px;border:1px solid var(--gold);background:transparent;color:var(--gold-light);text-transform:uppercase;font-weight:600;font-size:10px;letter-spacing:.12em;text-align:center;transition:background .2s,color .2s}
+#prap-preview .button:hover{background:var(--gold-light);color:var(--deep)}
+#prap-preview .button.primary{background:var(--gold);color:var(--deep)}
+#prap-preview .button.primary:hover{background:var(--gold-light)}
+#prap-preview .button.black{border-color:var(--black);color:var(--black)}
+#prap-preview .button.black:hover{background:var(--black);color:white}
+#prap-preview .lang{border:0;background:transparent;color:#ddd;font-size:10px;letter-spacing:.08em;padding:7px}
+#prap-preview .hero{position:relative;min-height:365px;display:flex;align-items:center;justify-content:center;background:#17261c;isolation:isolate;color:white;text-align:center;overflow:hidden}
+#prap-preview .hero-image{position:absolute;inset:0;z-index:-2;overflow:hidden}
+#prap-preview .hero-image .sprite{position:absolute;width:100%;height:100%;background-size:227.56% 921.6%;background-position:90.2% 78.4%}
+#prap-preview .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#05050566,#050505a8);z-index:-1}
+#prap-preview .hero-content{max-width:760px;padding:36px 24px}
+#prap-preview .eyebrow{font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-light);margin-bottom:14px}
+#prap-preview .hero h1{font-size:clamp(40px,6.1vw,66px);margin:0 0 14px;color:#fff}
+#prap-preview .hero p{font-size:14px;max-width:520px;margin:0 auto 23px;color:#f4f4f4;font-weight:400}
+#prap-preview .hero-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+#prap-preview .section{padding:47px 5%;scroll-margin-top:12px}
+#prap-preview .section h2{font-size:clamp(29px,4.3vw,43px);margin-bottom:10px;color:inherit}
+#prap-preview .section-title{text-align:center;margin-bottom:26px}
+#prap-preview .section-title p{max-width:600px;margin:0 auto;color:#5c5c5c;font-size:12px}
+#prap-preview .section-title:after{content:"";display:block;width:38px;height:1px;background:var(--gold);margin:18px auto 0}
+#prap-preview .service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+#prap-preview .service{padding:0;text-align:left;border:0;background:transparent;color:#111;min-width:0}
+#prap-preview .service .sprite{height:134px;transition:filter .3s}
+#prap-preview .service:hover .sprite{filter:brightness(1.12)}
+#prap-preview .service h3{font-size:19px;margin:12px 0 5px}
+#prap-preview .service p{font-size:11px;color:#575757;line-height:1.6}
+#prap-preview .service[aria-pressed="true"] h3{color:#93702c}
+#prap-preview .service-detail{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:24px;padding:17px 0;border-top:1px solid #dedbd4;border-bottom:1px solid #dedbd4}
+#prap-preview .service-detail span{font-size:11px;color:#595959;max-width:570px}
+#prap-preview .sprite{background-image:var(--sprite);background-repeat:no-repeat;background-color:#18231c}
+#prap-preview .ortho{background-size:443.3% 966%;background-position:6.3% 31.3%}
+#prap-preview .mesh{background-size:458.2% 966%;background-position:36.4% 31.3%}
+#prap-preview .photo{background-size:443.3% 966%;background-position:65.9% 31.3%}
+#prap-preview .panorama{background-size:458% 966%;background-position:94.1% 31.3%}
+#prap-preview .viewer{background:#0a0a0a;color:#fff}
+#prap-preview .viewer-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);align-items:center;gap:24px}
+#prap-preview .viewer-copy p{font-size:12px;color:#c5c5c5;margin:13px 0 20px;max-width:330px}
+#prap-preview .viewer-demo{min-width:0;border:1px solid #433b2e;background:#151715}
+#prap-preview .viewer-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid #413a2d;background:#171717}
+#prap-preview .viewer-tabs button{flex:1;min-width:65px;padding:10px 5px;color:#d2d2d2;border:0;background:none;font-size:10px;white-space:nowrap}
+#prap-preview .viewer-tabs button[aria-pressed="true"]{color:var(--gold-light);background:#2e281d;box-shadow:inset 0 -2px var(--gold)}
+#prap-preview .viewer-stage{position:relative;height:254px;background:#101510;overflow:hidden}
+#prap-preview .viewer-stage .sprite{position:absolute;inset:0}
+#prap-preview .viewer-stage .mesh{background-size:157% 650%;background-position:100% 53.6%}
+#prap-preview .viewer-stage .ortho,#prap-preview .viewer-stage .photo,#prap-preview .viewer-stage .panorama{background-size:443.3% 966%}
+#prap-preview .viewer-footer{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;font-size:10px;color:#bcbcbc}
+#prap-preview .viewer-footer span:last-child{color:var(--gold-light)}
+#prap-preview .map-pin{position:absolute;background:#111d;color:var(--gold-light);border:1px solid var(--gold);border-radius:50%;width:36px;height:36px;display:grid;place-items:center;z-index:2;box-shadow:0 2px 8px #0009}
+#prap-preview .map-pin[hidden]{display:none} #prap-preview .map-pin svg{width:18px;height:18px}
+#prap-preview .map-pin.p1{top:46%;left:39%}
+#prap-preview .map-pin.p2{top:35%;right:20%}
+#prap-preview .progress{background:#fff}
+#prap-preview .compare{position:relative;overflow:hidden;aspect-ratio:2.45;background:#13251c;--split:50%}
+#prap-preview .compare .before,#prap-preview .compare .after{position:absolute;inset:0}
+#prap-preview .compare .before{background-size:222.6% 807%;background-position:9.7% 79.9%}
+#prap-preview .compare .after{background-size:222.6% 807%;background-position:90.6% 79.9%;clip-path:inset(0 0 0 var(--split))}
+#prap-preview .split-line{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:var(--gold-light)}
+#prap-preview .split-handle{position:absolute;left:var(--split);top:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#111;border:2px solid #fff;font-weight:600}
+#prap-preview .comparison-label{position:absolute;bottom:10px;padding:6px 9px;background:#050505cc;color:white;font-size:10px;letter-spacing:.13em}
+#prap-preview .comparison-label.left{left:10px}
+#prap-preview .comparison-label.right{right:10px}
+#prap-preview .range{width:100%;accent-color:var(--gold);margin:14px 0 0}
+#prap-preview .note{font-size:10px;color:#666;text-align:center;margin-top:8px}
+#prap-preview .quality{background:var(--gray)}
+#prap-preview .quality-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+#prap-preview .quality-item{text-align:center;border-right:1px solid #d7c6a6;padding:5px 15px}
+#prap-preview .quality-item:last-child{border:0}
+#prap-preview .quality-item svg{color:#987433;stroke-width:1.3;width:30px;height:30px;margin-bottom:6px}
+#prap-preview .quality-item h3{font-size:20px;margin-bottom:6px}
+#prap-preview .quality-item p{font-size:11px;color:#555}
+#prap-preview .login{background:var(--deep);color:#fff;padding:42px 5%;display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+#prap-preview .login h2{font-size:clamp(30px,4vw,43px);margin-bottom:11px}
+#prap-preview .login .login-text{color:#bcbcbc;font-size:12px;max-width:370px;line-height:1.8}
+#prap-preview .login-card{border:1px solid #56472f;padding:24px;background:#171717}
+#prap-preview .login-card h3{font-size:28px;color:var(--gold-light);margin-bottom:6px}
+#prap-preview .login-card p{color:#bcbcbc;font-size:11px;margin-bottom:18px}
+#prap-preview .login-card .button{width:100%}
+#prap-preview .login-note{margin-top:12px;color:#afa99d;font-size:10px;display:flex;gap:7px;align-items:center}
+#prap-preview .login-note svg{width:13px;height:13px;flex:none}
+#prap-preview .login-access{display:grid;gap:12px;min-width:0}
+#prap-preview .admin-card{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 24px;background:#121212;border-color:#393126}
+#prap-preview .admin-card h3{font-size:20px;margin:0 0 5px;color:#e1c68f}
+#prap-preview .admin-card p{margin:0;color:#bcbcbc;font-size:12px}
+#prap-preview .admin-card .admin-button{width:auto;white-space:nowrap;border-color:#9a7d46;color:#e1c68f;background:transparent;flex-shrink:0}
+#prap-preview .admin-card .admin-button:hover{background:#c5a059;color:#111}
+@media(max-width:480px){#prap-preview .admin-card{align-items:flex-start;flex-direction:column;gap:14px;padding:18px}#prap-preview .admin-card .admin-button{width:100%}}
+#prap-preview .admin{display:block;font-size:10px;letter-spacing:.06em;color:#c5a059!important;padding-top:13px;margin-top:13px;border-top:1px solid #3c352a}
+#prap-preview .cta{display:flex;justify-content:space-between;align-items:center;gap:20px;background:#eeeae2;padding:30px 5%}
+#prap-preview .cta h2{font-size:31px;max-width:420px}
+#prap-preview .footer{background:#111;color:#c6c6c6;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 5%;font-size:10px}
+#prap-preview .footer img{width:42px;height:42px;object-fit:contain}
+#prap-preview .footer .brand span{font-size:9px}
+#prap-preview .mobile-menu{display:none}
+@media(max-width:780px){#prap-preview .nav{gap:10px;font-size:8px}#prap-preview .brand span{display:none}#prap-preview .brand img{height:52px;width:52px}#prap-preview .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#prap-preview .service .sprite{height:165px}#prap-preview .viewer-layout{grid-template-columns:1fr}#prap-preview .viewer-copy p{max-width:100%}}
+@media(max-width:520px){#prap-preview .prap-header{min-height:70px;padding:9px 4%;flex-wrap:wrap}#prap-preview .nav{order:3;width:100%;overflow:hidden;justify-content:space-between;gap:7px;font-size:8px}#prap-preview .nav a:nth-child(2),#prap-preview .nav a:nth-child(3){display:none}#prap-preview .brand span{display:block;font-size:8px;max-width:100px}#prap-preview .header-actions{gap:2px}#prap-preview .header-actions .button{min-height:36px;padding:8px 10px;font-size:9px}#prap-preview .hero{min-height:320px}#prap-preview .hero h1{font-size:43px}#prap-preview .hero-content{padding:28px 15px}#prap-preview .hero p{font-size:12px}#prap-preview .section{padding:35px 5%}#prap-preview .service .sprite{height:111px}#prap-preview .service h3{font-size:17px}#prap-preview .service-detail{flex-direction:column;align-items:flex-start}#prap-preview .viewer-stage{height:210px}#prap-preview .quality-grid{grid-template-columns:1fr;gap:15px}#prap-preview .quality-item{border-right:0;border-bottom:1px solid #d7c6a6;padding-bottom:15px}#prap-preview .login{grid-template-columns:1fr;gap:22px}#prap-preview .cta{flex-direction:column;align-items:flex-start}#prap-preview .footer{flex-wrap:wrap}#prap-preview .compare{aspect-ratio:1.6}}
+#prap-preview .viewer-copy{text-align:center;max-width:680px;margin:auto}
+#prap-preview .viewer-copy p{max-width:620px;margin:12px auto 24px}
+#prap-preview .real-viewer{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f4f8fb;background:#0c1620;border:1px solid #355064;box-shadow:0 14px 40px #0008;border-radius:8px;overflow:hidden;font-size:11px}
+#prap-preview .real-viewer [hidden]{display:none!important}
+#prap-preview .rv-head{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:9px 12px;background:#112231;border-bottom:1px solid #355064;min-height:60px;flex-wrap:wrap}
+#prap-preview .rv-brand{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+#prap-preview .rv-logo{width:43px;height:43px;flex-shrink:0;background:var(--rv-logo) center/contain no-repeat}
+#prap-preview .rv-brand strong{display:block;white-space:nowrap;font-size:16px;letter-spacing:-.4px}
+#prap-preview .rv-brand em{color:#e9c680;font-style:normal}
+#prap-preview .rv-brand small{color:#b4c8d7;font-size:10px}
+#prap-preview .rv-tabs{display:flex;gap:3px;padding:3px;border-radius:7px;background:#0b1925;border:1px solid #2c465a}
+#prap-preview .rv-tabs button{font-family:inherit;padding:6px 9px;background:transparent;color:#c7d6e1;white-space:nowrap;border:1px solid transparent;border-radius:5px;font-size:11px;min-height:29px}
+#prap-preview .rv-tabs button[aria-pressed=true]{background:#e9c680;color:#172835;border-color:#f3dba8;font-weight:700}
+#prap-preview .rv-actions{display:flex;gap:5px;align-items:center;white-space:nowrap}
+#prap-preview .rv-actions>*{display:inline-flex;align-items:center;gap:4px;padding:6px 7px;border-radius:5px;color:#e1edf4;background:#1b3446;border:1px solid #3d5a6f;min-height:30px;font-family:inherit;font-size:10px;font-weight:650}
+#prap-preview .rv-actions svg{width:13px;height:13px}
+#prap-preview .rv-actions .rv-gold{background:#e9c680;color:#172835;border-color:#e9c680}
+#prap-preview .rv-workspace{display:grid;grid-template-columns:218px minmax(0,1fr);background:#0c1620}
+#prap-preview .rv-workspace.panel-closed{grid-template-columns:minmax(0,1fr)}
+#prap-preview .rv-panel{background:#132534;border-right:1px solid #30495c;padding:11px 10px;min-width:0;color:#edf4f8}
+#prap-preview .rv-project{padding:0 2px 10px}
+#prap-preview .rv-project h3{font-family:inherit;font-size:15px;font-weight:700;letter-spacing:-.3px;margin:0 0 3px}
+#prap-preview .rv-project p{font-size:10px;color:#adc0cd;margin:0 0 8px}
+#prap-preview .rv-location{font-size:10px;color:#d3e0e9;display:flex;gap:4px;align-items:center;margin:6px 0;text-decoration:underline;text-underline-offset:2px}
+#prap-preview .rv-location svg{width:13px;height:13px}
+#prap-preview .rv-metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+#prap-preview .rv-metrics>div{padding:7px 8px;background:#1a3141;border:1px solid #2e4a60;border-radius:6px}
+#prap-preview .rv-metrics small{display:block;color:#aebfcb;font-size:10px}
+#prap-preview .rv-metrics strong{font-size:14px;white-space:nowrap}
+#prap-preview .rv-metrics strong small{display:inline;font-size:10px}
+#prap-preview .rv-mode{margin:0 0 9px}
+#prap-preview .rv-mode button{flex:1;padding:4px 6px}
+#prap-preview .rv-section{padding:9px;margin:0 0 7px;background:#152b3a;border:1px solid #2d4659;border-radius:7px}
+#prap-preview .rv-subhead{font-size:11px;font-weight:700;color:#e6eef4;margin-bottom:7px}
+#prap-preview .rv-section small{font-size:10px;color:#aebfcc;display:block;line-height:1.4}
+#prap-preview .rv-ghost,#prap-preview .rv-select{padding:5px 7px;border:1px solid #3b5c72;background:#1c374a;border-radius:4px;text-align:center;color:#e4eef4;font-size:10px;margin-top:6px}
+#prap-preview .rv-select{display:flex;justify-content:space-between;text-align:left}
+#prap-preview .rv-check{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:10px}
+#prap-preview .rv-check svg{width:14px;height:14px;color:#9cb3c5;flex:none}
+#prap-preview .rv-check .rv-check-on{color:#e9c680}
+#prap-preview .rv-opacity{font-size:10px;display:flex;justify-content:space-between;margin:6px 0 3px;color:#cad8e2}
+#prap-preview .rv-track{height:4px;background:#314f66;border-radius:4px;position:relative}
+#prap-preview .rv-track i{display:block;height:4px;width:100%;background:#e9c680;border-radius:4px}
+#prap-preview .rv-analysis-list{display:grid;gap:6px;margin-top:9px;color:#cad8e2}
+#prap-preview .rv-report{display:flex;align-items:center;gap:6px;font-size:10px;color:#e4eef4}
+#prap-preview .rv-report>span{padding:4px 3px;border:1px solid #c0a36b;color:#e9c680;border-radius:3px;font-size:9px}
+#prap-preview .rv-report b{margin-left:auto;color:#e9c680;font-size:17px}
+#prap-preview .rv-report small{font-size:9px}
+#prap-preview .rv-stage{min-height:445px;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at center,#263e4a,#0f1c26)}
+#prap-preview .rv-stage .sprite{position:absolute;inset:0;transition:transform .2s;transform:scale(var(--map-zoom,1)) rotate(var(--map-rotation,0deg));background-size:443.3% 966%;background-color:#23352c}
+#prap-preview .rv-stage .mesh{background-size:458.2% 966%;background-position:36.4% 31.3%;background-color:#122735}
+#prap-preview .rv-map-name{position:absolute;top:12px;left:57px;padding:8px 10px;border:1px solid #415c6c;background:#112638e8;border-radius:6px;max-width:calc(100% - 110px)}
+#prap-preview .rv-map-name strong{font-size:12px;display:block;line-height:1.2}
+#prap-preview .rv-map-name small{font-size:10px;color:#a9c0d1}
+#prap-preview .rv-compass{position:absolute;left:10px;top:12px;background:#122431e8;border:1px solid #3f5969;border-radius:6px;text-align:center;width:35px;padding:5px;color:#e7eff4;font-size:10px;line-height:1}
+#prap-preview .rv-compass span{display:block;color:#e9c680;font-size:21px;line-height:1.3;transform:rotate(var(--map-rotation,0deg))}
+#prap-preview .rv-compass small{font-size:9px}
+#prap-preview .rv-tools{position:absolute;right:10px;top:12px;display:grid;gap:5px}
+#prap-preview .rv-tools button{font-family:inherit;width:34px;height:34px;font-size:20px;line-height:1;color:white;background:#182f40eb;border:1px solid #4c697b;border-radius:6px}
+#prap-preview .rv-scale,#prap-preview .rv-stage-label{position:absolute;bottom:11px;background:#142b3bea;padding:7px 8px;font-size:10px;border:1px solid #355266;border-radius:6px}
+#prap-preview .rv-scale{left:11px}
+#prap-preview .rv-scale div{border:2px solid white;border-top:none;height:5px;width:54px;margin-top:3px}
+#prap-preview .rv-stage-label{right:11px;color:#e9c680}
+#prap-preview .rv-foot{font-size:10px;background:#10222f;border-top:1px solid #314a5d;padding:7px 9px;color:#e7c98e;text-align:center;line-height:1.4}
+#prap-preview .rv-caption{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;color:#bcbcbc;font-size:11px}
+@media(max-width:640px){#prap-preview .rv-head{padding:7px;gap:6px}#prap-preview .rv-brand small{display:none}#prap-preview .rv-brand strong{font-size:14px}#prap-preview .rv-logo{width:33px;height:33px}#prap-preview .rv-actions{width:100%;justify-content:flex-end}#prap-preview .rv-actions>*{font-size:10px}#prap-preview .rv-workspace{grid-template-columns:170px minmax(0,1fr)}#prap-preview .rv-stage{min-height:425px}#prap-preview .rv-panel{padding:8px 6px}#prap-preview .rv-map-name{left:6px;top:68px;max-width:calc(100% - 46px);padding:6px}#prap-preview .rv-map-name strong{font-size:10px}#prap-preview .rv-map-name small{font-size:9px}#prap-preview .rv-scale{display:none}#prap-preview .rv-caption{flex-direction:column;align-items:flex-start}#prap-preview .rv-tabs button{font-size:10px;padding:5px}#prap-preview .rv-stage-label{font-size:9px;left:5px;right:auto}}
+@media(max-width:420px){#prap-preview .rv-workspace{grid-template-columns:1fr}#prap-preview .rv-stage{grid-row:1;min-height:240px}#prap-preview .rv-map-name{left:53px;top:10px}#prap-preview .rv-panel{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-right:0;border-top:1px solid #30495c}#prap-preview .rv-panel>*{min-width:0;margin:0}#prap-preview .rv-project{grid-column:span 2}#prap-preview .rv-mode{grid-column:span 2}#prap-preview .rv-doc{grid-column:span 2}}
+
+#prap-preview .main-logo{width:65px;height:65px;flex:none}
+#prap-preview .rv-image-pane{position:absolute;inset:0;display:grid;place-items:center;container-type:size;background:#0d1c27;overflow:hidden}
+#prap-preview .viewer-photo{background-image:var(--viewer-image);background-repeat:no-repeat;transform:scale(var(--map-zoom,1)) rotate(var(--map-rotation,0deg));transition:transform .2s}
+#prap-preview .rv-image-pane .viewer-photo.ortho{width:100%;height:100%;background-size:200% auto;background-position:left center}
+#prap-preview .rv-image-pane .viewer-photo.mesh{width:min(100cqw,75cqh);aspect-ratio:3/4;height:auto;max-width:100%;background-size:200% 100%;background-position:right center}
+@container (max-aspect-ratio: 3/4){#prap-preview .rv-image-pane .viewer-photo.ortho{background-size:auto 100%;background-position:left center}}
+@media(max-width:780px){#prap-preview .main-logo{width:52px;height:52px}}
+
+#prap-preview .hero-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 54%}
+#prap-preview .hero{min-height:clamp(420px,59vw,690px)}
+#prap-preview .hero h1{font-size:clamp(48px,6.4vw,96px);line-height:1.04}
+#prap-preview .hero-content{max-width:980px;padding:55px 24px}
+#prap-preview .hero p{font-size:clamp(13px,1.4vw,19px)}
+#prap-preview .section,#prap-preview .login{padding:clamp(45px,6vw,88px) max(5%,calc((100% - 1420px)/2))}
+#prap-preview .prap-header{min-height:92px;gap:20px;padding:10px 4%}
+#prap-preview .nav{font-size:11px;gap:clamp(12px,1.4vw,26px)}
+#prap-preview .header-actions .button{font-size:11px;min-height:44px}
+#prap-preview .brand span{font-size:11px}
+#prap-preview .service-grid{gap:22px}
+#prap-preview .service .sprite{height:auto;aspect-ratio:231/159}
+#prap-preview .service h3{font-size:clamp(19px,2vw,25px)}
+#prap-preview .service p{font-size:13px}
+#prap-preview .service-detail span{font-size:13px}
+#prap-preview .section-title p,#prap-preview .viewer-copy p,#prap-preview .login .login-text{font-size:14px}
+#prap-preview .viewer-copy h2{font-size:clamp(35px,4.2vw,58px)}
+#prap-preview .rv-stage{min-height:530px}
+#prap-preview .rv-workspace{grid-template-columns:260px minmax(0,1fr)}
+#prap-preview .rv-workspace.panel-closed{grid-template-columns:minmax(0,1fr)}
+#prap-preview .rv-panel{padding:14px}
+#prap-preview .rv-panel .rv-project h3{font-size:18px}
+#prap-preview .rv-subhead,#prap-preview .rv-check,#prap-preview .rv-actions>*{font-size:12px}
+#prap-preview .rv-tabs button{font-size:13px}
+#prap-preview .rv-brand strong{font-size:18px}
+#prap-preview .rv-head{padding:12px 16px}
+#prap-preview .rv-tools button{width:42px;height:42px}
+#prap-preview .quality-item p{font-size:12px}
+#prap-preview .login-card{padding:30px}
+#prap-preview .login-card p{font-size:13px}
+#prap-preview .footer{font-size:12px}
+#prap-preview .dev-chip{background:#e9c680;color:#111;padding:5px 10px;font-size:10px;letter-spacing:.1em}
+#prap-preview .rv-stage .viewer-photo{will-change:transform}
+#prap-preview .button:focus-visible,#prap-preview button:focus-visible,#prap-preview a:focus-visible{outline:2px solid #e9c680;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#prap-preview *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(max-width:930px){#prap-preview .prap-header{gap:8px;flex-wrap:wrap}#prap-preview .nav{order:3;width:100%;justify-content:center;gap:18px;flex-wrap:wrap;font-size:10px}#prap-preview .brand span{display:block}#prap-preview .rv-workspace{grid-template-columns:215px minmax(0,1fr)}#prap-preview .rv-stage{min-height:445px}}
+@media(max-width:640px){#prap-preview .hero{min-height:400px}#prap-preview .hero h1{font-size:clamp(39px,9vw,56px)}#prap-preview .nav{gap:10px;justify-content:flex-start;font-size:9px}#prap-preview .nav a:nth-child(2),#prap-preview .nav a:nth-child(3){display:inline}#prap-preview .service-grid{gap:12px}#prap-preview .service p{font-size:11px}#prap-preview .rv-workspace{grid-template-columns:1fr}#prap-preview .rv-stage{grid-row:1;min-height:300px}#prap-preview .rv-panel{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-right:0;border-top:1px solid #30495c}#prap-preview .rv-panel>*{min-width:0;margin:0}#prap-preview .rv-project,#prap-preview .rv-mode,#prap-preview .rv-doc{grid-column:span 2}#prap-preview .rv-head{padding:8px}#prap-preview .rv-brand strong{font-size:14px}#prap-preview .rv-tabs button{font-size:11px}#prap-preview .rv-actions>*{font-size:10px}#prap-preview .rv-tools button{width:38px;height:38px}#prap-preview .rv-caption{align-items:flex-start}#prap-preview .section,#prap-preview .login{padding:35px 5%}}
+
+#prap-preview .hero-content{padding-top:140px}
+#prap-preview .section,#prap-preview .login{scroll-margin-top:112px}
+#prap-preview [hidden]{display:none!important}
+@media(max-width:640px){
+#prap-preview .hero{min-height:490px}
+#prap-preview .hero-content{padding-top:120px}
+#prap-preview .section,#prap-preview .login{scroll-margin-top:92px}
+#prap-preview .rv-actions{justify-content:flex-start;flex-wrap:wrap}
+#prap-preview .rv-tools button{width:44px;height:44px}
+#prap-preview .rv-tabs button,#prap-preview #prap-toggle-panel{min-height:44px}
+#prap-preview .rv-head{flex-wrap:wrap}
+#prap-preview .rv-caption{flex-wrap:wrap}
+#prap-preview .rv-workspace{min-width:0}
+}
+@media(max-width:360px){#prap-preview .hero h1{font-size:36px}#prap-preview .service-grid{grid-template-columns:1fr}}
+
+/* Preserve the native proportions of the high-resolution source photographs. */
+#prap-preview .compare{aspect-ratio:1612/918;max-width:920px;margin:0 auto;touch-action:pan-y;cursor:ew-resize}
+#prap-preview .compare img{display:block;width:100%;height:auto;object-fit:contain;pointer-events:none}
+/* Align the common display area using the lower edge of the slightly taller before image. */
+#prap-preview .compare .before{top:auto;bottom:0}
+#prap-preview .compare .after{top:0;bottom:auto}
+#prap-preview .compare .split-handle,#prap-preview .compare .split-line,#prap-preview .compare .comparison-label{pointer-events:none}
+#prap-preview .range{display:block;max-width:920px;margin:12px auto 0;min-height:36px}
+#prap-preview .rv-mobile-dock,#prap-preview .rv-sheet-head,#prap-preview .rv-actions .rv-mobile-indicators{display:none}
+@media(max-width:700px),(max-width:950px) and (max-height:550px){
+ #prap-preview .viewer{padding-inline: max(12px,3.5%)}
+ #prap-preview .real-viewer{border-radius:12px}
+ #prap-preview .rv-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;padding:9px}
+ #prap-preview .rv-brand{grid-column:1;grid-row:1;gap:5px;min-width:0}
+ #prap-preview .rv-brand strong{white-space:normal;font-size:13px;line-height:1.15}
+ #prap-preview .rv-brand small{display:none}
+ #prap-preview .rv-logo{height:34px;width:34px}
+ #prap-preview .rv-head>.rv-tabs{grid-column:1/-1;grid-row:2;min-width:0;display:flex;gap:4px}
+ #prap-preview .rv-head>.rv-tabs button{flex:1;min-height:44px;font-size:13px}
+ #prap-preview .rv-actions{grid-column:2;grid-row:1;width:auto;justify-content:flex-end;flex-wrap:nowrap}
+ #prap-preview .rv-actions #prap-toggle-panel,#prap-preview .rv-actions .rv-gold,#prap-preview .rv-actions>span{display:none}
+ #prap-preview .rv-actions .rv-mobile-indicators{display:flex;gap:11px;padding:8px;background:none;border:0;color:#e1edf4}
+ #prap-preview .rv-mobile-indicators svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ #prap-preview .rv-workspace,#prap-preview .rv-workspace.panel-closed{display:block;position:relative;overflow:hidden;min-width:0;isolation:isolate}
+ #prap-preview .rv-stage{min-height:clamp(340px,62svh,520px);width:100%}
+ #prap-preview .rv-map-name{top:9px;left:57px;max-width:calc(100% - 115px);padding:6px 8px}
+ #prap-preview .rv-map-name strong{font-size:11px}
+ #prap-preview .rv-map-name small{font-size:10px}
+ #prap-preview .rv-tools{right:8px;top:8px;gap:4px}
+ #prap-preview .rv-tools button{width:44px;height:44px}
+ #prap-preview .rv-compass{left:8px;top:8px;width:40px}
+ #prap-preview .rv-scale{display:block;bottom:8px;left:8px}
+ #prap-preview .rv-stage-label{right:8px;left:auto;bottom:8px}
+ #prap-preview .rv-mobile-dock{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;padding:5px;background:#112532;border-top:1px solid #365466}
+ #prap-preview .rv-mobile-dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:54px;line-height:1.1;font-size:11px;font-weight:600;color:#cadbe4;background:transparent;border:1px solid transparent;border-radius:9px;padding:4px 2px}
+ #prap-preview .rv-mobile-dock button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+ #prap-preview .rv-mobile-dock button[aria-expanded=true]{background:#29495a;border-color:#436373;color:#f1d293}
+ #prap-preview .rv-panel{display:block;position:absolute;inset:auto 0 0;z-index:6;width:100%;max-height:88%;overflow-y:auto;overscroll-behavior:contain;border:1px solid #476679;border-bottom:0;border-radius:18px 18px 0 0;background:#132a39;box-shadow:0 -8px 26px #0008;padding:0 14px 14px}
+ #prap-preview .rv-panel .rv-sheet-head{display:block;position:sticky;top:0;z-index:1;background:#132a39;border-bottom:1px solid #345061;padding:4px 0 7px;margin-bottom:10px}
+ #prap-preview .rv-grip{display:block;width:34px;height:4px;border-radius:4px;background:#849da9;margin:5px auto}
+ #prap-preview .rv-sheet-head>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ #prap-preview .rv-sheet-head strong{font-size:16px}
+ #prap-preview .rv-sheet-head button{width:44px;height:44px;font-size:25px;border:1px solid #436373;border-radius:8px;color:white;background:#243c4c;line-height:1}
+ #prap-preview .rv-panel>.rv-mode,#prap-preview .rv-panel>.rv-project,#prap-preview .rv-panel>.rv-section{display:none!important}
+ #prap-preview .rv-panel[data-category=explore]>.rv-project,#prap-preview .rv-panel[data-category=explore]>#prap-rv-explore:not([hidden]),#prap-preview .rv-panel[data-category=layers]>#prap-rv-layers:not([hidden]),#prap-preview .rv-panel[data-category=measure]>#prap-rv-analysis:not([hidden]),#prap-preview .rv-panel[data-category=model]>#prap-rv-model:not([hidden]),#prap-preview .rv-panel[data-category=files]>.rv-doc{display:block!important}
+ #prap-preview .rv-panel .rv-section{padding:10px 2px;border:none;background:transparent}
+ #prap-preview .rv-panel .rv-subhead{font-size:14px}
+ #prap-preview .rv-panel small,#prap-preview .rv-location,#prap-preview .rv-check,#prap-preview .rv-ghost,#prap-preview .rv-select,#prap-preview .rv-opacity,#prap-preview .rv-analysis-list,#prap-preview .rv-report{font-size:12px}
+ #prap-preview .rv-panel .rv-ghost,#prap-preview .rv-panel .rv-select{padding:10px}
+ #prap-preview .rv-foot{font-size:10px;padding:8px}
+ #prap-preview .rv-caption .button{width:100%;min-height:44px;justify-content:center}
+}
+@media(max-width:950px) and (max-height:550px) and (orientation:landscape){
+ #prap-preview .rv-stage{min-height:300px}
+ #prap-preview .rv-panel{inset:0 auto 0 0;width:min(335px,56%);max-height:none;border-radius:0 14px 14px 0}
+ #prap-preview .rv-mobile-dock button{flex-direction:row;min-height:44px}
+}
+
+/* On-demand spherical photography viewer; hidden for every other service. */
+#prap-preview .pano-card{margin:22px 0 0;scroll-margin-top:100px;background:#111;color:#fff;border:1px solid #3a352b;border-radius:12px;overflow:hidden;box-shadow:0 14px 34px #0002}
+#prap-preview .pano-head{padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #ffffff1a}
+#prap-preview .pano-heading{display:flex;flex-direction:column;gap:3px;min-width:0}
+#prap-preview .pano-close{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:6px 12px;border:1px solid #ffffff30;border-radius:7px;color:#fff;background:#222;font-size:13px;cursor:pointer}
+#prap-preview .pano-close:hover{color:#e2c58b;border-color:#c5a059}
+#prap-preview .pano-close span:first-child{font-size:22px;color:#e2c58b;line-height:1}
+#prap-preview .pano-head strong{font-size:14px;letter-spacing:.08em;color:#e2c58b}
+#prap-preview .pano-heading>span{font-size:12px;color:#ccc;line-height:1.4}
+#prap-preview .pano-stage{height:clamp(250px,46vw,510px);position:relative;background:#16212c;overflow:hidden}
+#prap-preview .pano-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-3px}
+#prap-preview .pano-stage canvas:active{cursor:grabbing}
+#prap-preview .pano-stage img{width:100%;height:100%;object-fit:contain;display:block}
+#prap-preview .pano-status{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#111b;color:#fff;font-size:14px;padding:20px;pointer-events:none}
+#prap-preview .pano-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 15px}
+#prap-preview .pano-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#prap-preview .pano-controls button{border:1px solid #ffffff30;background:#222;color:#fff;min-height:40px;min-width:40px;padding:7px 12px;border-radius:7px;font-size:13px;cursor:pointer;line-height:1.2}
+#prap-preview .pano-controls button:hover,#prap-preview .pano-controls button[aria-pressed=true]{color:#e2c58b;border-color:#c5a059}
+#prap-preview .pano-controls button:disabled{opacity:.4;cursor:default}
+#prap-preview .pano-toolbar small{font-size:11px;color:#ccc}
+#prap-preview .pano-card:fullscreen,#prap-preview .pano-card.pano-expanded{width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;background:#111;display:flex;flex-direction:column}
+#prap-preview .pano-card.pano-expanded{position:fixed;inset:0;z-index:9999;height:100dvh;overscroll-behavior:contain}
+body.prap-pano-locked{overflow:hidden!important}
+#prap-preview .pano-card:fullscreen .pano-head,#prap-preview .pano-card.pano-expanded .pano-head{padding-top:max(12px,env(safe-area-inset-top))}
+#prap-preview .pano-card:fullscreen .pano-toolbar,#prap-preview .pano-card.pano-expanded .pano-toolbar{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#prap-preview .pano-card:fullscreen .pano-stage,#prap-preview .pano-card.pano-expanded .pano-stage{height:auto;flex:1;min-height:0}
+@media(max-width:520px){
+ #prap-preview .pano-card{scroll-margin-top:96px;margin-top:16px}
+ #prap-preview .pano-head{padding:10px 12px;gap:8px;align-items:center}
+ #prap-preview .pano-head strong{font-size:12px}
+ #prap-preview .pano-heading>span{font-size:11px}
+ #prap-preview .pano-close{padding:6px 9px;min-width:64px}
+ #prap-preview .pano-toolbar{padding:10px;gap:8px}
+ #prap-preview .pano-controls{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));width:100%;gap:6px}
+ #prap-preview .pano-controls button{min-height:44px;min-width:0;padding:6px 4px;grid-column:span 3;font-size:15px}
+ #prap-preview .pano-controls button:nth-child(n+5){grid-column:span 4;font-size:12px}
+ #prap-preview .pano-toolbar small{width:100%;text-align:center;line-height:1.35}
+ #prap-preview .pano-stage{height:clamp(220px,78vw,340px)}
+ #prap-preview .pano-card:fullscreen .pano-stage,#prap-preview .pano-card.pano-expanded .pano-stage{height:auto;flex:1;min-height:0}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #prap-preview .pano-card:fullscreen .pano-head,#prap-preview .pano-card.pano-expanded .pano-head{padding:5px 12px}
+ #prap-preview .pano-card:fullscreen .pano-toolbar,#prap-preview .pano-card.pano-expanded .pano-toolbar{padding:6px 12px}
+ #prap-preview .pano-card:fullscreen .pano-toolbar small,#prap-preview .pano-card.pano-expanded .pano-toolbar small{display:none}
+}
+
+</style>
+
+<div class="hero">
+<div class="hero-image"><img src="assets/geoview-hero.webp" alt="" fetchpriority="high" width="1672" height="941"></div>
+<div class="hero-content"><div class="eyebrow">Puerto Rico Aerial Photography</div><h1 data-en="Mapping & Photogrammetry" data-es="Mapeo y fotogrametría">Mapping &amp; Photogrammetry</h1><p data-en="Capture reality. Document progress. Explore every detail." data-es="Captura la realidad. Documenta el progreso. Explora cada detalle.">Capture reality. Document progress. Explore every detail.</p>
+<div class="hero-actions"><a class="button primary" href="#prap-services" data-en="Explore Services" data-es="Explorar servicios">Explore Services</a><a class="button" href="https://geoview.praerialphoto.com/" data-en="Client Login" data-es="Acceso clientes">Client Login</a></div></div>
+</div>
+<section id="prap-services" class="section">
+<div class="section-title"><h2 data-en="A new perspective on your project." data-es="Una nueva perspectiva de tu proyecto.">A new perspective on your project.</h2><p data-en="From comprehensive maps to immersive imagery, document the site at every stage." data-es="Desde mapas completos hasta imágenes inmersivas, documenta el proyecto en cada etapa.">From comprehensive maps to immersive imagery, document the site at every stage.</p></div>
+<div class="service-grid">
+<button type="button" class="service" data-service="ortho" aria-pressed="true"><div class="sprite ortho"></div><h3 data-en="Orthomosaic Mapping" data-es="Mapeo ortomosaico">Orthomosaic Mapping</h3><p data-en="Georeferenced aerial imagery." data-es="Imágenes aéreas georreferenciadas.">Georeferenced aerial imagery.</p></button>
+<button type="button" class="service" data-service="mesh" aria-pressed="false"><div class="sprite mesh"></div><h3 data-en="3D Photogrammetry" data-es="Fotogrametría 3D">3D Photogrammetry</h3><p data-en="Explore terrain and structures." data-es="Explora terrenos y estructuras.">Explore terrain and structures.</p></button>
+<button type="button" class="service" data-service="photo" aria-pressed="false"><div class="sprite photo"></div><h3 data-en="Aerial Photography" data-es="Fotografía aérea">Aerial Photography</h3><p data-en="High-resolution site details." data-es="Detalles del sitio en alta resolución.">High-resolution site details.</p></button>
+<button type="button" class="service" data-service="panorama" aria-pressed="false" aria-controls="prap-panorama" aria-expanded="false"><div class="sprite panorama"></div><h3 data-en="360° Photography" data-es="Fotografía 360°">360° Photography</h3><p data-en="Immersive site perspectives." data-es="Perspectivas inmersivas del sitio.">Immersive site perspectives.</p></button>
+</div>
+<div class="service-detail"><span id="prap-service-detail" aria-live="polite">A consistent overhead view to document site conditions, coordinate work and support project review. Measurements depend on validated project accuracy.</span><a class="button black" href="#prap-geo" data-en="View platform" data-es="Ver plataforma">View platform</a></div>
+<div id="prap-panorama" class="pano-card" hidden>
+ <div class="pano-head"><div class="pano-heading"><strong data-en="360° AERIAL VIEW" data-es="VISTA AÉREA 360°">360° AERIAL VIEW</strong><span data-en="Construction site · Spherical photography" data-es="Proyecto de construcción · Fotografía esférica">Construction site · Spherical photography</span></div><button type="button" class="pano-close" data-pano="close" aria-label="Close 360 view"><span aria-hidden="true">×</span><span data-en="Close" data-es="Cerrar">Close</span></button></div>
+ <div class="pano-stage" id="prap-pano-stage"><div id="prap-pano-status" class="pano-status" role="status"></div></div>
+ <div class="pano-toolbar">
+  <div class="pano-controls">
+   <button type="button" data-pano="left" aria-label="Rotate left">←</button><button type="button" data-pano="right" aria-label="Rotate right">→</button>
+   <button type="button" data-pano="in" aria-label="Zoom in">+</button><button type="button" data-pano="out" aria-label="Zoom out">−</button>
+   <button type="button" data-pano="reset" data-en="Reset" data-es="Restablecer">Reset</button>
+   <button type="button" data-pano="auto" aria-pressed="false" data-en="Auto rotate" data-es="Giro automático">Auto rotate</button>
+   <button type="button" data-pano="full" aria-pressed="false" data-en="Fullscreen" data-es="Pantalla completa">Fullscreen</button>
+  </div>
+  <small data-en="Drag to explore · Pinch or scroll to zoom" data-es="Arrastra para explorar · Pellizca o usa la rueda para acercar">Drag to explore · Pinch or scroll to zoom</small>
+ </div>
+</div>
+</section>
+<section id="prap-geo" class="section viewer">
+<div class="viewer-copy"><div class="eyebrow">PR Aerial GeoViewer</div><h2 data-en="Explore every detail." data-es="Explora cada detalle.">Explore every detail.</h2><p data-en="Review your orthomosaic and 3D model, switch map layers, explore terrain and access technical documentation from the same workspace." data-es="Consulta tu ortomosaico y modelo 3D, cambia las capas, explora el terreno y accede a la documentación técnica desde un mismo espacio.">Review your orthomosaic and 3D model, switch map layers, explore terrain and access technical documentation from the same workspace.</p></div>
+<div class="real-viewer" aria-label="Representative interface of PR Aerial GeoViewer" data-aria-en="Representative interface of PR Aerial GeoViewer" data-aria-es="Interfaz representativa de PR Aerial GeoViewer">
+<div class="rv-head"><div class="rv-brand"><div class="rv-logo" aria-hidden="true"></div><div><strong>PR Aerial <em>GeoViewer</em></strong><small>Puerto Rico Aerial Photography</small></div></div>
+<div class="rv-tabs" role="group" aria-label="View" data-aria-en="View" data-aria-es="Vista"><button type="button" data-layer="ortho" aria-pressed="true" data-text-en="2D Map" data-text-es="Mapa 2D">2D Map</button><button type="button" data-layer="mesh" aria-pressed="false" data-text-en="3D Model" data-text-es="Modelo 3D">3D Model</button></div>
+<div class="rv-actions"><button type="button" id="prap-toggle-panel" aria-expanded="true"><i data-lucide="panel-left" aria-hidden="true"></i> Panel</button><span class="rv-gold">PDF ↓</span><span data-text-en="Snapshot" data-text-es="Captura"><i data-lucide="camera" aria-hidden="true"></i> Snapshot</span><span aria-label="Fullscreen" data-aria-en="Fullscreen" data-aria-es="Pantalla completa"><i data-lucide="maximize" aria-hidden="true"></i></span><span class="rv-mobile-indicators" aria-label="Illustrative view: snapshot and fullscreen" data-aria-en="Illustrative view: snapshot and fullscreen" data-aria-es="Vista representativa: captura y pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span></div></div>
+<div class="rv-workspace" id="prap-rv-workspace">
+<aside class="rv-panel" id="prap-rv-panel"><div class="rv-sheet-head"><span class="rv-grip" aria-hidden="true"></span><div><strong id="prap-sheet-title">Explore</strong><button type="button" id="prap-sheet-close" aria-label="Close panel" data-aria-en="Close panel" data-aria-es="Cerrar panel">×</button></div></div>
+<div class="rv-project"><h3 data-text-en="Demo project" data-text-es="Proyecto demostrativo">Demo project</h3><p data-text-en="Aerial photogrammetry" data-text-es="Fotogrametría aérea">Aerial photogrammetry</p><div class="rv-location" data-text-en="Location in Puerto Rico" data-text-es="Ubicación en Puerto Rico"><i data-lucide="map-pin" aria-hidden="true"></i> Location in Puerto Rico</div><div class="rv-location" data-text-en="View location in Google Maps ↗" data-text-es="Ver ubicación en Google Maps ↗">View location in Google Maps ↗</div><div class="rv-metrics"><div><small data-text-en="Area" data-text-es="Área">Area</small><strong>— <small>acres</small></strong></div><div><small>GSD</small><strong>— <small>cm/px</small></strong></div></div></div>
+<div class="rv-tabs rv-mode" role="group" aria-label="Workspace mode" data-aria-en="Workspace mode" data-aria-es="Modo de trabajo"><button data-mode="explore" aria-pressed="true" type="button" data-text-en="Explore" data-text-es="Explorar">Explore</button><button data-mode="analysis" aria-pressed="false" type="button" data-text-en="Analyze" data-text-es="Analizar">Analyze</button></div>
+<div class="rv-section" id="prap-rv-explore"><div class="rv-subhead" data-text-en="Map details" data-text-es="Detalle del mapa">Map details</div><small data-text-en="Orthomosaic · Illustrative view" data-text-es="Ortomosaico · Vista ilustrativa">Orthomosaic · Illustrative view</small><div class="rv-ghost" data-text-en="Fit project" data-text-es="Encuadrar proyecto">Fit project</div></div>
+<div class="rv-section" id="prap-rv-layers"><div class="rv-subhead" data-text-en="Map layers" data-text-es="Capas del mapa">Map layers</div><small data-text-en="Basemap" data-text-es="Mapa base">Basemap</small><div class="rv-select" data-text-en="No basemap" data-text-es="Sin mapa base">No basemap <span>⌄</span></div><div class="rv-ghost" data-text-en="View Puerto Rico" data-text-es="Ver Puerto Rico">View Puerto Rico</div><div class="rv-check" data-text-en="Orthomosaic" data-text-es="Ortomosaico"><i data-lucide="check-square" aria-hidden="true" class="rv-check-on"></i> Orthomosaic</div><div class="rv-opacity" data-text-en="Orthomosaic opacity" data-text-es="Opacidad ortomosaico">Orthomosaic opacity <span>100%</span></div><div class="rv-track"><i></i></div><div class="rv-check" data-text-en="Contour lines (1 m)" data-text-es="Curvas de nivel (1 m)"><i data-lucide="square" aria-hidden="true"></i> Contour lines (1 m)</div><div class="rv-check" data-text-en="Elevations (DTM / DSM)" data-text-es="Elevaciones (DTM / DSM)"><i data-lucide="square" aria-hidden="true"></i> Elevations (DTM / DSM)</div></div>
+<div class="rv-section" id="prap-rv-analysis" hidden><div class="rv-subhead" data-text-en="Tools" data-text-es="Herramientas">Tools</div><div class="rv-select" data-text-en="Distance" data-text-es="Distancia">Distance <span>⌄</span></div><div class="rv-analysis-list"><span data-text-en="Distance" data-text-es="Distancia">Distance</span><span data-text-en="Area" data-text-es="Área">Area</span><span data-text-en="Elevation profile" data-text-es="Perfil de elevación">Elevation profile</span><span data-text-en="GPS coordinates" data-text-es="Coordenadas GPS">GPS coordinates</span></div></div>
+<div class="rv-section" id="prap-rv-model" hidden><div class="rv-subhead" data-text-en="Explore the model" data-text-es="Explorar el modelo">Explore the model</div><small data-text-en="Drag to rotate. Use + and −, scroll or pinch to zoom." data-text-es="Arrastra para girar. Usa los botones + y −, la rueda o dos dedos para acercar y alejar.">Drag to rotate. Use + and −, scroll or pinch to zoom.</small><div class="rv-ghost" data-text-en="Reset 3D view" data-text-es="Restablecer vista 3D">Reset 3D view</div></div>
+<div class="rv-section rv-doc"><div class="rv-subhead" data-text-en="Technical Report" data-text-es="Reporte Técnico">Technical Report</div><div class="rv-report"><span>PDF</span><div data-text-en="Technical report" data-text-es="Reporte técnico">Technical report<small data-text-en="PDF document" data-text-es="Documento PDF">PDF document</small></div><b>↓</b></div></div>
+</aside>
+<div class="rv-stage" id="prap-rv-stage"><div class="rv-image-pane"><div id="prap-view-layer" class="viewer-photo ortho" role="img" aria-label="Illustrative aerial view of a construction site"></div></div><div class="rv-map-name"><strong data-text-en="Demo project" data-text-es="Proyecto demostrativo">Demo project</strong><small id="prap-layer-label" aria-live="polite">Interactive orthomosaic</small></div><div class="rv-compass" id="prap-rv-compass">N<span>↑</span><small>0°</small></div>
+<div class="rv-tools" aria-label="Navigation preview" data-aria-en="Navigation preview" data-aria-es="Vista previa de navegación"><button type="button" data-map-action="in" aria-label="Zoom in" data-aria-en="Zoom in" data-aria-es="Acercar">+</button><button type="button" data-map-action="out" aria-label="Zoom out" data-aria-en="Zoom out" data-aria-es="Alejar">−</button><button type="button" data-map-action="reset" aria-label="Fit project" data-aria-en="Fit project" data-aria-es="Encuadrar">⌖</button><button type="button" data-map-action="left" aria-label="Rotate left" data-aria-en="Rotate left" data-aria-es="Girar izquierda">↶</button><button type="button" data-map-action="right" aria-label="Rotate right" data-aria-en="Rotate right" data-aria-es="Girar derecha">↷</button></div>
+<div class="rv-scale" data-text-en="Illustrative scale" data-text-es="Escala ilustrativa">Illustrative scale<div></div></div><div class="rv-stage-label" data-text-en="Demo view" data-text-es="Vista demostrativa">Demo view</div></div>
+</div>
+<nav class="rv-mobile-dock" aria-label="Viewer tools" data-aria-en="Viewer tools" data-aria-es="Herramientas del visor">
+<button type="button" data-mobile-tab="explore" aria-controls="prap-rv-panel" aria-expanded="false" data-text-en="Explore" data-text-es="Explorar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/></svg>Explore</button>
+<button type="button" data-mobile-tab="layers" aria-controls="prap-rv-panel" aria-expanded="false" data-text-en="Layers" data-text-es="Capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>Layers</button>
+<button type="button" data-mobile-tab="measure" aria-controls="prap-rv-panel" aria-expanded="false" data-text-en="Measure" data-text-es="Medir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 16 13-13 5 5L8 21zM7 12l2 2m2-6 2 2m2-6 2 2"/></svg>Measure</button>
+<button type="button" data-mobile-tab="model" aria-controls="prap-rv-panel" aria-expanded="false" hidden data-text-en="Model" data-text-es="Modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5m-9 5v8"/></svg>Model</button>
+<button type="button" data-mobile-tab="files" aria-controls="prap-rv-panel" aria-expanded="false" data-text-en="Files" data-text-es="Archivos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>Files</button>
+</nav><div class="rv-foot" data-text-en="For reference only · Illustrative image · Measurement tools subject to validated project accuracy." data-text-es="Solo para referencia · Imagen ilustrativa · Herramientas de medición sujetas a la exactitud validada del proyecto.">For reference only · Illustrative image · Measurement tools subject to validated project accuracy.</div>
+</div>
+<div class="rv-caption"><span data-en="Interface based on the existing GeoViewer. Illustrative project, not a live client map." data-es="Interfaz basada en el GeoViewer existente. Proyecto ilustrativo, no mapa de un cliente.">Interface based on the existing GeoViewer. Illustrative project, not a live client map.</span></div>
+</section>
+<section id="prap-progress" class="section progress">
+<div class="section-title"><h2 data-en="Construction Progress" data-es="Progreso de construcción">Construction Progress</h2><p data-en="Visual records across project milestones, from site preparation to completion." data-es="Registros visuales a través de las etapas del proyecto, desde la preparación hasta su finalización.">Visual records across project milestones, from site preparation to completion.</p></div>
+<div class="compare" id="prap-compare"><img class="before" src="assets/construction-before.webp?v=024" width="1614" height="923" loading="lazy" decoding="async" alt="Earlier aerial view of the construction site from Google imagery"><img class="after" src="assets/construction-after.webp?v=024" width="1612" height="918" loading="lazy" decoding="async" alt="Later aerial view of the same site with photogrammetry"><div class="split-line"></div><div class="split-handle">↔</div><span class="comparison-label left" data-en="BEFORE" data-es="ANTES">BEFORE</span><span class="comparison-label right" data-en="AFTER" data-es="DESPUÉS">AFTER</span></div>
+<input class="range" type="range" id="prap-range" value="50" min="0" max="100" aria-label="Compare construction stages">
+<p class="note" data-en="Before: Google imagery supplied by the owner. After: aerial photogrammetry. Visual comparison only; not a measurement of change." data-es="Antes: imagen de Google suministrada por el propietario. Después: fotogrametría aérea. Comparación visual; no constituye una medición del cambio.">Before: Google imagery supplied by the owner. After: aerial photogrammetry. Visual comparison only; not a measurement of change.</p>
+</section>
+<section class="section quality">
+<div class="section-title"><h2 data-en="Accuracy & Quality" data-es="Exactitud y calidad">Accuracy &amp; Quality</h2><p data-en="Clear documentation of the methodology and limitations of each deliverable." data-es="Documentación clara de la metodología y las limitaciones de cada entregable.">Clear documentation of the methodology and limitations of each deliverable.</p></div>
+<div class="quality-grid">
+<div class="quality-item"><i data-lucide="scan-line" aria-hidden="true"></i><h3>GSD</h3><p data-en="Spatial resolution, not positional accuracy." data-es="Resolución espacial, no exactitud posicional.">Spatial resolution, not positional accuracy.</p></div>
+<div class="quality-item"><i data-lucide="crosshair" aria-hidden="true"></i><h3 data-en="Accuracy" data-es="Exactitud">Accuracy</h3><p data-en="Project-specific accuracy based on validated control and methodology." data-es="Exactitud por proyecto según controles y metodología validados.">Project-specific accuracy based on validated control and methodology.</p></div>
+<div class="quality-item"><i data-lucide="clipboard-list" aria-hidden="true"></i><h3 data-en="Quality Reports" data-es="Informes de calidad">Quality Reports</h3><p data-en="Processing results and documented limitations." data-es="Resultados de procesamiento y limitaciones documentadas.">Processing results and documented limitations.</p></div>
+</div>
+</section>
+<section id="prap-login" class="login">
+<div><div class="eyebrow">Private Geo Viewer Portal</div><h2 data-en="Your project. Your perspective." data-es="Tu proyecto. Tu perspectiva.">Your project. Your perspective.</h2><p class="login-text" data-en="Already a client? Access your existing project using the secure Geo Viewer portal. Your maps, 3D models and documentation are available according to your assigned access." data-es="¿Ya eres cliente? Accede a tu proyecto existente desde el portal seguro Geo Viewer. Tus mapas, modelos 3D y documentación estarán disponibles según tus permisos.">Already a client? Access your existing project using the secure Geo Viewer portal. Your maps, 3D models and documentation are available according to your assigned access.</p></div>
+<div class="login-access"><div class="login-card"><h3 data-en="Client Login" data-es="Acceso de clientes">Client Login</h3><p data-en="Sign in with your existing Geo Viewer credentials." data-es="Inicia sesión con tus credenciales actuales de Geo Viewer.">Sign in with your existing Geo Viewer credentials.</p><a class="button primary" href="https://geoview.praerialphoto.com/" target="_blank" rel="noopener"><i data-lucide="log-in" aria-hidden="true"></i><span data-en="Open secure login" data-es="Abrir inicio de sesión seguro">Open secure login</span></a><div class="login-note"><i data-lucide="shield-check" aria-hidden="true"></i><span data-en="Continue to the existing authenticated portal." data-es="Continúa al portal de autenticación existente.">Continue to the existing authenticated portal.</span></div></div>
+<div class="login-card admin-card"><div class="admin-copy"><h3 data-en="Administrative Access" data-es="Acceso administrativo">Administrative Access</h3><p data-en="Authorized personnel only." data-es="Solo personal autorizado.">Authorized personnel only.</p></div><a class="button admin-button" href="https://admin.praerialphoto.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="shield-check" aria-hidden="true"></i><span data-en="Admin Login" data-es="Admin Login">Admin Login</span></a></div></div>
+</section>
+<section class="cta"><h2 data-en="Let’s document your next project." data-es="Documentemos tu próximo proyecto.">Let’s document your next project.</h2><a class="button black" href="./#contact" data-en="Request a proposal" data-es="Solicitar propuesta">Request a proposal</a></section>
+<footer class="footer"><a class="brand" href="./#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>PROD · v0.2.10</span></footer>
+</section>
+    </template>
+    <!-- Lightbox Modal (Pantalla Completa) -->
+    <div id="lightbox" class="fixed inset-0 w-full h-[100dvh] bg-deep-black/95 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-all duration-500 backdrop-blur-xl">
+        <!-- Botón de Cerrar -->
+        <button id="lightbox-close" class="absolute top-6 right-6 md:top-10 md:right-10 text-white/50 hover:text-accent-gold transition-colors p-2 z-[101]" aria-label="Cerrar">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        
+        <!-- Flecha Izquierda -->
+        <button id="lightbox-prev" class="absolute left-2 md:left-8 top-1/2 transform -translate-y-1/2 text-white/50 hover:text-accent-gold transition-colors p-2 z-[101]" aria-label="Anterior">
+            <svg class="w-10 h-10 md:w-14 md:h-14 drop-shadow-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+        
+        <!-- Flecha Derecha -->
+        <button id="lightbox-next" class="absolute right-2 md:right-8 top-1/2 transform -translate-y-1/2 text-white/50 hover:text-accent-gold transition-colors p-2 z-[101]" aria-label="Siguiente">
+            <svg class="w-10 h-10 md:w-14 md:h-14 drop-shadow-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+
+        <!-- Imagen -->
+        <img id="lightbox-img" src="" alt="Vista en pantalla completa" class="max-w-[85%] md:max-w-[80%] max-h-[90vh] object-contain transition-all duration-300 transform scale-95 opacity-0 drop-shadow-2xl">
+    </div>
+
+    <!-- Scripts -->
+    <script>
+/* Perspective projection of a 2:1 equirectangular photo, rendered only when selected. */
+function createPanorama(root,getLang,onClose){
+ const card=root.querySelector('#prap-panorama'),stage=root.querySelector('#prap-pano-stage'),status=root.querySelector('#prap-pano-status');
+ const buttons=[...card.querySelectorAll('[data-pano]')],autoButton=buttons.find(b=>b.dataset.pano==='auto'),fullButton=buttons.find(b=>b.dataset.pano==='full');
+ const src='assets/construction-panorama.webp?v=025',PI=Math.PI,rad=PI/180,clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+ let active=false,epoch=0,canvas=null,gl=null,program=null,buffer=null,texture=null,img=null,resize=null,observer=null,handlers=null,frame=0,last=0,ready=false,visible=false,auto=false,yaw=0,pitch=-20*rad,fov=78*rad,loc=null,cpu=null,points=new Map(),pinch=0,message='loading';
+ const copy={loading:['Loading 360° view…','Cargando vista 360°…'],fallback:['Interactive view is unavailable on this device. Full panoramic image shown.','Vista interactiva no disponible en este dispositivo. Se muestra la imagen panorámica.'],error:['Unable to load the panorama. Select another service and try again.','No se pudo cargar la panorámica. Selecciona otro servicio y vuelve a intentarlo.']};
+ const labels={close:['Close 360 view','Cerrar vista 360'],left:['Rotate left','Girar a la izquierda'],right:['Rotate right','Girar a la derecha'],in:['Zoom in','Acercar'],out:['Zoom out','Alejar']};
+ function language(){const i=getLang()==='es'?1:0;status.textContent=copy[message]?.[i]||'';buttons.forEach(b=>{if(labels[b.dataset.pano])b.setAttribute('aria-label',labels[b.dataset.pano][i])});if(canvas)canvas.setAttribute('aria-label',i?'Panorama interactivo. Usa las flechas para girar y más o menos para acercar.':'Interactive panorama. Use arrow keys to look around and plus or minus to zoom.');}
+ function setStatus(m){message=m;status.hidden=!m;language()}
+ function controls(enabled){buttons.forEach(b=>{if(!['full','close'].includes(b.dataset.pano))b.disabled=!enabled})}
+ function syncFull(){const expanded=document.fullscreenElement===card||card.classList.contains('pano-expanded');fullButton.setAttribute('aria-pressed',String(expanded));fullButton.dataset.en=expanded?'Exit full screen':'Fullscreen';fullButton.dataset.es=expanded?'Salir de pantalla completa':'Pantalla completa';fullButton.textContent=getLang()==='es'?fullButton.dataset.es:fullButton.dataset.en;document.body.classList.toggle('prap-pano-locked',card.classList.contains('pano-expanded'))}
+ function stopFrame(){if(frame)cancelAnimationFrame(frame);frame=0;last=0}
+ function schedule(){if(active&&ready&&visible&&!document.hidden&&!frame)frame=requestAnimationFrame(draw)}
+ function reset(){yaw=0;pitch=-20*rad;fov=78*rad;schedule()}
+ function setAuto(value){auto=value;autoButton.setAttribute('aria-pressed',String(auto));if(!auto)last=0;schedule()}
+ function move(dx,dy){yaw=(yaw-dx*fov/Math.max(stage.clientHeight,1))%(2*PI);pitch=clamp(pitch+dy*fov/Math.max(stage.clientHeight,1),-85*rad,85*rad);schedule()}
+ function changeZoom(scale){fov=clamp(fov*scale,28*rad,100*rad);schedule()}
+ function draw(t){frame=0;if(!active||!ready||!visible||document.hidden)return;
+  if(auto&&last)yaw=(yaw+Math.min(t-last,60)*0.000095)%(2*PI);last=auto?t:0;
+  if(cpu){drawCPU();if(auto)schedule();return}
+  const dpr=Math.min(devicePixelRatio||1,2),w=Math.max(1,Math.min(2304,Math.round(canvas.clientWidth*dpr))),h=Math.max(1,Math.min(1500,Math.round(canvas.clientHeight*dpr)));
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  gl.viewport(0,0,w,h);gl.useProgram(program);gl.uniform2f(loc.cs,Math.cos(yaw),Math.sin(yaw));gl.uniform2f(loc.cp,Math.cos(pitch),Math.sin(pitch));gl.uniform2f(loc.scale,w/h*Math.tan(fov/2),Math.tan(fov/2));gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(auto)schedule();
+ }
+ function drawCPU(){
+  // Reproject the equirectangular texture in software when WebGL is unavailable.
+  const aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight);
+  const w=Math.max(1,Math.min(860,Math.round(canvas.clientWidth))),h=Math.max(1,Math.min(620,Math.round(w/aspect)));
+  if(canvas.width!==w||canvas.height!==h||!cpu.out){canvas.width=w;canvas.height=h;cpu.out=cpu.ctx.createImageData(w,h)}
+  const out=cpu.out.data,src=cpu.pixels,sw=cpu.sw,sh=cpu.sh,t=Math.tan(fov/2),sx=aspect*t,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),TAU=2*PI;
+  const xcoords=new Float32Array(w);for(let x=0;x<w;x++)xcoords[x]=((x+.5)/w*2-1)*sx;
+  let k=0;
+  for(let y=0;y<h;y++){
+   const vy=(1-(y+.5)/h*2)*t, ry=vy*cp+sp,rz=cp-vy*sp;
+   for(let x=0;x<w;x++){
+    const vx=xcoords[x],dx=vx*cy+rz*sy,dz=rz*cy-vx*sy;
+    const u=(Math.atan2(dx,dz)/TAU+.5)*sw, v=(.5-Math.asin(clamp(ry/Math.sqrt(vx*vx+vy*vy+1),-1,1))/PI)*sh;
+    const ix=(Math.floor(u)%sw+sw)%sw,iy=clamp(Math.floor(v),0,sh-1),i=(iy*sw+ix)*4;
+    out[k++]=src[i];out[k++]=src[i+1];out[k++]=src[i+2];out[k++]=255;
+   }
+  }
+  cpu.ctx.putImageData(cpu.out,0,0);
+ }
+ function initCPU(){
+  releaseGL();canvas?.remove();canvas=null;makeCanvas();
+  const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw Error('Canvas unavailable');
+  const textureCanvas=document.createElement('canvas');textureCanvas.width=img.naturalWidth;textureCanvas.height=img.naturalHeight;
+  const tc=textureCanvas.getContext('2d',{willReadFrequently:true});tc.drawImage(img,0,0);
+  cpu={ctx,pixels:tc.getImageData(0,0,textureCanvas.width,textureCanvas.height).data,sw:textureCanvas.width,sh:textureCanvas.height,out:null};
+  textureCanvas.width=textureCanvas.height=1;ready=true;setStatus('');controls(true);schedule();
+ }
+ function interactiveFallback(){try{initCPU()}catch{fallback()}}
+ function compile(kind,source){const shader=gl.createShader(kind);gl.shaderSource(shader,source);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){gl.deleteShader(shader);throw Error('Panorama shader unavailable')}return shader}
+ function initWebGL(){
+  gl=canvas.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:false,powerPreference:'low-power'});
+  if(!gl)throw Error('WebGL unavailable');
+  const vert=compile(gl.VERTEX_SHADER,'attribute vec2 a; varying vec2 v; void main(){v=a; gl_Position=vec4(a,0.,1.); }');
+  const frag=compile(gl.FRAGMENT_SHADER,'precision mediump float; varying vec2 v; uniform vec2 cs,cp,scale; uniform sampler2D tex; void main(){vec3 d=normalize(vec3(v*scale,1.)); d=vec3(d.x,d.y*cp.x+d.z*cp.y,d.z*cp.x-d.y*cp.y); d=vec3(d.x*cs.x+d.z*cs.y,d.y,d.z*cs.x-d.x*cs.y); float u=fract(atan(d.x,d.z)/6.28318530718+0.5); float y=0.5-asin(clamp(d.y,-1.,1.))/3.14159265359; gl_FragColor=texture2D(tex,vec2(u,y)); }');
+  program=gl.createProgram();gl.attachShader(program,vert);gl.attachShader(program,frag);gl.linkProgram(program);gl.deleteShader(vert);gl.deleteShader(frag);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Panorama program unavailable');
+  gl.useProgram(program);buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const a=gl.getAttribLocation(program,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);if(gl.getError()!==gl.NO_ERROR)throw Error('Panorama texture unavailable');
+  gl.uniform1i(gl.getUniformLocation(program,'tex'),0);loc={cs:gl.getUniformLocation(program,'cs'),cp:gl.getUniformLocation(program,'cp'),scale:gl.getUniformLocation(program,'scale')};
+ }
+ function releaseGL(){stopFrame();ready=false;cpu=null;if(gl){try{if(texture)gl.deleteTexture(texture);if(buffer)gl.deleteBuffer(buffer);if(program)gl.deleteProgram(program)}catch{}gl=null}program=buffer=texture=loc=null}
+ function fallback(){releaseGL();canvas?.remove();canvas=null;if(img){img.alt=getLang()==='es'?'Panorámica aérea del proyecto':'Aerial panorama of the construction site';stage.prepend(img)}setStatus('fallback');status.style.inset='auto 0 0';controls(false)}
+ function onPointer(e){if(!ready||e.button!==0)return;setAuto(false);canvas.setPointerCapture(e.pointerId);points.set(e.pointerId,[e.clientX,e.clientY]);if(points.size===2){let [a,b]=points.values();pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}}
+ function onMove(e){if(!points.has(e.pointerId))return;const prev=points.get(e.pointerId);points.set(e.pointerId,[e.clientX,e.clientY]);if(points.size===2){let [a,b]=points.values();const distance=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch>0&&distance>0)changeZoom(pinch/distance);pinch=distance}else if(points.size===1)move(e.clientX-prev[0],e.clientY-prev[1])}
+ function onEnd(e){points.delete(e.pointerId);pinch=0}
+ function key(e){if(!ready)return;const keys=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','_','Home'];if(!keys.includes(e.key))return;e.preventDefault();setAuto(false);switch(e.key){case'ArrowLeft':yaw-=8*rad;break;case'ArrowRight':yaw+=8*rad;break;case'ArrowUp':pitch=clamp(pitch+8*rad,-85*rad,85*rad);break;case'ArrowDown':pitch=clamp(pitch-8*rad,-85*rad,85*rad);break;case'+':case'=':changeZoom(.85);break;case'-':case'_':changeZoom(1.18);break;case'Home':reset();break}schedule()}
+ async function full(){if(!active)return;if(document.fullscreenElement===card){await document.exitFullscreen();return}if(card.classList.contains('pano-expanded')){card.classList.remove('pano-expanded');syncFull();schedule();return}try{if(!card.requestFullscreen)throw Error('unavailable');await card.requestFullscreen()}catch{if(!active)return;card.classList.add('pano-expanded');syncFull();schedule()}}
+ function hide(){if(!active)return;active=false;epoch++;setAuto(false);stopFrame();if(document.fullscreenElement===card)document.exitFullscreen().catch(()=>{});card.classList.remove('pano-expanded');syncFull();fullButton.setAttribute('aria-pressed','false');fullButton.dataset.en='Fullscreen';fullButton.dataset.es='Pantalla completa';fullButton.textContent=getLang()==='es'?fullButton.dataset.es:fullButton.dataset.en;handlers?.abort();handlers=null;resize?.disconnect();resize=null;observer?.disconnect();observer=null;points.clear();pinch=0;releaseGL();canvas?.remove();canvas=null;if(img){img.onload=img.onerror=null;img.removeAttribute('src');img.remove();img=null}card.hidden=true;visible=false;status.style.inset='';setStatus('loading')}
+ function makeCanvas(){const signal=handlers.signal;canvas=document.createElement('canvas');canvas.tabIndex=0;canvas.setAttribute('role','img');stage.prepend(canvas);language();canvas.addEventListener('pointerdown',onPointer,{signal});canvas.addEventListener('pointermove',onMove,{signal});['pointerup','pointercancel','lostpointercapture'].forEach(n=>canvas.addEventListener(n,onEnd,{signal}));canvas.addEventListener('wheel',e=>{if(!ready)return;e.preventDefault();setAuto(false);changeZoom(Math.exp(clamp(e.deltaY,-200,200)*.002))},{passive:false,signal});canvas.addEventListener('keydown',key,{signal});canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(active)interactiveFallback()},{signal});}
+ function show(){if(active)return;active=true;const current=++epoch;card.hidden=false;controls(false);if(matchMedia('(max-width:700px)').matches)requestAnimationFrame(()=>{if(active&&epoch===current)card.scrollIntoView({block:'start',behavior:'instant'})});reset();setStatus('loading');handlers=new AbortController();const signal=handlers.signal;
+  makeCanvas();
+  document.addEventListener('fullscreenchange',()=>{syncFull();schedule()},{signal});document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(card.classList.contains('pano-expanded')){card.classList.remove('pano-expanded');syncFull();schedule()}else if(document.fullscreenElement!==card&&card.contains(document.activeElement)){onClose()}},{signal});document.addEventListener('visibilitychange',()=>{if(document.hidden){stopFrame()}else schedule()},{signal});
+  visible=true;if('IntersectionObserver'in window){observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(!visible)stopFrame();else schedule()},{threshold:0});observer.observe(stage)}if('ResizeObserver'in window){resize=new ResizeObserver(schedule);resize.observe(stage)}else window.addEventListener('resize',schedule,{signal});
+  img=new Image();img.decoding='async';img.onload=()=>{if(!active||epoch!==current)return;try{initWebGL();ready=true;setStatus('');controls(true);schedule()}catch{interactiveFallback()}};img.onerror=()=>{if(active&&epoch===current){setStatus('error');controls(false)}};img.src=src;
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>{if(!active)return;let a=b.dataset.pano;if(a==='close'){onClose();return}if(a==='full'){full();return}if(!ready)return;if(a==='auto'){setAuto(!auto);return}setAuto(false);switch(a){case'left':yaw-=15*rad;break;case'right':yaw+=15*rad;break;case'in':changeZoom(.85);break;case'out':changeZoom(1.18);break;case'reset':reset();break}schedule()}));
+ return {show,hide,language};
+}
+
+function initGeoViewer(root){
+let lang='en',service='ortho',layer='ortho',previousService='ortho';
+const panorama=createPanorama(root,()=>lang,()=>{
+ panorama.hide();service=previousService;root.querySelector('[data-service=panorama]').setAttribute('aria-expanded','false');
+ root.querySelectorAll('[data-service]').forEach(s=>s.setAttribute('aria-pressed',String(s.dataset.service===service)));
+ root.querySelector('#prap-service-detail').textContent=serviceDetails[service][lang];
+ const trigger=root.querySelector('[data-service=panorama]');trigger.focus({preventScroll:true});
+ requestAnimationFrame(()=>trigger.scrollIntoView({block:'center',behavior:'instant'}));
+ });
+const serviceDetails={
+ortho:{en:'A consistent overhead view to document site conditions, coordinate work and support project review. Measurements depend on validated project accuracy.',es:'Una vista cenital consistente para documentar condiciones, coordinar trabajos y revisar el proyecto. Las mediciones dependen de la exactitud validada.'},
+mesh:{en:'A textured digital reconstruction for exploring structures, terrain and visual relationships from multiple perspectives.',es:'Una reconstrucción digital texturizada para explorar estructuras, terreno y relaciones espaciales desde distintas perspectivas.'},
+photo:{en:'Detailed still photographs from repeatable aerial perspectives to capture milestones, conditions and specific areas of interest.',es:'Fotografías detalladas desde perspectivas aéreas repetibles para capturar hitos, condiciones y áreas de interés.'},
+panorama:{en:'Immersive spherical imagery to document a site from selected capture locations, with potential for linked hotspots in Geo Viewer.',es:'Imágenes esféricas inmersivas para documentar el sitio desde puntos de captura, con posibles hotspots vinculados al Geo Viewer.'}};
+let zoom=1,rotation=0;
+const stage=root.querySelector('#prap-rv-stage'), panel=root.querySelector('#prap-rv-panel');
+let mode='explore';
+const mobileQuery=matchMedia('(max-width:700px),(max-width:950px) and (max-height:550px)');
+const workspace=root.querySelector('#prap-rv-workspace'), dock=root.querySelector('.rv-mobile-dock'), desktopToggle=root.querySelector('#prap-toggle-panel');
+const mobileButtons=[...dock.querySelectorAll('[data-mobile-tab]')];
+let mobileCategory='explore',desktopOpen=true;
+function setPanel(open){panel.hidden=!open;workspace.classList.toggle('panel-closed',!open);desktopToggle.setAttribute('aria-expanded',String(open));mobileButtons.forEach(b=>b.setAttribute('aria-expanded',String(open&&mobileQuery.matches&&b.dataset.mobileTab===mobileCategory)));}
+function updateDock(){mobileButtons.forEach(b=>{const c=b.dataset.mobileTab;b.hidden=layer==='mesh'?['layers','measure'].includes(c):c==='model';});}
+function mobileLayout(){if(mobileQuery.matches){panel.dataset.category=mobileCategory;setPanel(false);}else{delete panel.dataset.category;setPanel(desktopOpen);}}
+mobileQuery.addEventListener('change',mobileLayout);
+mobileLayout();
+mobileButtons.forEach(b=>b.addEventListener('click',()=>{const next=b.dataset.mobileTab;if(!panel.hidden&&mobileCategory===next){setPanel(false);return;}mobileCategory=next;panel.dataset.category=next;root.querySelector('#prap-sheet-title').textContent=b.textContent.trim();mode=next==='measure'?'analysis':'explore';showMode();setPanel(true);}));
+root.querySelector('#prap-sheet-close').addEventListener('click',()=>{setPanel(false);mobileButtons.find(b=>b.dataset.mobileTab===mobileCategory)?.focus();});
+
+const updateView=()=>{stage.style.setProperty('--map-zoom',zoom);stage.style.setProperty('--map-rotation',rotation+'deg');root.querySelector('#prap-rv-compass small').textContent=rotation+'°';};
+const showMode=()=>{root.querySelector('#prap-rv-analysis').hidden=mode!=='analysis'||layer==='mesh';root.querySelector('#prap-rv-layers').hidden=layer==='mesh';root.querySelector('#prap-rv-explore').hidden=layer==='mesh';root.querySelector('#prap-rv-model').hidden=layer!=='mesh';root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));};
+const displayLayer=(name)=>{layer=name;zoom=1;rotation=0;updateView();root.querySelector('#prap-view-layer').className='viewer-photo '+name;updateLayerLanguage();root.querySelectorAll('[data-layer]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layer===name)));showMode();updateDock();if(mobileQuery.matches)setPanel(false);};
+root.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>displayLayer(b.dataset.layer)));
+root.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;if(mode==='analysis'&&layer==='mesh')displayLayer('ortho');showMode();}));
+root.querySelectorAll('[data-map-action]').forEach(b=>b.addEventListener('click',()=>{switch(b.dataset.mapAction){case'in':zoom=Math.min(2,zoom+.15);break;case'out':zoom=Math.max(1,zoom-.15);break;case'left':rotation-=15;break;case'right':rotation+=15;break;case'reset':zoom=1;rotation=0;break;}updateView();}));
+desktopToggle.addEventListener('click',()=>{desktopOpen=panel.hidden;setPanel(desktopOpen);});
+root.querySelectorAll('[data-service]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.service==='panorama'&&service!=='panorama')previousService=service;service=b.dataset.service;root.querySelector('[data-service=panorama]').setAttribute('aria-expanded',String(service==='panorama'));root.querySelectorAll('[data-service]').forEach(s=>s.setAttribute('aria-pressed',String(s===b)));root.querySelector('#prap-service-detail').textContent=serviceDetails[service][lang];if(service==='panorama')panorama.show();else panorama.hide();if(service==='ortho'||service==='mesh')displayLayer(service);}));
+const compare=root.querySelector('#prap-compare'), range=root.querySelector('#prap-range');
+range.addEventListener('input',()=>compare.style.setProperty('--split',range.value+'%'));
+function moveCompare(e){const b=compare.getBoundingClientRect();range.value=Math.round(Math.max(0,Math.min(1,(e.clientX-b.left)/b.width))*100);range.dispatchEvent(new Event('input'));}
+compare.addEventListener('pointerdown',e=>{if(e.button!==0)return;compare.setPointerCapture(e.pointerId);moveCompare(e);});
+compare.addEventListener('pointermove',e=>{if(compare.hasPointerCapture(e.pointerId))moveCompare(e);});
+updateDock();
+
+function updateLayerLanguage(){
+ const mesh=layer==='mesh',es=lang==='es';
+ root.querySelector('#prap-view-layer').setAttribute('aria-label',mesh?(es?'Vista ilustrativa de modelo 3D de construcción':'Illustrative view of a 3D construction model'):(es?'Vista aérea ilustrativa de un proyecto de construcción':'Illustrative aerial view of a construction site'));
+ root.querySelector('#prap-layer-label').textContent=mesh?(es?'Modelo 3D texturizado':'Textured 3D model'):(es?'Ortomosaico interactivo':'Interactive orthomosaic');
+}
+function updateViewerLanguage(){
+ root.querySelectorAll('[data-text-en]').forEach(el=>{
+  const node=[...el.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+  if(node)node.textContent=node.textContent.replace(node.textContent.trim(),el.dataset[lang==='es'?'textEs':'textEn']);
+ });
+ root.querySelectorAll('[data-aria-en]').forEach(el=>el.setAttribute('aria-label',el.dataset[lang==='es'?'ariaEs':'ariaEn']));
+ root.querySelector('#prap-sheet-title').textContent=mobileButtons.find(b=>b.dataset.mobileTab===mobileCategory).textContent.trim();
+ updateLayerLanguage();
+}
+function applyGeoLanguage(value){lang=value==='es'?'es':'en';root.lang=lang;root.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.dataset[lang]});root.querySelector('#prap-service-detail').textContent=serviceDetails[service][lang];updateViewerLanguage();panorama.language();};
+applyGeoLanguage.dispose=()=>{panorama.hide();mobileQuery.removeEventListener('change',mobileLayout)};return applyGeoLanguage;
+}
+
+        let geoLanguageUpdate=null;
+        const translations = {
+            en: {
+                navPortfolio: "PORTFOLIO", navAbout: "THE VISION", navStore: "PRINTS", navContact: "CONTACT", navGeoViewer: "Geo Viewer", geoClient: "Client Access", geoAdmin: "Admin Access", geoClose: "Close", geoIntro: "Explore your aerial mapping projects.", geoClientDetail: "View your maps and 3D models.", geoAdminDetail: "Authorized personnel only.",
+                heroTitle: "PUERTO RICO<br>FROM ABOVE",
+                heroSub: "Aerial photography capturing the natural beauty of the island from a unique perspective.",
+                heroBtn: "Print Store", quote: "\"Some places can only be truly appreciated from the sky.\"",
+                galleryTitle: "Breathtaking Perspectives", galleryTags: "Nature &nbsp;•&nbsp; Coasts &nbsp;•&nbsp; Landscapes &nbsp;•&nbsp; Puerto Rico",
+                showMoreBtn: "Show More", aboutTitle: "THE VISION",
+                aboutP1: "Puerto Rico Aerial Photography is dedicated to capturing the breathtaking beauty of Puerto Rico from the sky.",
+                aboutP2: "Using professional drone technology and a passion for nature, each photograph reveals perspectives that transform familiar landscapes into cinematic works of art. My mission is to share the untamed spirit of the island.",
+                dronePilot: "Drone Photographer", videoTitle: "PUERTO RICO IN MOTION", videoSub: "Experience the rhythm of the waves and the wind.",
+                storeTitle: "BRING PUERTO RICO TO YOUR WALL", storeP: "Transform your space with limited edition, high-quality prints capturing the breathtaking aerial views of the island.",
+                storeL1: "Fine Art Prints", storeL2: "Canvas Formats", storeL3: "Large Format Prints", storeL4: "Metal Prints",
+                storeSizes: "SIZES: SMALL | MEDIUM | LARGE | PREMIUM GALLERY", storeBtn: "Print Store",
+                contactTitle: "WORK WITH ME", contactP: "Available for commercial projects, tourism campaigns, hotel features, and fine art print inquiries. Let's elevate your brand's perspective.",
+                contactBtn: "Send an Email", footerText: "&copy; 2026 PR Aerial Photo. All rights reserved."
+            },
+            es: {
+                navPortfolio: "PORTAFOLIO", navAbout: "LA VISIÓN", navStore: "TIENDA", navContact: "CONTACTO", navGeoViewer: "Geo Viewer", geoClient: "Acceso de clientes", geoAdmin: "Acceso administrativo", geoClose: "Cerrar", geoIntro: "Explora tus proyectos de cartografía aérea.", geoClientDetail: "Consulta tus mapas y modelos 3D.", geoAdminDetail: "Solo personal autorizado.",
+                heroTitle: "PUERTO RICO<br>DESDE EL CIELO",
+                heroSub: "Fotografía aérea capturando la belleza natural de la isla desde una perspectiva única.",
+                heroBtn: "Tienda de Impresiones", quote: "\"Algunos lugares solo pueden apreciarse verdaderamente desde el cielo.\"",
+                galleryTitle: "Perspectivas Impresionantes", galleryTags: "Naturaleza &nbsp;•&nbsp; Costas &nbsp;•&nbsp; Paisajes &nbsp;•&nbsp; Puerto Rico",
+                showMoreBtn: "Ver Más", aboutTitle: "LA VISIÓN",
+                aboutP1: "Puerto Rico Aerial Photography se dedica a capturar la impresionante belleza de Puerto Rico desde el cielo.",
+                aboutP2: "Usando tecnología de drones profesionales y pasión por la naturaleza, cada fotografía revela perspectivas que transforman paisajes familiares en obras de arte cinematográficas. Mi misión es compartir el espíritu indomable de la isla.",
+                dronePilot: "Fotógrafo de Drones", videoTitle: "PUERTO RICO EN MOVIMIENTO", videoSub: "Experimenta el ritmo de las olas y el viento.",
+                storeTitle: "LLEVA A PUERTO RICO A TU PARED", storeP: "Transforma tu espacio con impresiones de alta calidad y edición limitada que capturan las impresionantes vistas aéreas de la isla.",
+                storeL1: "Impresiones de Bellas Artes", storeL2: "Formatos en Lienzo (Canvas)", storeL3: "Impresiones de Gran Formato", storeL4: "Impresiones en Metal",
+                storeSizes: "TAMAÑOS: PEQUEÑO | MEDIANO | GRANDE | GALERÍA PREMIUM", storeBtn: "Tienda de Impresiones",
+                contactTitle: "TRABAJA CONMIGO", contactP: "Disponible para proyectos comerciales, campañas turísticas, reportajes de hoteles y consultas sobre impresiones. Elevemos la perspectiva de tu marca.",
+                contactBtn: "Enviar un Correo", footerText: "&copy; 2026 PR Aerial Photo. Todos los derechos reservados."
+            }
+        };
+
+        function setLanguage(lang) {
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if(translations[lang][key]) el.innerHTML = translations[lang][key];
+            });
+            document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+                const label = translations[lang][el.getAttribute("data-i18n-aria")];
+                if (label) el.setAttribute("aria-label", label);
+            });
+            const updateBtn = (idEn, idEs, active) => {
+                const en = document.getElementById(idEn); const es = document.getElementById(idEs);
+                if(active === 'es') { 
+                    es.classList.remove('text-white/50'); es.classList.add('text-accent-gold');
+                    en.classList.remove('text-accent-gold'); en.classList.add('text-white/50');
+                } else {
+                    en.classList.remove('text-white/50'); en.classList.add('text-accent-gold');
+                    es.classList.remove('text-accent-gold'); es.classList.add('text-white/50');
+                }
+            };
+            updateBtn('lang-en', 'lang-es', lang);
+            updateBtn('lang-en-mob', 'lang-es-mob', lang);
+            if(geoLanguageUpdate)geoLanguageUpdate(lang);
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            setLanguage('en');
+
+            function reveal() {
+                if(document.documentElement.classList.contains("prap-geo-route"))return;
+                document.querySelectorAll(".reveal").forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight - 100) el.classList.add("active");
+                });
+            }
+            window.addEventListener("scroll", reveal);
+            setTimeout(reveal, 100);
+
+            // Galería móvil
+            document.getElementById('view-more-gallery')?.addEventListener('click', function() {
+                document.querySelectorAll('.extra-gallery-item').forEach(i => i.classList.remove('hidden'));
+                this.parentElement.style.display = 'none';
+                setTimeout(reveal, 50);
+            });
+
+            // Lógica de Scroll ultra-fluida
+            const nav = document.querySelector('nav');
+            let ticking = false;
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(() => {
+                        if (window.scrollY > 25) {
+                            nav.classList.add('nav-compact');
+                        } else {
+                            nav.classList.remove('nav-compact');
+                        }
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            // Menú Móvil
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            let isMenuOpen = false;
+
+            window.toggleMenu = function() {
+                isMenuOpen = !isMenuOpen;
+                mobileMenu.inert=!isMenuOpen;
+                mobileMenu.setAttribute('aria-hidden',String(!isMenuOpen));
+                mobileBtn.setAttribute('aria-expanded',String(isMenuOpen));
+                mobileBtn.setAttribute('aria-label',isMenuOpen?'Close navigation':'Open navigation');
+                document.body.style.overflow=isMenuOpen?'hidden':'';
+                const path = document.getElementById('menu-icon-path');
+                if (isMenuOpen) {
+                    mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                    mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+                    path.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+                } else {
+                    mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                    mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+                    path.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+                }
+            };
+            mobileBtn.addEventListener('click', toggleMenu);
+            document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click',()=>{if(isMenuOpen)toggleMenu()}));
+            document.addEventListener('keydown', e=>{if(e.key==='Escape'&&isMenuOpen){toggleMenu();mobileBtn.focus()}});
+            matchMedia('(min-width:1024px)').addEventListener('change', e=>{if(e.matches&&isMenuOpen)toggleMenu()});
+            const home=document.getElementById('prap-home'), host=document.getElementById('prap-geo-host'), template=document.getElementById('prap-geo-template');
+            const originalTitle=document.title;
+            const homeVideos=[...home.querySelectorAll('video')];
+            let geoActive=null;
+            function switchHomeVideos(enabled){
+                homeVideos.forEach(video=>{
+                    const source=video.querySelector('[data-prap-video-src]');
+                    if(!source)return;
+                    if(enabled){video.muted=true;video.defaultMuted=true;video.playsInline=true;if(!source.hasAttribute('src')){source.src=source.dataset.prapVideoSrc;video.load()}video.play().catch(()=>{})}
+                    else {video.pause();if(source.hasAttribute('src')){source.removeAttribute('src');video.load()}}
+                });
+            }
+            function route(){
+                const hash=location.hash;
+                const isGeo=!hash||hash==='#geoviewer'||hash.startsWith('#prap-');
+                const changed=geoActive!==isGeo;
+                document.documentElement.classList.toggle('prap-geo-route',isGeo);
+                if(changed){
+                    geoActive=isGeo;
+                    home.hidden=isGeo;home.inert=isGeo;
+                    host.hidden=!isGeo;
+                    if(isGeo){
+                        switchHomeVideos(false);
+                        if(!host.querySelector("#prap-preview"))host.replaceChildren(template.content.cloneNode(true));
+                        geoLanguageUpdate=initGeoViewer(host.querySelector('#prap-preview'));
+                        geoLanguageUpdate(document.documentElement.lang);
+                    }else{
+                        geoLanguageUpdate?.dispose?.();geoLanguageUpdate=null;host.replaceChildren();
+                        switchHomeVideos(true);reveal();
+                    }
+                    document.title=isGeo?'Geo Viewer · Mapping & Photogrammetry | Puerto Rico Aerial Photography':originalTitle;
+                    document.querySelectorAll('[data-i18n="navGeoViewer"]').forEach(a=>{if(isGeo){a.setAttribute('aria-current','page');a.classList.add('text-accent-gold')}else{a.removeAttribute('aria-current');a.classList.remove('text-accent-gold')}});
+                }
+                if(hash==='#geoviewer'||hash==='#home'||!hash){if(changed||hash)window.scrollTo({top:0,behavior:'instant'})}
+                else if(changed||isGeo){const target=document.getElementById(hash.slice(1));if(target)requestAnimationFrame(()=>target.scrollIntoView({behavior:'instant',block:'start'}))}
+                nav.classList.toggle('nav-compact',window.scrollY>25);
+            }
+            document.querySelectorAll('[data-i18n="navGeoViewer"]').forEach(a=>a.addEventListener('click',e=>{
+                if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+                e.preventDefault();location.hash='#geoviewer';
+            }));
+            window.addEventListener('hashchange',route);
+            route();
+
+            // --- LÓGICA DE PANTALLA COMPLETA (LIGHTBOX) ---
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxClose = document.getElementById('lightbox-close');
+            const lightboxPrev = document.getElementById('lightbox-prev');
+            const lightboxNext = document.getElementById('lightbox-next');
+            
+            // Selecciona todas las imágenes de la sección de portafolio
+            const galleryImages = Array.from(document.querySelectorAll('#portfolio img'));
+            let currentIndex = 0;
+
+            function updateLightboxImage(index) {
+                // Efecto de desvanecimiento sutil al cambiar la foto
+                lightboxImg.classList.remove('scale-100', 'opacity-100');
+                lightboxImg.classList.add('scale-95', 'opacity-0');
+                
+                setTimeout(() => {
+                    lightboxImg.src = galleryImages[index].src;
+                    lightboxImg.classList.remove('scale-95', 'opacity-0');
+                    lightboxImg.classList.add('scale-100', 'opacity-100');
+                }, 200); // 200ms para hacer la transición elegante
+            }
+
+            function openLightbox(index) {
+                currentIndex = index;
+                lightboxImg.src = galleryImages[currentIndex].src;
+                lightbox.classList.remove('opacity-0', 'pointer-events-none');
+                lightbox.classList.add('opacity-100', 'pointer-events-auto');
+                
+                setTimeout(() => {
+                    lightboxImg.classList.remove('scale-95', 'opacity-0');
+                    lightboxImg.classList.add('scale-100', 'opacity-100');
+                }, 50);
+                
+                document.body.style.overflow = 'hidden'; 
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('opacity-100', 'pointer-events-auto');
+                lightbox.classList.add('opacity-0', 'pointer-events-none');
+                lightboxImg.classList.remove('scale-100', 'opacity-100');
+                lightboxImg.classList.add('scale-95', 'opacity-0');
+                
+                document.body.style.overflow = ''; 
+            }
+
+            function showNext() {
+                currentIndex = (currentIndex + 1) % galleryImages.length;
+                updateLightboxImage(currentIndex);
+            }
+
+            function showPrev() {
+                currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+                updateLightboxImage(currentIndex);
+            }
+
+            // Asigna el evento de clic a cada foto de la galería para abrirla
+            galleryImages.forEach((img, index) => {
+                img.classList.add('cursor-pointer'); 
+                img.addEventListener('click', function() {
+                    openLightbox(index);
+                });
+            });
+
+            // Controles de botones
+            lightboxClose.addEventListener('click', closeLightbox);
+            
+            lightboxNext.addEventListener('click', function(e) {
+                e.stopPropagation(); // Evita que se cierre el lightbox al tocar la flecha
+                showNext();
+            });
+            
+            lightboxPrev.addEventListener('click', function(e) {
+                e.stopPropagation();
+                showPrev();
+            });
+            
+            // Cerrar al tocar el fondo oscuro alrededor de la foto
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+
+            // Controles de Teclado (Escape y Flechas)
+            document.addEventListener('keydown', function(e) {
+                if (lightbox.classList.contains('opacity-100')) {
+                    if (e.key === 'Escape') closeLightbox();
+                    if (e.key === 'ArrowRight') showNext();
+                    if (e.key === 'ArrowLeft') showPrev();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

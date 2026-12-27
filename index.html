@@ -14,6 +14,8 @@
     <meta name="keywords" content="Puerto Rico aerial photography, drone pilot Puerto Rico, Ángel Maldonado, drone photography, Puerto Rico landscapes, fine art drone prints, commercial drone services PR, PR Aerial Photo">
     <meta name="author" content="Ángel Maldonado">
     <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://praerialphoto.com/">
+    <meta property="og:url" content="https://praerialphoto.com/">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -196,7 +198,7 @@ html.prap-geo-route #prap-home{display:none!important}
             <a href="#store" data-i18n="navStore" class="hover:text-accent-gold transition-colors duration-300">PRINTS</a>
             <a href="#contact" data-i18n="navContact" class="hover:text-accent-gold transition-colors duration-300">CONTACT</a>
             
-            <a href="#geoviewer" data-i18n="navGeoViewer" class="hover:text-accent-gold transition-colors duration-300 uppercase">Geo Viewer</a>
+            <a href="geoviewer.html" data-i18n="navGeoViewer" class="hover:text-accent-gold transition-colors duration-300 uppercase">Geo Viewer</a>
             
             <div class="flex items-center space-x-3 xl:space-x-6 ml-4 xl:ml-8 border-l border-white/20 pl-4 xl:pl-8">
                 <!-- Social Icons -->
@@ -238,7 +240,7 @@ html.prap-geo-route #prap-home{display:none!important}
         <a href="#about" data-i18n="navAbout" class="mobile-link w-3/4 text-center border-b border-white/5 pb-4 hover:text-accent-gold transition-colors">LA VISIÓN</a>
         <a href="#store" data-i18n="navStore" class="mobile-link w-3/4 text-center border-b border-white/5 pb-4 hover:text-accent-gold transition-colors">TIENDA</a>
         <a href="#contact" data-i18n="navContact" class="mobile-link w-3/4 text-center border-b border-white/5 pb-4 hover:text-accent-gold transition-colors">CONTACTO</a>
-        <a href="#geoviewer" data-i18n="navGeoViewer" class="mobile-link w-3/4 text-center pb-4 hover:text-accent-gold transition-colors uppercase">Geo Viewer</a>
+        <a href="geoviewer.html" data-i18n="navGeoViewer" class="mobile-link w-3/4 text-center pb-4 hover:text-accent-gold transition-colors uppercase">Geo Viewer</a>
         
         <!-- Mobile Social Icons -->
         <div class="flex space-x-10 mt-8 pt-4">
@@ -867,7 +869,7 @@ body.prap-pano-locked{overflow:hidden!important}
 <div class="login-card admin-card"><div class="admin-copy"><h3 data-en="Administrative Access" data-es="Acceso administrativo">Administrative Access</h3><p data-en="Authorized personnel only." data-es="Solo personal autorizado.">Authorized personnel only.</p></div><a class="button admin-button" href="https://admin.praerialphoto.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="shield-check" aria-hidden="true"></i><span data-en="Admin Login" data-es="Admin Login">Admin Login</span></a></div></div>
 </section>
 <section class="cta"><h2 data-en="Let’s document your next project." data-es="Documentemos tu próximo proyecto.">Let’s document your next project.</h2><a class="button black" href="#contact" data-en="Request a proposal" data-es="Solicitar propuesta">Request a proposal</a></section>
-<footer class="footer"><a class="brand" href="#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>PROD · v0.2.9</span></footer>
+<footer class="footer"><a class="brand" href="#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>PROD · v0.2.10</span></footer>
 </section>
     </template>
     <!-- Lightbox Modal (Pantalla Completa) -->
@@ -1201,6 +1203,10 @@ applyGeoLanguage.dispose=()=>{panorama.hide();mobileQuery.removeEventListener('c
                 else if(changed||isGeo){const target=document.getElementById(hash.slice(1));if(target)requestAnimationFrame(()=>target.scrollIntoView({behavior:'instant',block:'start'}))}
                 nav.classList.toggle('nav-compact',window.scrollY>25);
             }
+            document.querySelectorAll('[data-i18n="navGeoViewer"]').forEach(a=>a.addEventListener('click',e=>{
+                if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+                e.preventDefault();location.hash='#geoviewer';
+            }));
             window.addEventListener('hashchange',route);
             route();
 
