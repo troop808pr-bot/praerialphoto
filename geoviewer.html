@@ -262,8 +262,8 @@ html.prap-geo-route #prap-home{display:none!important}
     <!-- HERO SECTION -->
     <section class="h-screen flex items-center justify-center text-center px-4 relative overflow-hidden">
         <!-- Video Background -->
-        <video class="absolute inset-0 w-full h-full object-cover z-0" autoplay loop muted playsinline preload="auto">
-            <source data-prap-video-src="Hero_2.mp4" type="video/mp4">
+        <video class="absolute inset-0 w-full h-full object-cover z-0" loop muted playsinline preload="none" data-prap-poster="assets/hero-poster-v0211.webp" data-prap-media="hero">
+            <source data-prap-video-src="assets/hero-desktop-v0211.mp4" data-prap-mobile-src="assets/hero-mobile-v0211.mp4" type="video/mp4">
         </video>
         
         <!-- Capa Oscura (Overlay) para legibilidad del texto -->
@@ -379,18 +379,18 @@ html.prap-geo-route #prap-home{display:none!important}
             
             <div class="flex flex-col md:flex-row justify-center gap-8 md:gap-12">
                 <div class="w-full md:w-72 h-[500px] bg-black rounded-3xl overflow-hidden border-4 border-gray-800 relative reveal">
-                    <video class="w-full h-full object-cover" autoplay loop muted playsinline preload="auto">
-                        <source data-prap-video-src="mi-reel.mp4" type="video/mp4">
+                    <video class="w-full h-full object-cover" loop muted playsinline preload="none" data-prap-poster="assets/mi-reel-poster-v0211.webp" data-prap-media="reel">
+                        <source data-prap-video-src="assets/mi-reel-v0211.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="w-full md:w-72 h-[500px] bg-black rounded-3xl overflow-hidden border-4 border-gray-800 relative reveal" style="transition-delay: 150ms;">
-                    <video class="w-full h-full object-cover" autoplay loop muted playsinline preload="auto">
-                        <source data-prap-video-src="mi-reel_2.mp4" type="video/mp4">
+                    <video class="w-full h-full object-cover" loop muted playsinline preload="none" data-prap-poster="assets/mi-reel_2-poster-v0211.webp" data-prap-media="reel">
+                        <source data-prap-video-src="assets/mi-reel_2-v0211.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="w-full md:w-72 h-[500px] bg-black rounded-3xl overflow-hidden border-4 border-gray-800 relative reveal" style="transition-delay: 300ms;">
-                    <video class="w-full h-full object-cover" autoplay loop muted playsinline preload="auto">
-                        <source data-prap-video-src="mi-reel_3.mp4" type="video/mp4">
+                    <video class="w-full h-full object-cover" loop muted playsinline preload="none" data-prap-poster="assets/mi-reel_3-poster-v0211.webp" data-prap-media="reel">
+                        <source data-prap-video-src="assets/mi-reel_3-v0211.mp4" type="video/mp4">
                     </video>
                 </div>
             </div>
@@ -868,7 +868,7 @@ body.prap-pano-locked{overflow:hidden!important}
 <div class="login-card admin-card"><div class="admin-copy"><h3 data-en="Administrative Access" data-es="Acceso administrativo">Administrative Access</h3><p data-en="Authorized personnel only." data-es="Solo personal autorizado.">Authorized personnel only.</p></div><a class="button admin-button" href="https://admin.praerialphoto.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="shield-check" aria-hidden="true"></i><span data-en="Admin Login" data-es="Admin Login">Admin Login</span></a></div></div>
 </section>
 <section class="cta"><h2 data-en="Let’s document your next project." data-es="Documentemos tu próximo proyecto.">Let’s document your next project.</h2><a class="button black" href="./#contact" data-en="Request a proposal" data-es="Solicitar propuesta">Request a proposal</a></section>
-<footer class="footer"><a class="brand" href="./#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>PROD · v0.2.10</span></footer>
+<footer class="footer"><a class="brand" href="./#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>PROD · v0.2.11</span></footer>
 </section>
     </main>
     <template id="prap-geo-template">
@@ -1299,7 +1299,7 @@ body.prap-pano-locked{overflow:hidden!important}
 <div class="login-card admin-card"><div class="admin-copy"><h3 data-en="Administrative Access" data-es="Acceso administrativo">Administrative Access</h3><p data-en="Authorized personnel only." data-es="Solo personal autorizado.">Authorized personnel only.</p></div><a class="button admin-button" href="https://admin.praerialphoto.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="shield-check" aria-hidden="true"></i><span data-en="Admin Login" data-es="Admin Login">Admin Login</span></a></div></div>
 </section>
 <section class="cta"><h2 data-en="Let’s document your next project." data-es="Documentemos tu próximo proyecto.">Let’s document your next project.</h2><a class="button black" href="./#contact" data-en="Request a proposal" data-es="Solicitar propuesta">Request a proposal</a></section>
-<footer class="footer"><a class="brand" href="./#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>PROD · v0.2.10</span></footer>
+<footer class="footer"><a class="brand" href="./#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>PROD · v0.2.11</span></footer>
 </section>
     </template>
     <!-- Lightbox Modal (Pantalla Completa) -->
@@ -1598,16 +1598,102 @@ applyGeoLanguage.dispose=()=>{panorama.hide();mobileQuery.removeEventListener('c
             matchMedia('(min-width:1024px)').addEventListener('change', e=>{if(e.matches&&isMenuOpen)toggleMenu()});
             const home=document.getElementById('prap-home'), host=document.getElementById('prap-geo-host'), template=document.getElementById('prap-geo-template');
             const originalTitle=document.title;
-            const homeVideos=[...home.querySelectorAll('video')];
             let geoActive=null;
-            function switchHomeVideos(enabled){
-                homeVideos.forEach(video=>{
-                    const source=video.querySelector('[data-prap-video-src]');
-                    if(!source)return;
-                    if(enabled){video.muted=true;video.defaultMuted=true;video.playsInline=true;if(!source.hasAttribute('src')){source.src=source.dataset.prapVideoSrc;video.load()}video.play().catch(()=>{})}
-                    else {video.pause();if(source.hasAttribute('src')){source.removeAttribute('src');video.load()}}
-                });
+            // BEGIN HOME MEDIA LIFECYCLE — RELM
+            const homeVideos=[...home.querySelectorAll('video[data-prap-media]')];
+            const mediaStates=new Map(homeVideos.map(video=>[video,{attempt:null,blocked:false}]));
+            const lowMotion=matchMedia('(prefers-reduced-motion: reduce)');
+            const mobileMedia=matchMedia('(max-width: 768px), (max-width: 950px) and (pointer: coarse)');
+            const mediaConnection=navigator.connection;
+            let homeMediaEnabled=false, homeMediaFrame=0, mediaPageHidden=false;
+            const warmMargin=220;
+            function detachHomeVideo(video){
+                const source=video.querySelector('[data-prap-video-src]');
+                const state=mediaStates.get(video);
+                state.attempt=null;state.blocked=false;
+                if(!video.paused)video.pause();
+                video.preload='none';
+                if(source?.hasAttribute('src')){
+                    source.removeAttribute('src');
+                    video.load(); // abort fetch and release decoder when leaving the warm zone
+                }
             }
+            function stopHomeMedia(){
+                if(homeMediaFrame){cancelAnimationFrame(homeMediaFrame);homeMediaFrame=0}
+                homeVideos.forEach(detachHomeVideo);
+            }
+            function syncHomeMedia(){
+                homeMediaFrame=0;
+                if(!homeMediaEnabled||home.hidden||document.hidden||mediaPageHidden){stopHomeMedia();return}
+                const staticOnly=lowMotion.matches||mediaConnection?.saveData===true;
+                for(const video of homeVideos){
+                    const source=video.querySelector('[data-prap-video-src]');
+                    if(!source)continue;
+                    const state=mediaStates.get(video), r=video.getBoundingClientRect();
+                    const intersects=r.width>0&&r.height>0&&r.right>0&&r.left<innerWidth;
+                    const near=intersects&&r.bottom>-warmMargin&&r.top<innerHeight+warmMargin;
+                    const visible=intersects&&r.bottom>0&&r.top<innerHeight;
+                    if(near&&!video.hasAttribute('poster')&&video.dataset.prapPoster)
+                        video.setAttribute('poster',video.dataset.prapPoster);
+                    if(staticOnly||!near){detachHomeVideo(video);continue}
+                    if(!visible){
+                        if(!video.paused)video.pause();
+                        continue; // poster only on first approach; retain a briefly paused source
+                    }
+                    if(!source.hasAttribute('src')){
+                        video.muted=true;video.defaultMuted=true;video.playsInline=true;
+                        // Select only one rendition per attachment; don't download twice on resize.
+                        source.setAttribute('src',mobileMedia.matches&&source.dataset.prapMobileSrc?
+                            source.dataset.prapMobileSrc:source.dataset.prapVideoSrc);
+                        video.preload='auto';video.load();
+                    }
+                    if(video.paused&&!state.attempt&&!state.blocked){
+                        const attempt={};state.attempt=attempt;
+                        Promise.resolve(video.play()).then(()=>{
+                            if(state.attempt===attempt)state.attempt=null;
+                        },error=>{
+                            if(state.attempt!==attempt)return;
+                            state.attempt=null;
+                            // A policy-blocked or unsupported video keeps its poster.
+                            if(error?.name!=='AbortError')state.blocked=true;
+                        });
+                    }
+                }
+            }
+            function scheduleHomeMedia(){
+                if(!homeMediaEnabled||mediaPageHidden||document.hidden||homeMediaFrame)return;
+                homeMediaFrame=requestAnimationFrame(syncHomeMedia);
+            }
+            const mediaObservers=[];
+            if('IntersectionObserver' in window){
+                mediaObservers.push(new IntersectionObserver(scheduleHomeMedia,{threshold:[0,0.01]}),
+                    new IntersectionObserver(scheduleHomeMedia,{rootMargin:warmMargin+'px 0px',threshold:0}));
+            }
+            function switchHomeVideos(enabled){
+                homeMediaEnabled=enabled;
+                mediaObservers.forEach(observer=>{
+                    observer.disconnect();
+                    if(enabled)homeVideos.forEach(video=>observer.observe(video));
+                });
+                if(enabled){
+                    window.addEventListener('scroll',scheduleHomeMedia,{passive:true});
+                    scheduleHomeMedia();
+                }else{
+                    window.removeEventListener('scroll',scheduleHomeMedia);
+                    stopHomeMedia();
+                }
+            }
+            window.addEventListener('resize',scheduleHomeMedia,{passive:true});
+            document.addEventListener('visibilitychange',()=>{
+                if(document.hidden)stopHomeMedia();else scheduleHomeMedia();
+            });
+            window.addEventListener('pagehide',()=>{mediaPageHidden=true;stopHomeMedia()});
+            window.addEventListener('pageshow',()=>{mediaPageHidden=false;scheduleHomeMedia()});
+            const onMediaPreferenceChange=()=>{if(lowMotion.matches||mediaConnection?.saveData)stopHomeMedia();scheduleHomeMedia()};
+            if(lowMotion.addEventListener)lowMotion.addEventListener('change',onMediaPreferenceChange);
+            else lowMotion.addListener(onMediaPreferenceChange);
+            mediaConnection?.addEventListener?.('change',onMediaPreferenceChange);
+            // END HOME MEDIA LIFECYCLE — RELM
             function route(){
                 const hash=location.hash;
                 const isGeo=!hash||hash==='#geoviewer'||hash.startsWith('#prap-');
@@ -1632,6 +1718,7 @@ applyGeoLanguage.dispose=()=>{panorama.hide();mobileQuery.removeEventListener('c
                 if(hash==='#geoviewer'||hash==='#home'||!hash){if(changed||hash)window.scrollTo({top:0,behavior:'instant'})}
                 else if(changed||isGeo){const target=document.getElementById(hash.slice(1));if(target)requestAnimationFrame(()=>target.scrollIntoView({behavior:'instant',block:'start'}))}
                 nav.classList.toggle('nav-compact',window.scrollY>25);
+                scheduleHomeMedia();
             }
             document.querySelectorAll('[data-i18n="navGeoViewer"]').forEach(a=>a.addEventListener('click',e=>{
                 if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
