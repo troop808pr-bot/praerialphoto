@@ -3,7 +3,7 @@ import argparse, html, pathlib, re, shutil
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BASE = 'https://praerialphoto.com'
 PAGES = ('/', '/geoviewer.html')
-VERSION = '0.2.10'
+VERSION = '0.2.11'
 def once(s, old, new):
     if s.count(old) != 1: raise ValueError(f'Expected exactly one occurrence: {old[:90]}')
     return s.replace(old, new, 1)
@@ -19,6 +19,8 @@ def meta(s, geo, prod):
         for name in ('og:title','twitter:title'):
             s = re.sub(r'(<meta (?:name|property)="'+name+r'" content=")[^"]*(">)', lambda m:m[1]+title+m[2],s,count=1)
     s=s.replace('DEV · v0.2.9', ('PROD' if prod else 'DEV')+' · v'+VERSION)
+    if not prod:
+        s=s.replace('</p>\n    </footer>', '</p>\n        <p class="mt-2">DEV · v'+VERSION+'</p>\n    </footer>', 1)
     if prod:
         s=s.replace('<span data-en="DEV · illustrative preview" data-es="DEV · vista ilustrativa">DEV · illustrative preview</span>','')
         s=s.replace('Puerto Rico Aerial Photography · DEV\':originalTitle','Puerto Rico Aerial Photography\':originalTitle')
@@ -34,7 +36,7 @@ def generate(root, prod):
             }));
             window.addEventListener('hashchange',route);""")
     root.mkdir(parents=True,exist_ok=True)
-    for name in ['assets','Hero_2.mp4','mi-reel.mp4','mi-reel_2.mp4','mi-reel_3.mp4']:
+    for name in (['assets','Hero_2.mp4','mi-reel.mp4','mi-reel_2.mp4','mi-reel_3.mp4'] if prod else ['assets']):
         src=ROOT/name; dest=root/name
         if src.is_dir(): shutil.copytree(src,dest,dirs_exist_ok=True)
         else: shutil.copy2(src,dest)
@@ -45,6 +47,7 @@ def generate(root, prod):
     if not template: raise ValueError('GeoViewer template missing')
     geo=once(source,'<main id="prap-geo-host" hidden></main>','<main id="prap-geo-host">'+template[1]+'</main>')
     geo=once(geo,'<main id="prap-home">','<main id="prap-home" hidden inert>')
+    geo=once(geo,' poster="assets/hero-poster-v0211.webp"','')
     geo=once(geo,"if(location.hash==='#geoviewer'||location.hash.startsWith('#prap-'))","if(!location.hash||location.hash==='#geoviewer'||location.hash.startsWith('#prap-'))")
     geo=once(geo,"const isGeo=hash==='#geoviewer'||hash.startsWith('#prap-');","const isGeo=!hash||hash==='#geoviewer'||hash.startsWith('#prap-');")
     geo=once(geo,'host.replaceChildren(template.content.cloneNode(true));','if(!host.querySelector("#prap-preview"))host.replaceChildren(template.content.cloneNode(true));')
@@ -58,7 +61,10 @@ def generate(root, prod):
     else:
         # Let crawlers read the noindex directive; no sitemap is advertised on DEV.
         (root/'robots.txt').write_text('User-agent: *\nAllow: /\n')
-        (root/'_headers').write_text('/*\n  X-Robots-Tag: noindex, nofollow\n')
+        headers='/*\n  X-Robots-Tag: noindex, nofollow\n'
+        for asset in sorted((root/'assets').glob('*-v0211.*')):
+            headers+=f'/assets/{asset.name}\n  Cache-Control: public, max-age=31536000, immutable\n'
+        (root/'_headers').write_text(headers)
         (root/'404.html').write_text('<!doctype html><html lang="en"><meta name="robots" content="noindex"><title>Not found</title><h1>Not found</h1></html>')
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--env',choices=['dev','prod'],default='dev');p.add_argument('--out',required=True)
