@@ -64,10 +64,12 @@
         .home-mapping-link:hover { background: #E2C58B; }
         .home-mapping-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
         @media (max-width: 640px) {
-            .home-mapping-card { align-items: flex-end; min-height: 460px; }
-            .home-mapping-card::before { background: linear-gradient(0deg, rgba(5,5,5,.97) 0%, rgba(5,5,5,.90) 38%, rgba(5,5,5,.54) 70%, rgba(5,5,5,.14) 100%); }
-            .home-mapping-content { padding: 1.75rem 1.5rem 2rem; }
-            .home-mapping-image { object-position: 57% center; }
+            .home-mapping-card { align-items: center; justify-content: center; min-height: 460px; }
+            .home-mapping-card::before { background: linear-gradient(0deg, rgba(5,5,5,.90) 0%, rgba(5,5,5,.78) 36%, rgba(5,5,5,.72) 68%, rgba(5,5,5,.38) 100%); }
+            .home-mapping-content { width: 100%; max-width: 36rem; padding: 2rem 1.25rem; text-align: center; }
+            .home-mapping-title { font-size: clamp(1.85rem, 8.5vw, 2.5rem); overflow-wrap: anywhere; }
+            .home-mapping-description { margin-inline: auto; }
+            .home-mapping-image { object-position: center; }
         }
         @media (prefers-reduced-motion: reduce) { .home-mapping-link { transition: none; } }
 
@@ -705,7 +707,13 @@ html.prap-geo-route #prap-home{display:none!important}
 #prap-preview .dev-chip{background:#e9c680;color:#111;padding:5px 10px;font-size:10px;letter-spacing:.1em}
 #prap-preview .rv-stage .viewer-photo{will-change:transform}
 #prap-preview .button:focus-visible,#prap-preview button:focus-visible,#prap-preview a:focus-visible{outline:2px solid #e9c680;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){#prap-preview *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* Progressive scroll reveal: one compositor-friendly transition per element.
+   Only activated after the observer is available; map/panorama rendering is independent. */
+#prap-preview .geo-reveal { transition: opacity .85s cubic-bezier(.25,.46,.45,.94), transform .85s cubic-bezier(.25,.46,.45,.94); transition-delay: var(--geo-reveal-delay,0ms); }
+#prap-preview .geo-reveal-pending { opacity: 0; transform: translateY(26px); }
+#prap-preview .geo-reveal-pending:focus-within { opacity: 1; transform: none; transition: none; }
+@media(max-width:640px){#prap-preview .geo-reveal{transition-duration:.68s;transition-delay:0ms}#prap-preview .geo-reveal-pending{transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){#prap-preview *{scroll-behavior:auto!important;transition:none!important;animation:none!important}#prap-preview .geo-reveal-pending{opacity:1;transform:none}}
 @media(max-width:930px){#prap-preview .prap-header{gap:8px;flex-wrap:wrap}#prap-preview .nav{order:3;width:100%;justify-content:center;gap:18px;flex-wrap:wrap;font-size:10px}#prap-preview .brand span{display:block}#prap-preview .rv-workspace{grid-template-columns:215px minmax(0,1fr)}#prap-preview .rv-stage{min-height:445px}}
 @media(max-width:640px){#prap-preview .hero{min-height:400px}#prap-preview .hero h1{font-size:clamp(39px,9vw,56px)}#prap-preview .nav{gap:10px;justify-content:flex-start;font-size:9px}#prap-preview .nav a:nth-child(2),#prap-preview .nav a:nth-child(3){display:inline}#prap-preview .service-grid{gap:12px}#prap-preview .service p{font-size:11px}#prap-preview .rv-workspace{grid-template-columns:1fr}#prap-preview .rv-stage{grid-row:1;min-height:300px}#prap-preview .rv-panel{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-right:0;border-top:1px solid #30495c}#prap-preview .rv-panel>*{min-width:0;margin:0}#prap-preview .rv-project,#prap-preview .rv-mode,#prap-preview .rv-doc{grid-column:span 2}#prap-preview .rv-head{padding:8px}#prap-preview .rv-brand strong{font-size:14px}#prap-preview .rv-tabs button{font-size:11px}#prap-preview .rv-actions>*{font-size:10px}#prap-preview .rv-tools button{width:38px;height:38px}#prap-preview .rv-caption{align-items:flex-start}#prap-preview .section,#prap-preview .login{padding:35px 5%}}
 
@@ -1019,7 +1027,39 @@ function createPanorama(root,getLang,onClose){
  return {show,hide,language};
 }
 
+function initGeoReveal(root){
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    if(!('IntersectionObserver' in window)||motion.matches)return ()=>{};
+    const targets=[...root.querySelectorAll('.hero-content,.section-title,.service-grid > .service,.service-detail,.viewer-copy,.real-viewer,#prap-compare,.quality-grid > .quality-item,#prap-login > div:first-child,.login-access > .login-card,.cta > h2,.cta > a')];
+    let observer;
+    function show(el){
+        el.classList.remove('geo-reveal-pending');
+        observer.unobserve(el);
+    }
+    observer=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{if(entry.isIntersecting)show(entry.target)});
+    },{rootMargin:'0px 0px -20px 0px',threshold:0});
+    targets.forEach(el=>{
+        const stagger=el.matches('.service,.quality-item,.login-card');
+        const index=stagger?[...el.parentElement.children].indexOf(el):0;
+        el.style.setProperty('--geo-reveal-delay',Math.min(index*65,195)+'ms');
+        el.classList.add('geo-reveal','geo-reveal-pending');
+        observer.observe(el);
+    });
+    function onFocus(e){const el=e.target.closest('.geo-reveal-pending');if(el)show(el);}
+    function onMotionChange(){if(motion.matches){observer.disconnect();targets.forEach(el=>el.classList.remove('geo-reveal-pending'));}}
+    root.addEventListener('focusin',onFocus);
+    motion.addEventListener('change',onMotionChange);
+    return ()=>{
+        observer.disconnect();
+        root.removeEventListener('focusin',onFocus);
+        motion.removeEventListener('change',onMotionChange);
+        targets.forEach(el=>{el.classList.remove('geo-reveal','geo-reveal-pending');el.style.removeProperty('--geo-reveal-delay')});
+    };
+}
+
 function initGeoViewer(root){
+const stopGeoReveal=initGeoReveal(root);
 let lang='en',service='ortho',layer='ortho',previousService='ortho';
 const panorama=createPanorama(root,()=>lang,()=>{
  panorama.hide();service=previousService;root.querySelector('[data-service=panorama]').setAttribute('aria-expanded','false');
@@ -1078,7 +1118,7 @@ function updateViewerLanguage(){
  updateLayerLanguage();
 }
 function applyGeoLanguage(value){lang=value==='es'?'es':'en';root.lang=lang;root.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.dataset[lang]});root.querySelector('#prap-service-detail').textContent=serviceDetails[service][lang];updateViewerLanguage();panorama.language();};
-applyGeoLanguage.dispose=()=>{panorama.hide();mobileQuery.removeEventListener('change',mobileLayout)};return applyGeoLanguage;
+applyGeoLanguage.dispose=()=>{stopGeoReveal();panorama.hide();mobileQuery.removeEventListener('change',mobileLayout)};return applyGeoLanguage;
 }
 
         let geoLanguageUpdate=null;
@@ -1327,7 +1367,7 @@ applyGeoLanguage.dispose=()=>{panorama.hide();mobileQuery.removeEventListener('c
                     document.querySelectorAll('[data-i18n="navGeoViewer"]').forEach(a=>{if(isGeo){a.setAttribute('aria-current','page');a.classList.add('text-accent-gold')}else{a.removeAttribute('aria-current');a.classList.remove('text-accent-gold')}});
                 }
                 if(hash==='#geoviewer'||hash==='#home'||!hash){if(changed||hash)window.scrollTo({top:0,behavior:'instant'})}
-                else if(changed||isGeo){const target=document.getElementById(hash.slice(1));if(target)requestAnimationFrame(()=>target.scrollIntoView({behavior:'instant',block:'start'}))}
+                else if(changed||isGeo){const target=document.getElementById(hash.slice(1));if(target)requestAnimationFrame(()=>target.scrollIntoView({behavior:!changed&&isGeo&&!lowMotion.matches?'smooth':'instant',block:'start'}))}
                 nav.classList.toggle('nav-compact',window.scrollY>25);
                 scheduleHomeMedia();
             }
