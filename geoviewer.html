@@ -101,6 +101,9 @@
             transform: scale(0.82);
         }
 
+        .prap-site-footer, #prap-preview .prap-site-footer { position:relative; padding:32px 18px; background:#111; color:#9ca3af; font:400 12px/1.5 Montserrat,sans-serif; letter-spacing:.05em; text-align:center; border-top:1px solid #ffffff0d; }
+        .prap-site-footer .prap-release-version { position:absolute; right:12px; bottom:6px; font-size:9px; line-height:1.3; letter-spacing:.03em; color:#9ca3af; white-space:nowrap; }
+        @media (max-width:480px) { .prap-site-footer, #prap-preview .prap-site-footer { padding:26px 14px 30px; } }
         #geoview-dialog {
             --geo-gold: #C5A059;
             --geo-gold-light: #E2C58B;
@@ -434,8 +437,9 @@ html.prap-geo-route #prap-home{display:none!important}
     </section>
 
     <!-- Footer -->
-    <footer class="bg-deep-black text-gray-500 text-center py-8 font-sans text-xs tracking-wider border-t border-white/5">
+    <footer class="prap-site-footer bg-deep-black text-gray-500 text-center py-8 font-sans text-xs tracking-wider border-t border-white/5">
         <p data-i18n="footerText">&copy; 2026 PR Aerial Photo. Todos los derechos reservados.</p>
+        <span class="prap-release-version">PROD · v0.2.15</span>
     </footer>
 
     </main>
@@ -490,8 +494,14 @@ html.prap-geo-route #prap-home{display:none!important}
 #prap-preview .sprite{background-image:var(--sprite);background-repeat:no-repeat;background-color:#18231c}
 #prap-preview .ortho{background-size:443.3% 966%;background-position:6.3% 31.3%}
 #prap-preview .mesh{background-size:458.2% 966%;background-position:36.4% 31.3%}
+#prap-preview .service[data-service="mesh"] .sprite{background-image:url("assets/photogrammetry-3d-v0213.webp");background-size:cover;background-position:43% center}
 #prap-preview .photo{background-size:443.3% 966%;background-position:65.9% 31.3%}
 #prap-preview .panorama{background-size:458% 966%;background-position:94.1% 31.3%}
+#prap-preview .service[data-service="panorama"] .sprite{position:relative}
+#prap-preview .pano-explore{position:absolute;right:clamp(6px,4%,12px);bottom:clamp(6px,5%,12px);display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 12px;background:#c5a059;color:#16130e;border:1px solid #ead19b;border-radius:3px;font:600 clamp(9px,1vw,12px)/1.15 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;box-shadow:0 2px 9px #0008;transition:background-color .2s,box-shadow .2s}
+#prap-preview .service[data-service="panorama"]:is(:hover,:focus-visible) .pano-explore{background:#e5c77f;box-shadow:0 0 12px #daba7099}
+@media(prefers-reduced-motion:reduce){#prap-preview .pano-explore{transition:none}}
+
 #prap-preview .viewer{background:#0a0a0a;color:#fff}
 #prap-preview .viewer-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);align-items:center;gap:24px}
 #prap-preview .viewer-copy p{font-size:12px;color:#c5c5c5;margin:13px 0 20px;max-width:330px}
@@ -800,7 +810,7 @@ body.prap-pano-locked{overflow:hidden!important}
 <button type="button" class="service" data-service="ortho" aria-pressed="true"><div class="sprite ortho"></div><h3 data-en="Orthomosaic Mapping" data-es="Mapeo ortomosaico">Orthomosaic Mapping</h3><p data-en="Georeferenced aerial imagery." data-es="Imágenes aéreas georreferenciadas.">Georeferenced aerial imagery.</p></button>
 <button type="button" class="service" data-service="mesh" aria-pressed="false"><div class="sprite mesh"></div><h3 data-en="3D Photogrammetry" data-es="Fotogrametría 3D">3D Photogrammetry</h3><p data-en="Explore terrain and structures." data-es="Explora terrenos y estructuras.">Explore terrain and structures.</p></button>
 <button type="button" class="service" data-service="photo" aria-pressed="false"><div class="sprite photo"></div><h3 data-en="Aerial Photography" data-es="Fotografía aérea">Aerial Photography</h3><p data-en="High-resolution site details." data-es="Detalles del sitio en alta resolución.">High-resolution site details.</p></button>
-<button type="button" class="service" data-service="panorama" aria-pressed="false" aria-controls="prap-panorama" aria-expanded="false"><div class="sprite panorama"></div><h3 data-en="360° Photography" data-es="Fotografía 360°">360° Photography</h3><p data-en="Immersive site perspectives." data-es="Perspectivas inmersivas del sitio.">Immersive site perspectives.</p></button>
+<button type="button" class="service" data-service="panorama" aria-pressed="false" aria-controls="prap-panorama" aria-expanded="false"><div class="sprite panorama"><span class="pano-explore"><span data-en="Explore" data-es="Explora">Explore</span><span aria-hidden="true">↗</span></span></div><h3 data-en="360° Photography" data-es="Fotografía 360°">360° Photography</h3><p data-en="Immersive site perspectives." data-es="Perspectivas inmersivas del sitio.">Immersive site perspectives.</p></button>
 </div>
 <div class="service-detail"><span id="prap-service-detail" aria-live="polite">A consistent overhead view to document site conditions, coordinate work and support project review. Measurements depend on validated project accuracy.</span><a class="button black" href="#prap-geo" data-en="View platform" data-es="Ver plataforma">View platform</a></div>
 <div id="prap-panorama" class="pano-card" hidden>
@@ -868,7 +878,7 @@ body.prap-pano-locked{overflow:hidden!important}
 <div class="login-card admin-card"><div class="admin-copy"><h3 data-en="Administrative Access" data-es="Acceso administrativo">Administrative Access</h3><p data-en="Authorized personnel only." data-es="Solo personal autorizado.">Authorized personnel only.</p></div><a class="button admin-button" href="https://admin.praerialphoto.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="shield-check" aria-hidden="true"></i><span data-en="Admin Login" data-es="Admin Login">Admin Login</span></a></div></div>
 </section>
 <section class="cta"><h2 data-en="Let’s document your next project." data-es="Documentemos tu próximo proyecto.">Let’s document your next project.</h2><a class="button black" href="./#contact" data-en="Request a proposal" data-es="Solicitar propuesta">Request a proposal</a></section>
-<footer class="footer"><a class="brand" href="./#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>PROD · v0.2.11</span></footer>
+<footer class="prap-site-footer bg-deep-black text-gray-500 text-center py-8 font-sans text-xs tracking-wider border-t border-white/5"><p data-en="© 2026 PR Aerial Photo. All rights reserved." data-es="© 2026 PR Aerial Photo. Todos los derechos reservados.">© 2026 PR Aerial Photo. All rights reserved.</p><span class="prap-release-version">PROD · v0.2.15</span></footer>
 </section>
     </main>
     <template id="prap-geo-template">
@@ -921,8 +931,14 @@ body.prap-pano-locked{overflow:hidden!important}
 #prap-preview .sprite{background-image:var(--sprite);background-repeat:no-repeat;background-color:#18231c}
 #prap-preview .ortho{background-size:443.3% 966%;background-position:6.3% 31.3%}
 #prap-preview .mesh{background-size:458.2% 966%;background-position:36.4% 31.3%}
+#prap-preview .service[data-service="mesh"] .sprite{background-image:url("assets/photogrammetry-3d-v0213.webp");background-size:cover;background-position:43% center}
 #prap-preview .photo{background-size:443.3% 966%;background-position:65.9% 31.3%}
 #prap-preview .panorama{background-size:458% 966%;background-position:94.1% 31.3%}
+#prap-preview .service[data-service="panorama"] .sprite{position:relative}
+#prap-preview .pano-explore{position:absolute;right:clamp(6px,4%,12px);bottom:clamp(6px,5%,12px);display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 12px;background:#c5a059;color:#16130e;border:1px solid #ead19b;border-radius:3px;font:600 clamp(9px,1vw,12px)/1.15 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;box-shadow:0 2px 9px #0008;transition:background-color .2s,box-shadow .2s}
+#prap-preview .service[data-service="panorama"]:is(:hover,:focus-visible) .pano-explore{background:#e5c77f;box-shadow:0 0 12px #daba7099}
+@media(prefers-reduced-motion:reduce){#prap-preview .pano-explore{transition:none}}
+
 #prap-preview .viewer{background:#0a0a0a;color:#fff}
 #prap-preview .viewer-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);align-items:center;gap:24px}
 #prap-preview .viewer-copy p{font-size:12px;color:#c5c5c5;margin:13px 0 20px;max-width:330px}
@@ -1231,7 +1247,7 @@ body.prap-pano-locked{overflow:hidden!important}
 <button type="button" class="service" data-service="ortho" aria-pressed="true"><div class="sprite ortho"></div><h3 data-en="Orthomosaic Mapping" data-es="Mapeo ortomosaico">Orthomosaic Mapping</h3><p data-en="Georeferenced aerial imagery." data-es="Imágenes aéreas georreferenciadas.">Georeferenced aerial imagery.</p></button>
 <button type="button" class="service" data-service="mesh" aria-pressed="false"><div class="sprite mesh"></div><h3 data-en="3D Photogrammetry" data-es="Fotogrametría 3D">3D Photogrammetry</h3><p data-en="Explore terrain and structures." data-es="Explora terrenos y estructuras.">Explore terrain and structures.</p></button>
 <button type="button" class="service" data-service="photo" aria-pressed="false"><div class="sprite photo"></div><h3 data-en="Aerial Photography" data-es="Fotografía aérea">Aerial Photography</h3><p data-en="High-resolution site details." data-es="Detalles del sitio en alta resolución.">High-resolution site details.</p></button>
-<button type="button" class="service" data-service="panorama" aria-pressed="false" aria-controls="prap-panorama" aria-expanded="false"><div class="sprite panorama"></div><h3 data-en="360° Photography" data-es="Fotografía 360°">360° Photography</h3><p data-en="Immersive site perspectives." data-es="Perspectivas inmersivas del sitio.">Immersive site perspectives.</p></button>
+<button type="button" class="service" data-service="panorama" aria-pressed="false" aria-controls="prap-panorama" aria-expanded="false"><div class="sprite panorama"><span class="pano-explore"><span data-en="Explore" data-es="Explora">Explore</span><span aria-hidden="true">↗</span></span></div><h3 data-en="360° Photography" data-es="Fotografía 360°">360° Photography</h3><p data-en="Immersive site perspectives." data-es="Perspectivas inmersivas del sitio.">Immersive site perspectives.</p></button>
 </div>
 <div class="service-detail"><span id="prap-service-detail" aria-live="polite">A consistent overhead view to document site conditions, coordinate work and support project review. Measurements depend on validated project accuracy.</span><a class="button black" href="#prap-geo" data-en="View platform" data-es="Ver plataforma">View platform</a></div>
 <div id="prap-panorama" class="pano-card" hidden>
@@ -1299,7 +1315,7 @@ body.prap-pano-locked{overflow:hidden!important}
 <div class="login-card admin-card"><div class="admin-copy"><h3 data-en="Administrative Access" data-es="Acceso administrativo">Administrative Access</h3><p data-en="Authorized personnel only." data-es="Solo personal autorizado.">Authorized personnel only.</p></div><a class="button admin-button" href="https://admin.praerialphoto.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="shield-check" aria-hidden="true"></i><span data-en="Admin Login" data-es="Admin Login">Admin Login</span></a></div></div>
 </section>
 <section class="cta"><h2 data-en="Let’s document your next project." data-es="Documentemos tu próximo proyecto.">Let’s document your next project.</h2><a class="button black" href="./#contact" data-en="Request a proposal" data-es="Solicitar propuesta">Request a proposal</a></section>
-<footer class="footer"><a class="brand" href="./#home"><div class="rv-logo" aria-hidden="true"></div><span>Puerto Rico Aerial Photography</span></a><span>PROD · v0.2.11</span></footer>
+<footer class="prap-site-footer bg-deep-black text-gray-500 text-center py-8 font-sans text-xs tracking-wider border-t border-white/5"><p data-en="© 2026 PR Aerial Photo. All rights reserved." data-es="© 2026 PR Aerial Photo. Todos los derechos reservados.">© 2026 PR Aerial Photo. All rights reserved.</p><span class="prap-release-version">PROD · v0.2.15</span></footer>
 </section>
     </template>
     <!-- Lightbox Modal (Pantalla Completa) -->
