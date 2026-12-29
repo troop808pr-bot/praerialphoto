@@ -3,7 +3,7 @@ import argparse, html, pathlib, re, shutil
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BASE = 'https://praerialphoto.com'
 PAGES = ('/', '/geoviewer.html')
-VERSION = '0.2.14'
+VERSION = '0.2.15'
 def once(s, old, new):
     if s.count(old) != 1: raise ValueError(f'Expected exactly one occurrence: {old[:90]}')
     return s.replace(old, new, 1)
@@ -19,8 +19,6 @@ def meta(s, geo, prod):
         for name in ('og:title','twitter:title'):
             s = re.sub(r'(<meta (?:name|property)="'+name+r'" content=")[^"]*(">)', lambda m:m[1]+title+m[2],s,count=1)
     s=s.replace('DEV · v0.2.9', ('PROD' if prod else 'DEV')+' · v'+VERSION)
-    if not prod:
-        s=s.replace('</p>\n    </footer>', '</p>\n        <p class="mt-2">DEV · v'+VERSION+'</p>\n    </footer>', 1)
     if prod:
         s=s.replace('<span data-en="DEV · illustrative preview" data-es="DEV · vista ilustrativa">DEV · illustrative preview</span>','')
         s=s.replace('Puerto Rico Aerial Photography · DEV\':originalTitle','Puerto Rico Aerial Photography\':originalTitle')
