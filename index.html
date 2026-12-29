@@ -54,6 +54,27 @@
             transform: translateY(0);
         }
 
+        /* Home mapping feature — consistent with the GeoViewer visual identity. */
+        #mapping-services { padding: 0; background: #111; }
+        .home-mapping-card { position: relative; isolation: isolate; overflow: hidden; background: #111; color: #fff; width: 100%; min-height: clamp(440px, 37vw, 550px); display: flex; align-items: center; }
+        .home-mapping-image { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
+        .home-mapping-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(5,5,5,.94) 0%, rgba(5,5,5,.86) 32%, rgba(5,5,5,.60) 55%, rgba(5,5,5,.12) 100%); }
+        .home-mapping-content { max-width: 49rem; padding: clamp(2rem, 5.3vw, 5rem) clamp(1.5rem, 7.5vw, 8rem); }
+        .home-mapping-title { font-family: "Playfair Display", serif; font-size: clamp(2.25rem, 4vw, 3.65rem); font-weight: 400; line-height: 1.1; margin: 0 0 1.25rem; letter-spacing: -.015em; }
+        .home-mapping-description { color: #f0efed; font-size: clamp(.9rem, 1.4vw, 1.05rem); line-height: 1.8; font-weight: 400; margin: 0 0 1.75rem; max-width: 33rem; }
+        .home-mapping-link { display: inline-flex; align-items: center; justify-content: center; gap: .85rem; min-height: 48px; padding: .9rem 1.65rem; background: #C5A059; color: #111; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; transition: background-color .2s; }
+        .home-mapping-link:hover { background: #E2C58B; }
+        .home-mapping-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+        @media (max-width: 640px) {
+            .home-mapping-card { align-items: center; justify-content: center; min-height: 460px; }
+            .home-mapping-card::before { background: linear-gradient(0deg, rgba(5,5,5,.90) 0%, rgba(5,5,5,.78) 36%, rgba(5,5,5,.72) 68%, rgba(5,5,5,.38) 100%); }
+            .home-mapping-content { width: 100%; max-width: 36rem; padding: 2rem 1.25rem; text-align: center; }
+            .home-mapping-title { font-size: clamp(1.85rem, 8.5vw, 2.5rem); overflow-wrap: anywhere; }
+            .home-mapping-description { margin-inline: auto; }
+            .home-mapping-image { object-position: center; }
+        }
+        @media (prefers-reduced-motion: reduce) { .home-mapping-link { transition: none; } }
+
         /* Scrollbar styling */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #111111; }
@@ -343,6 +364,20 @@ html.prap-geo-route #prap-home{display:none!important}
         </div>
     </section>
 
+    <!-- HOME MAPPING & PHOTOGRAMMETRY -->
+    <section id="mapping-services" class="bg-soft-gray" aria-labelledby="home-mapping-title">
+        <div class="home-mapping-card">
+            <img class="home-mapping-image" src="assets/geoview-hero.webp" width="1672" height="941" loading="lazy" decoding="async" alt="">
+            <div class="home-mapping-content">
+                <h2 id="home-mapping-title" class="home-mapping-title" data-i18n="homeMappingTitle">Mapping &amp; Photogrammetry</h2>
+                <p class="home-mapping-description" data-i18n="homeMappingDescription">Turn aerial imagery into interactive maps, detailed 3D models, construction progress comparisons and immersive 360° photography.</p>
+                <a class="home-mapping-link" id="home-mapping-link" href="geoviewer.html#prap-services">
+                    <span data-i18n="homeMappingExplore">Explore Services</span><span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
     <!-- VISION SECTION -->
     <section id="about" class="bg-clean-white flex flex-col md:flex-row">
         <div class="w-full md:w-1/2 h-[500px] md:h-auto bg-gray-800 flex items-center justify-center p-12 overflow-hidden">
@@ -439,7 +474,7 @@ html.prap-geo-route #prap-home{display:none!important}
     <!-- Footer -->
     <footer class="prap-site-footer bg-deep-black text-gray-500 text-center py-8 font-sans text-xs tracking-wider border-t border-white/5">
         <p data-i18n="footerText">&copy; 2026 PR Aerial Photo. Todos los derechos reservados.</p>
-        <span class="prap-release-version">PROD · v0.2.15</span>
+        <span class="prap-release-version">PROD · v0.2.18</span>
     </footer>
 
     </main>
@@ -674,7 +709,13 @@ html.prap-geo-route #prap-home{display:none!important}
 #prap-preview .dev-chip{background:#e9c680;color:#111;padding:5px 10px;font-size:10px;letter-spacing:.1em}
 #prap-preview .rv-stage .viewer-photo{will-change:transform}
 #prap-preview .button:focus-visible,#prap-preview button:focus-visible,#prap-preview a:focus-visible{outline:2px solid #e9c680;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){#prap-preview *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* Progressive scroll reveal: one compositor-friendly transition per element.
+   Only activated after the observer is available; map/panorama rendering is independent. */
+#prap-preview .geo-reveal { transition: opacity .85s cubic-bezier(.25,.46,.45,.94), transform .85s cubic-bezier(.25,.46,.45,.94); transition-delay: var(--geo-reveal-delay,0ms); }
+#prap-preview .geo-reveal-pending { opacity: 0; transform: translateY(26px); }
+#prap-preview .geo-reveal-pending:focus-within { opacity: 1; transform: none; transition: none; }
+@media(max-width:640px){#prap-preview .geo-reveal{transition-duration:.68s;transition-delay:0ms}#prap-preview .geo-reveal-pending{transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){#prap-preview *{scroll-behavior:auto!important;transition:none!important;animation:none!important}#prap-preview .geo-reveal-pending{opacity:1;transform:none}}
 @media(max-width:930px){#prap-preview .prap-header{gap:8px;flex-wrap:wrap}#prap-preview .nav{order:3;width:100%;justify-content:center;gap:18px;flex-wrap:wrap;font-size:10px}#prap-preview .brand span{display:block}#prap-preview .rv-workspace{grid-template-columns:215px minmax(0,1fr)}#prap-preview .rv-stage{min-height:445px}}
 @media(max-width:640px){#prap-preview .hero{min-height:400px}#prap-preview .hero h1{font-size:clamp(39px,9vw,56px)}#prap-preview .nav{gap:10px;justify-content:flex-start;font-size:9px}#prap-preview .nav a:nth-child(2),#prap-preview .nav a:nth-child(3){display:inline}#prap-preview .service-grid{gap:12px}#prap-preview .service p{font-size:11px}#prap-preview .rv-workspace{grid-template-columns:1fr}#prap-preview .rv-stage{grid-row:1;min-height:300px}#prap-preview .rv-panel{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-right:0;border-top:1px solid #30495c}#prap-preview .rv-panel>*{min-width:0;margin:0}#prap-preview .rv-project,#prap-preview .rv-mode,#prap-preview .rv-doc{grid-column:span 2}#prap-preview .rv-head{padding:8px}#prap-preview .rv-brand strong{font-size:14px}#prap-preview .rv-tabs button{font-size:11px}#prap-preview .rv-actions>*{font-size:10px}#prap-preview .rv-tools button{width:38px;height:38px}#prap-preview .rv-caption{align-items:flex-start}#prap-preview .section,#prap-preview .login{padding:35px 5%}}
 
@@ -879,7 +920,7 @@ body.prap-pano-locked{overflow:hidden!important}
 <div class="login-card admin-card"><div class="admin-copy"><h3 data-en="Administrative Access" data-es="Acceso administrativo">Administrative Access</h3><p data-en="Authorized personnel only." data-es="Solo personal autorizado.">Authorized personnel only.</p></div><a class="button admin-button" href="https://admin.praerialphoto.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="shield-check" aria-hidden="true"></i><span data-en="Admin Login" data-es="Admin Login">Admin Login</span></a></div></div>
 </section>
 <section class="cta"><h2 data-en="Let’s document your next project." data-es="Documentemos tu próximo proyecto.">Let’s document your next project.</h2><a class="button black" href="#contact" data-en="Request a proposal" data-es="Solicitar propuesta">Request a proposal</a></section>
-<footer class="prap-site-footer bg-deep-black text-gray-500 text-center py-8 font-sans text-xs tracking-wider border-t border-white/5"><p data-en="© 2026 PR Aerial Photo. All rights reserved." data-es="© 2026 PR Aerial Photo. Todos los derechos reservados.">© 2026 PR Aerial Photo. All rights reserved.</p><span class="prap-release-version">PROD · v0.2.15</span></footer>
+<footer class="prap-site-footer bg-deep-black text-gray-500 text-center py-8 font-sans text-xs tracking-wider border-t border-white/5"><p data-en="© 2026 PR Aerial Photo. All rights reserved." data-es="© 2026 PR Aerial Photo. Todos los derechos reservados.">© 2026 PR Aerial Photo. All rights reserved.</p><span class="prap-release-version">PROD · v0.2.18</span></footer>
 </section>
     </template>
     <!-- Lightbox Modal (Pantalla Completa) -->
@@ -988,7 +1029,39 @@ function createPanorama(root,getLang,onClose){
  return {show,hide,language};
 }
 
+function initGeoReveal(root){
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    if(!('IntersectionObserver' in window)||motion.matches)return ()=>{};
+    const targets=[...root.querySelectorAll('.hero-content,.section-title,.service-grid > .service,.service-detail,.viewer-copy,.real-viewer,#prap-compare,.quality-grid > .quality-item,#prap-login > div:first-child,.login-access > .login-card,.cta > h2,.cta > a')];
+    let observer;
+    function show(el){
+        el.classList.remove('geo-reveal-pending');
+        observer.unobserve(el);
+    }
+    observer=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{if(entry.isIntersecting)show(entry.target)});
+    },{rootMargin:'0px 0px -20px 0px',threshold:0});
+    targets.forEach(el=>{
+        const stagger=el.matches('.service,.quality-item,.login-card');
+        const index=stagger?[...el.parentElement.children].indexOf(el):0;
+        el.style.setProperty('--geo-reveal-delay',Math.min(index*65,195)+'ms');
+        el.classList.add('geo-reveal','geo-reveal-pending');
+        observer.observe(el);
+    });
+    function onFocus(e){const el=e.target.closest('.geo-reveal-pending');if(el)show(el);}
+    function onMotionChange(){if(motion.matches){observer.disconnect();targets.forEach(el=>el.classList.remove('geo-reveal-pending'));}}
+    root.addEventListener('focusin',onFocus);
+    motion.addEventListener('change',onMotionChange);
+    return ()=>{
+        observer.disconnect();
+        root.removeEventListener('focusin',onFocus);
+        motion.removeEventListener('change',onMotionChange);
+        targets.forEach(el=>{el.classList.remove('geo-reveal','geo-reveal-pending');el.style.removeProperty('--geo-reveal-delay')});
+    };
+}
+
 function initGeoViewer(root){
+const stopGeoReveal=initGeoReveal(root);
 let lang='en',service='ortho',layer='ortho',previousService='ortho';
 const panorama=createPanorama(root,()=>lang,()=>{
  panorama.hide();service=previousService;root.querySelector('[data-service=panorama]').setAttribute('aria-expanded','false');
@@ -1047,7 +1120,7 @@ function updateViewerLanguage(){
  updateLayerLanguage();
 }
 function applyGeoLanguage(value){lang=value==='es'?'es':'en';root.lang=lang;root.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.dataset[lang]});root.querySelector('#prap-service-detail').textContent=serviceDetails[service][lang];updateViewerLanguage();panorama.language();};
-applyGeoLanguage.dispose=()=>{panorama.hide();mobileQuery.removeEventListener('change',mobileLayout)};return applyGeoLanguage;
+applyGeoLanguage.dispose=()=>{stopGeoReveal();panorama.hide();mobileQuery.removeEventListener('change',mobileLayout)};return applyGeoLanguage;
 }
 
         let geoLanguageUpdate=null;
@@ -1058,7 +1131,7 @@ applyGeoLanguage.dispose=()=>{panorama.hide();mobileQuery.removeEventListener('c
                 heroSub: "Aerial photography capturing the natural beauty of the island from a unique perspective.",
                 heroBtn: "Print Store", quote: "\"Some places can only be truly appreciated from the sky.\"",
                 galleryTitle: "Breathtaking Perspectives", galleryTags: "Nature &nbsp;•&nbsp; Coasts &nbsp;•&nbsp; Landscapes &nbsp;•&nbsp; Puerto Rico",
-                showMoreBtn: "Show More", aboutTitle: "THE VISION",
+                showMoreBtn: "Show More", homeMappingTitle: "Mapping &amp; Photogrammetry", homeMappingDescription: "Turn aerial imagery into interactive maps, detailed 3D models, construction progress comparisons and immersive 360° photography.", homeMappingExplore: "Explore Services", aboutTitle: "THE VISION",
                 aboutP1: "Puerto Rico Aerial Photography is dedicated to capturing the breathtaking beauty of Puerto Rico from the sky.",
                 aboutP2: "Using professional drone technology and a passion for nature, each photograph reveals perspectives that transform familiar landscapes into cinematic works of art. My mission is to share the untamed spirit of the island.",
                 dronePilot: "Drone Photographer", videoTitle: "PUERTO RICO IN MOTION", videoSub: "Experience the rhythm of the waves and the wind.",
@@ -1074,7 +1147,7 @@ applyGeoLanguage.dispose=()=>{panorama.hide();mobileQuery.removeEventListener('c
                 heroSub: "Fotografía aérea capturando la belleza natural de la isla desde una perspectiva única.",
                 heroBtn: "Tienda de Impresiones", quote: "\"Algunos lugares solo pueden apreciarse verdaderamente desde el cielo.\"",
                 galleryTitle: "Perspectivas Impresionantes", galleryTags: "Naturaleza &nbsp;•&nbsp; Costas &nbsp;•&nbsp; Paisajes &nbsp;•&nbsp; Puerto Rico",
-                showMoreBtn: "Ver Más", aboutTitle: "LA VISIÓN",
+                showMoreBtn: "Ver Más", homeMappingTitle: "Cartografía y Fotogrametría", homeMappingDescription: "Transforma imágenes aéreas en mapas interactivos, modelos 3D detallados, comparaciones del progreso de construcción y fotografía inmersiva de 360°.", homeMappingExplore: "Explorar servicios", aboutTitle: "LA VISIÓN",
                 aboutP1: "Puerto Rico Aerial Photography se dedica a capturar la impresionante belleza de Puerto Rico desde el cielo.",
                 aboutP2: "Usando tecnología de drones profesionales y pasión por la naturaleza, cada fotografía revela perspectivas que transforman paisajes familiares en obras de arte cinematográficas. Mi misión es compartir el espíritu indomable de la isla.",
                 dronePilot: "Fotógrafo de Drones", videoTitle: "PUERTO RICO EN MOVIMIENTO", videoSub: "Experimenta el ritmo de las olas y el viento.",
@@ -1296,10 +1369,14 @@ applyGeoLanguage.dispose=()=>{panorama.hide();mobileQuery.removeEventListener('c
                     document.querySelectorAll('[data-i18n="navGeoViewer"]').forEach(a=>{if(isGeo){a.setAttribute('aria-current','page');a.classList.add('text-accent-gold')}else{a.removeAttribute('aria-current');a.classList.remove('text-accent-gold')}});
                 }
                 if(hash==='#geoviewer'||hash==='#home'||!hash){if(changed||hash)window.scrollTo({top:0,behavior:'instant'})}
-                else if(changed||isGeo){const target=document.getElementById(hash.slice(1));if(target)requestAnimationFrame(()=>target.scrollIntoView({behavior:'instant',block:'start'}))}
+                else if(changed||isGeo){const target=document.getElementById(hash.slice(1));if(target)requestAnimationFrame(()=>target.scrollIntoView({behavior:!changed&&isGeo&&!lowMotion.matches?'smooth':'instant',block:'start'}))}
                 nav.classList.toggle('nav-compact',window.scrollY>25);
                 scheduleHomeMedia();
             }
+            document.getElementById('home-mapping-link')?.addEventListener('click',e=>{
+                if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+                e.preventDefault();location.hash='#prap-services';
+            });
             document.querySelectorAll('[data-i18n="navGeoViewer"]').forEach(a=>a.addEventListener('click',e=>{
                 if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
                 e.preventDefault();location.hash='#geoviewer';
