@@ -3,7 +3,7 @@ import argparse, html, pathlib, re, shutil
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BASE = 'https://praerialphoto.com'
 PAGES = ('/', '/geoviewer.html')
-VERSION = '0.2.12'
+VERSION = '0.2.13'
 def once(s, old, new):
     if s.count(old) != 1: raise ValueError(f'Expected exactly one occurrence: {old[:90]}')
     return s.replace(old, new, 1)
@@ -62,7 +62,7 @@ def generate(root, prod):
         # Let crawlers read the noindex directive; no sitemap is advertised on DEV.
         (root/'robots.txt').write_text('User-agent: *\nAllow: /\n')
         headers='/*\n  X-Robots-Tag: noindex, nofollow\n'
-        for asset in sorted((root/'assets').glob('*-v021[12].*')):
+        for asset in sorted((root/'assets').glob('*-v021[123].*')):
             headers+=f'/assets/{asset.name}\n  Cache-Control: public, max-age=31536000, immutable\n'
         (root/'_headers').write_text(headers)
         (root/'404.html').write_text('<!doctype html><html lang="en"><meta name="robots" content="noindex"><title>Not found</title><h1>Not found</h1></html>')
