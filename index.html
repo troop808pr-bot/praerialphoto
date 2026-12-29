@@ -53,11 +53,11 @@
         }
 
         /* Home mapping feature — consistent with the GeoViewer visual identity. */
-        #mapping-services { padding: 0 clamp(1.5rem, 6.67vw, 6rem) clamp(3.5rem, 7vw, 6rem); }
-        .home-mapping-card { position: relative; isolation: isolate; overflow: hidden; background: #111; color: #fff; max-width: 80rem; margin: 0 auto; min-height: 440px; display: flex; align-items: center; }
+        #mapping-services { padding: 0; background: #111; }
+        .home-mapping-card { position: relative; isolation: isolate; overflow: hidden; background: #111; color: #fff; width: 100%; min-height: clamp(440px, 37vw, 550px); display: flex; align-items: center; }
         .home-mapping-image { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
         .home-mapping-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(5,5,5,.94) 0%, rgba(5,5,5,.86) 32%, rgba(5,5,5,.60) 55%, rgba(5,5,5,.12) 100%); }
-        .home-mapping-content { max-width: 43rem; padding: clamp(2rem, 5.3vw, 5rem); }
+        .home-mapping-content { max-width: 49rem; padding: clamp(2rem, 5.3vw, 5rem) clamp(1.5rem, 7.5vw, 8rem); }
         .home-mapping-title { font-family: "Playfair Display", serif; font-size: clamp(2.25rem, 4vw, 3.65rem); font-weight: 400; line-height: 1.1; margin: 0 0 1.25rem; letter-spacing: -.015em; }
         .home-mapping-description { color: #f0efed; font-size: clamp(.9rem, 1.4vw, 1.05rem); line-height: 1.8; font-weight: 400; margin: 0 0 1.75rem; max-width: 33rem; }
         .home-mapping-link { display: inline-flex; align-items: center; justify-content: center; gap: .85rem; min-height: 48px; padding: .9rem 1.65rem; background: #C5A059; color: #111; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; transition: background-color .2s; }
