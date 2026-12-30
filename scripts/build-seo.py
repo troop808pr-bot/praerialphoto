@@ -3,7 +3,7 @@ import argparse, html, pathlib, re, shutil
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BASE = 'https://praerialphoto.com'
 PAGES = ('/', '/geoviewer.html')
-VERSION = '0.2.18'
+VERSION = '0.2.19'
 def once(s, old, new):
     if s.count(old) != 1: raise ValueError(f'Expected exactly one occurrence: {old[:90]}')
     return s.replace(old, new, 1)
